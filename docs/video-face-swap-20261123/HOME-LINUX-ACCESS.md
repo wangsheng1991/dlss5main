@@ -33,3 +33,37 @@ ssh -i ~/.ssh/id_rsa \
   -o "ProxyCommand=/Users/wangsheng/.local/bin/cloudflared access ssh --hostname %h" \
   <user>@ssh-home.alphanetplus.com 'hostname; nvidia-smi -L'
 ```
+
+---
+
+## 2026-11-27 复测：Access 层曾经失效，现已修好
+
+复测时 `cloudflared access ssh` 不再报 sshd 的 `Permission denied`，而是直接弹浏览器登录 —— 说明**连 Access 都没过**。HTTP 探测：带令牌 302，跳转 URL 里的 meta JWT `service_token_status: false`。
+
+两个根因：
+
+1. **vault 里的 `IMG3D_ACCESS_CLIENT_ID` 是已删除的旧令牌**（形如 `59989bad….access`，账号的服务令牌列表里没有它）。所以所有拿它做的 Access 调用其实一直是无凭据的。
+2. **服务令牌必须落在单独一条 `non_identity` 策略里。** 把 `{"service_token": …}` 混进一条 `allow` 策略的 `include` 里**不会生效** —— 这正是 11-23 当时「能过 Access」到后来莫名其妙不通的原因：当时的策略形状就不对，只是碰上了别的路径。同账号里能用的应用（`ssh-win`、`ssh-250`）都是两段式：`<name>-human / allow / include.email` + `<name>-machine / non_identity / include.service_token`。
+
+### 修法
+
+| 项 | 值 |
+| --- | --- |
+| 新建服务令牌 | `ssh-home-agent`（`9f2e0226-…`，8760h；密钥版本已 rotate 到 v2，创建时被调试日志打出来过的那份已失效） |
+| 密钥存放 | `~/.config/cloudflared/ssh-home-agent.env`（`chmod 600`，`TUNNEL_SERVICE_TOKEN_ID/SECRET`） |
+| 新策略 | `ssh-home-machine`，decision `non_identity`，precedence 2，include 新令牌 + `img3d-machine` |
+| 原策略 | `wangsheng and machine token allow` 保留给人工邮箱登录 |
+
+### 验证
+
+- 带令牌 `https://ssh-home.alphanetplus.com` → **200**；不带令牌 → 302。Access 层通了。
+- `ssh` 五个用户名（wangsheng / root / ubuntu / deepseek / ai）全部到达 sshd，被 `Permission denied (publickey,gssapi-keyex,gssapi-with-mic,password)` 拒绝。
+
+**所以现在唯一缺的还是凭据**：正确的用户名 + 密码，或把我们的公钥写进那台机器的 `~/.ssh/authorized_keys`。可用的公钥：`~/.ssh/id_ed25519_win_gpst_hostname.pub`、`~/.ssh/id_rsa.pub`、`~/.ssh/id_ed25519_aliyun.pub`、`~/.ssh/wangsheng1991-GitHub.pub`。
+
+### 连法（已写进本机 `~/.ssh/config`）
+
+```sh
+ssh home-linux        # ProxyCommand 自己读 ~/.config/cloudflared/ssh-home-agent.env
+ssh home-linux 'hostname; nvidia-smi -L'
+```
