@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import type { Firestore } from 'firebase-admin/firestore';
 import { discoverWaffoOrders, runBillingMonitor, type BillingMail, type MonitorInspection } from '../server/waffo-monitor';
 import type { WaffoReconciliationGraphQL } from '../server/waffo-reconciliation-collector';
@@ -268,6 +269,38 @@ function workerFixture() {
   return { sent, env, request };
 }
 
+test('Billing watchdog uses the verified stable production alias, independently of public DNS', () => {
+  const config = readFileSync(new URL('../workers/studio-mailer/wrangler.toml', import.meta.url), 'utf8');
+  assert.match(config, /BILLING_MONITOR_URL = "https:\/\/dlss5-main\.vercel\.app\/api\/billing\/waffo-monitor"/);
+  assert.match(config, /crons = \["\*\/10 \* \* \* \*"\]/);
+});
+
+test('A 522 still alerts once with bounded request diagnostics, without retries or raw bodies', async () => {
+  const oldFetch = globalThis.fetch, fixture = workerFixture(), tasks: Promise<unknown>[] = [];
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls++;
+    return new Response('error code: 522 PRIVATE_RESPONSE_BODY', { status: 522, headers: {
+      'cf-ray': 'synthetic-ray-PDX', 'x-vercel-id': 'pdx1::iad1::synthetic',
+      'set-cookie': 'PRIVATE_COOKIE', Location: 'https://private.example.invalid',
+    } });
+  };
+  try {
+    await mailWorker.scheduled({}, fixture.env, { waitUntil(task: Promise<unknown>) { tasks.push(task); } });
+    await Promise.all(tasks);
+    assert.equal(calls, 1); assert.equal(fixture.sent.length, 1);
+    assert.match(fixture.sent[0].text, /"status":522/);
+    assert.match(fixture.sent[0].text, /"cfRay":"synthetic-ray-PDX"/);
+    assert.match(fixture.sent[0].text, /"vercelId":"pdx1::iad1::synthetic"/);
+    assert.match(fixture.sent[0].text, /"elapsedMs":\d+/);
+    assert.ok(!/PRIVATE_|private\.example|offline-monitor-secret/.test(fixture.sent[0].text));
+    globalThis.fetch = async () => new Response('error code: 522', {status: 522, headers: {'cf-ray': 'invalid trace with spaces'}});
+    const response = await mailWorker.fetch(new Request('https://worker.example.invalid/billing-monitor-probe', {headers: {authorization: `Bearer ${fixture.env.BILLING_MONITOR_SECRET}`}}), fixture.env);
+    const diagnostic = await response.json();
+    assert.equal(response.status, 502); assert.equal(diagnostic.cfRay, undefined);
+  } finally { globalThis.fetch = oldFetch; }
+});
+
 test('Waffo billing mail Worker requires its shared secret and only sends to the configured inbox', async () => {
   const fixture = workerFixture();
   const payload = { kind: 'billing-alert', incidentId: 'offline-incident', subject: '[DLSS5 billing] TEST\r\nBcc: attacker@example.invalid', text: 'x'.repeat(20_000), to: 'attacker@example.invalid', from: 'spoof@example.invalid', replyTo: 'attacker@example.invalid' };
@@ -353,7 +386,8 @@ test('Waffo probe returns safe HTTP and edge diagnostics without forwarding bloc
     const response = await mailWorker.fetch(new Request('https://worker.example.invalid/billing-monitor-probe', { headers: { authorization: `Bearer ${fixture.env.BILLING_MONITOR_SECRET}` } }), fixture.env);
     assert.equal(response.status, 502);
     const result = await response.json();
-    assert.deepEqual(result, { ok: false, reason: 'endpoint_http_error', status: 403, edgeCode: '1010' });
+    assert.deepEqual(result, { ok: false, reason: 'endpoint_http_error', status: 403, edgeCode: '1010', elapsedMs: result.elapsedMs });
+    assert.ok(Number.isSafeInteger(result.elapsedMs) && result.elapsedMs >= 0);
     assert.ok(!JSON.stringify(result).includes(marker)); assert.ok(!JSON.stringify(result).includes(fixture.env.BILLING_MONITOR_SECRET));
     assert.equal(fixture.sent.length, 0);
   } finally { globalThis.fetch = oldFetch; }
