@@ -46,3 +46,21 @@ It records `notified: true` only after a successful Worker response with `ok: tr
 configuration, timeout or send failures leave `notified: false` with `notifyError`.
 HTTP acceptance is not proof of inbox arrival or delivery of any runtime files.
 No binaries are accepted or sent by this Worker.
+
+## Billing watchdog origin (2026-11-29)
+
+The watchdog's fixed target is `https://dlss5-main.vercel.app/api/billing/waffo-monitor`,
+the verified stable **production** alias of the same Vercel project. It deliberately avoids
+the extra orange-cloud proxy hop on `www.dlss5nvidia.com`. Keep the shared bearer secret,
+manual redirect rejection, ten-minute schedule and failure emails intact. Never replace this
+with an ephemeral deployment URL or a caller-supplied URL. After changing Vercel aliases or
+Deployment Protection, check this authenticated path again; do not disable protection globally.
+
+The authenticated `/billing-monitor-probe` runs the same check as cron and sends no synthetic
+email, but the backend records operational monitor state. It never grants membership or credits.
+HTTP-failure diagnostics include elapsed milliseconds and bounded `cf-ray`/`x-vercel-id` values
+when present; no body, cookie, Location header, token or customer identity is forwarded.
+There is no automatic retry or suppression of 522/authorization/response failures.
+
+Validate both a probe and a later scheduled `pass` with complete coverage and zero issues.
+See `docs/WAFFO-MONITOR-522-20261129.md` for incident evidence and rollback scope.

@@ -64,6 +64,7 @@ async function sendBilling(env, subject, text) {
 
 async function checkBilling(env) {
   if (!env.BILLING_MONITOR_SECRET || !env.BILLING_MONITOR_URL) return { ok: false, reason: 'missing_monitor_configuration' };
+  const startedAt = Date.now();
   let stage = 'fetch';
   try {
     const response = await fetch(env.BILLING_MONITOR_URL, {
@@ -74,14 +75,20 @@ async function checkBilling(env) {
     if (!response.ok) {
       const body = await response.text();
       const edgeCode = /error code:\s*(\d{3,5})/i.exec(body)?.[1];
-      return { ok: false, reason: 'endpoint_http_error', status: response.status, ...(edgeCode ? { edgeCode } : {}) };
+      // Only bounded request identifiers, never Location, cookies, URLs or response bodies.
+      const trace = {};
+      for (const [header, name] of [['cf-ray', 'cfRay'], ['x-vercel-id', 'vercelId']]) {
+        const value = response.headers.get(header);
+        if (value && /^[a-zA-Z0-9:_.-]{1,160}$/.test(value)) trace[name] = value;
+      }
+      return { ok: false, reason: 'endpoint_http_error', status: response.status, elapsedMs: Date.now() - startedAt, ...trace, ...(edgeCode ? { edgeCode } : {}) };
     }
     stage = 'parse';
     return (await response.json()).ok === true ? { ok: true, status: response.status } : { ok: false, reason: 'invalid_monitor_response' };
   } catch (error) {
     const message = String(error?.message || '');
     const category = /redirect/i.test(message) ? 'redirect' : /AbortSignal|signal/i.test(message) ? 'signal' : /timeout|timed out/i.test(message) ? 'timeout' : 'other';
-    return { ok: false, reason: 'endpoint_network_or_response_error', stage, category, errorType: ['TypeError', 'SyntaxError', 'TimeoutError', 'AbortError'].includes(error?.name) ? error.name : 'Error' };
+    return { ok: false, reason: 'endpoint_network_or_response_error', stage, category, elapsedMs: Date.now() - startedAt, errorType: ['TypeError', 'SyntaxError', 'TimeoutError', 'AbortError'].includes(error?.name) ? error.name : 'Error' };
   }
 }
 

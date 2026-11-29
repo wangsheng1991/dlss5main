@@ -14,7 +14,9 @@ destination_address = "wustwangsheng@gmail.com"
 STUDIO_NOTIFY_TO = "wustwangsheng@gmail.com"
 STUDIO_FROM = "studio@dlss5nvidia.com"
 
-BILLING_MONITOR_URL = "https://www.dlss5nvidia.com/api/billing/waffo-monitor"
+# Verified stable production alias for the same dlss5-main deployment. Do not route this
+# machine-to-machine watchdog through the public site's extra Cloudflare proxy hop.
+BILLING_MONITOR_URL = "https://dlss5-main.vercel.app/api/billing/waffo-monitor"
 
 [triggers]
 crons = ["*/10 * * * *"]
