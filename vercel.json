@@ -261,8 +261,8 @@
       "statusCode": 301
     },
     {
-      "source": "/en/blog/:slug",
-      "destination": "/blog/:slug",
+      "source": "/en/blog/:path*",
+      "destination": "/blog/:path*",
       "statusCode": 301
     }
   ]
