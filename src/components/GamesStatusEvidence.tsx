@@ -2,9 +2,12 @@ import React from 'react';
 import { GAME_EVIDENCE, GAME_SOURCES, GAMES_CHECKED, GAME_RELEASES_REVIEWED, RELEASE_TIMELINE } from '../content/gamesStatusEvidence';
 
 type Props = { kind: string; locale: 'en' | 'zh' };
+/** Game detail pages that exist in Chinese too; every other title is English-only. */
+const ZH_GAME_PATHS = new Set(['/games/nba-2k27']);
 export default function GamesStatusEvidence({ kind, locale }: Props) {
   if (kind !== 'games' && kind !== 'status') return null;
   const zh = locale === 'zh';
+  const gameHref = (path: string) => (zh && ZH_GAME_PATHS.has(path) ? `/zh${path}` : path);
   const labels = zh ? { launched: '已上线', announced: '已宣布，未确认上线', unconfirmed: '不确认' } : { launched: 'Launched', announced: 'Announced; release unconfirmed', unconfirmed: 'Unconfirmed' };
   const sourceLink = (key: keyof typeof GAME_SOURCES) => <a key={key} className="text-primary underline" href={GAME_SOURCES[key]} rel="noreferrer">{zh ? 'NVIDIA 官方来源' : 'NVIDIA source'} ({key})</a>;
   return <section data-games-status-evidence={kind} className="mt-12" aria-labelledby="games-status-evidence-heading">
@@ -14,7 +17,7 @@ export default function GamesStatusEvidence({ kind, locale }: Props) {
       {kind === 'games' ? <table className="w-full min-w-[760px] text-left" data-games-tracker>
         <thead><tr>{(zh ? ['游戏', '状态', '来源日期', '条件与证据边界', '来源', '核对日'] : ['Game', 'Status', 'Evidence date', 'Conditions and evidence limits', 'Sources', 'Checked']).map(h => <th key={h} className="p-3 text-primary">{h}</th>)}</tr></thead>
         <tbody>{GAME_EVIDENCE.map(row => <tr key={row.game} className="border-t border-outline-variant/20" data-game-state={row.state}>
-          <th scope="row" className="p-3 text-white">{row.path ? <a className="text-primary underline" href={`${zh ? '/zh' : ''}${row.path}`}>{row.game}</a> : row.game}</th>
+          <th scope="row" className="p-3 text-white">{row.path ? <a className="text-primary underline" href={gameHref(row.path)}>{row.game}</a> : row.game}</th>
           <td className="p-3">{labels[row.state]}</td><td className="p-3">{row.evidenceDate}</td><td className="p-3">{row.detail[locale]}</td>
           <td className="p-3">{row.sources.map(key => <div key={key}>{sourceLink(key)}</div>)}</td><td className="p-3">{row.checked || GAMES_CHECKED}</td>
         </tr>)}</tbody>

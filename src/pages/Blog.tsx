@@ -154,29 +154,12 @@ export default function Blog() {
     setActiveLang((routeLanguage || i18n.resolvedLanguage || i18n.language || '').startsWith('zh') ? 'cn' : 'en');
   }, [i18n, i18n.language, i18n.resolvedLanguage, routeLanguage]);
 
-  // This article was historically emitted at both /blog and /en/blog even though the
-  // English body, title and purpose were identical. Keep the already indexed unprefixed URL as
-  // the only English address; the edge redirect in vercel.json handles old inbound links.
-  const DEFAULT_ENGLISH_ARTICLE_SLUGS = new Set([
-  'core-game-frame-style-reference',
-  'core-two-reference-room-workflow',
-  'core-redraw-review-checklist',
-
-    'dlss-5-online-image-upscaler-guide',
-    'dlss-5-gpt-6-astra-ai-rendering-workflow-2026',
-    'dlss5-vs-dlss4-vs-fsr4-comparison-2026',
-    'seedance-2-5-video-super-resolution-cost-guide-2026',
-    'dlss-5-latest-news-september-2026',
-    'what-is-dlss-5-neural-rendering-guide',
-    'crimson-desert-pc-optimization-dlss-fsr-guide-2026',
-    'best-ai-image-upscaler-2026-comparison',
-    'dlss5-artistic-vision-debate-honest-assessment',
-  ]);
-  const localizedBlogPath = (language: 'en' | 'zh') => {
-    if (language === 'en' && !slug) return '/blog';
-    if (language === 'en' && slug && (DEFAULT_ENGLISH_ARTICLE_SLUGS.has(slug) || isLibraryArticle)) return `/blog/${slug}`;
-    return `/${language}/blog${slug ? `/${slug}` : ''}`;
-  };
+  // Every English article has exactly one address: the unprefixed /blog/<slug>. `/en/blog/<slug>`
+  // is a legacy duplicate the edge 301s, so the language switcher must never link to it. A
+  // hand-maintained whitelist of slugs used to decide this: articles outside it produced switch
+  // links to /en/blog pages that were never prerendered, and Google crawled them as 404s.
+  const localizedBlogPath = (language: 'en' | 'zh') =>
+    language === 'en' ? `/blog${slug ? `/${slug}` : ''}` : `/zh/blog${slug ? `/${slug}` : ''}`;
   const canonicalPath = routeLocale ? localizedBlogPath(routeLocale) : `/blog${slug ? `/${slug}` : ''}`;
   const alternateLinks = [
     { hrefLang: 'en', href: `${SITE_URL}${localizedBlogPath('en')}` },

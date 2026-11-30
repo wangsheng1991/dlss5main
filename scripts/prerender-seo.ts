@@ -239,31 +239,12 @@ function absoluteUrl(path: string): string {
   return path.startsWith('http') ? path : `${BASE_URL}${path}`;
 }
 
-// English articles that already have an indexed, unprefixed address. Keep one
-// canonical URL and redirect the redundant /en/blog copy instead of asking
-// Google to choose between identical pages.
-const DEFAULT_ENGLISH_ARTICLE_SLUGS = new Set([
-  VIDEO_FRAME_PNG_SLUG,
-  'core-game-frame-style-reference',
-  'core-two-reference-room-workflow',
-  'core-redraw-review-checklist',
-
-  'dlss-5-online-image-upscaler-guide',
-  'dlss-5-gpt-6-astra-ai-rendering-workflow-2026',
-  'dlss5-vs-dlss4-vs-fsr4-comparison-2026',
-  'seedance-2-5-video-super-resolution-cost-guide-2026',
-  'dlss-5-latest-news-september-2026',
-  'what-is-dlss-5-neural-rendering-guide',
-  'crimson-desert-pc-optimization-dlss-fsr-guide-2026',
-  'best-ai-image-upscaler-2026-comparison',
-  'dlss5-artistic-vision-debate-honest-assessment',
-]);
-
 function articlePath(slug: string, locale?: 'en' | 'zh'): string {
-  // Keep the already indexed unprefixed English article as the canonical address. The old
-  // /en/blog URL is redirected at the edge; all generated cards and related links use this helper
-  // so we do not create fresh internal links to the deprecated duplicate.
-  if (locale === 'en' && (DEFAULT_ENGLISH_ARTICLE_SLUGS.has(slug) || ARTICLES.some(article => article.slug === slug && article.assetBase))) return `/blog/${slug}`;
+  // English articles have one address only: the unprefixed /blog/<slug>. `/en/blog/<slug>` is a
+  // legacy duplicate that the edge 301s, so no generator may emit it — a hand-maintained whitelist
+  // used to decide this per slug, and every slug outside it was prerendered at /en/blog while the
+  // language switcher linked there for other articles, which is how Google found 404s on these.
+  if (locale === 'en') return `/blog/${slug}`;
   return `${locale ? `/${locale}` : ''}/blog/${slug}`;
 }
 
@@ -287,9 +268,8 @@ function pageHead(options: {
     : options.canonicalPath.startsWith('/zh/')
       ? options.canonicalPath.replace(/^\/zh/, '/en')
       : `/en${options.canonicalPath}`;
-  const normalizedEnglishBlogPath = (englishBlogPath === '/en/blog' || [...DEFAULT_ENGLISH_ARTICLE_SLUGS].some(slug => englishBlogPath === `/en/blog/${slug}`))
-    ? englishBlogPath.replace(/^\/en(?=\/blog(?:\/|$))/, '')
-    : englishBlogPath;
+  // The English blog has a single address, so the hreflang="en" href never carries the /en prefix.
+  const normalizedEnglishBlogPath = englishBlogPath.replace(/^\/en(?=\/blog(?:\/|$))/, '');
   const chineseBlogPath = options.canonicalPath.startsWith('/zh/')
     ? options.canonicalPath
     : options.canonicalPath.startsWith('/en/')
