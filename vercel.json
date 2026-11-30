@@ -261,7 +261,17 @@
       "statusCode": 301
     },
     {
+      "source": "/en/blog/",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
       "source": "/en/blog/:path*",
+      "destination": "/blog/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/blog/:path*/",
       "destination": "/blog/:path*",
       "statusCode": 301
     }
