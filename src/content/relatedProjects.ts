@@ -18,13 +18,6 @@ export const RELATED_PROJECTS = [
     descriptionEn: 'A suite of spatial design tools for architecture, interiors and real-estate workflows.',
   },
   {
-    href: 'https://image2lego.com',
-    name: 'Image2LEGO',
-    nameEn: 'Image2LEGO 3D builder',
-    description: '把图片变成可编辑的 LEGO 风格 3D 模型和搭建步骤。',
-    descriptionEn: 'Turn a reference image into an editable LEGO-style 3D model and build plan.',
-  },
-  {
     href: 'https://www.dlss5.app/zh-CN',
     name: 'Neural Architect',
     nameEn: 'DLSS5.app GPU checker',

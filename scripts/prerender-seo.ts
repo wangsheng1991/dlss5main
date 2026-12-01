@@ -1379,7 +1379,7 @@ function renderHomeZh(): string {
       </div>
       <p><a href="/game-character-style">浏览游戏角色前后对比案例</a> · <a href="/dashboard?tool=game-character-style">开始风格转换流程</a> · <a href="/video-upscaler">了解 AI 视频放大流程</a></p>
       <h2>相关视觉工作流</h2>
-      <p>相邻的视觉生产需求见 <a href="https://www.dlss5.app/zh-CN" rel="noopener noreferrer">DLSS5.app 显卡检查器</a>、<a href="https://www.houseplusplus.com" rel="noopener noreferrer">RenVi AI 室内设计</a>、<a href="https://aipixelhouse.com" rel="noopener noreferrer">PixelHouse AI 空间设计</a> 和 <a href="https://image2lego.com" rel="noopener noreferrer">Image2LEGO 3D 拼搭</a>。这些是各自独立的工具，工作流也不同。</p>
+      <p>相邻的视觉生产需求见 <a href="https://www.dlss5.app/zh-CN" rel="noopener noreferrer">DLSS5.app 显卡检查器</a>、<a href="https://www.houseplusplus.com" rel="noopener noreferrer">RenVi AI 室内设计</a>和 <a href="https://aipixelhouse.com" rel="noopener noreferrer">PixelHouse AI 空间设计</a>。这些是各自独立的工具，工作流也不同。</p>
       <!-- begin:podcast -->
       <p><a href="/podcast">DLSS 5 AI 工作流播客：GPT-6、Claude 与视觉转换脚本</a></p>
       <!-- end:podcast -->

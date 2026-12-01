@@ -54,9 +54,17 @@ const duplicateRoutes = [
 
 test('duplicate English article URLs have one 301 hop to the selected article', () => {
   for (const { deprecated, selected } of duplicateRoutes) {
-    const redirect = vercel.redirects?.find((rule) => rule.source === deprecated);
-    assert.deepEqual(redirect, { source: deprecated, destination: selected, statusCode: 301 });
-    assert.equal(vercel.redirects?.filter((rule) => rule.source === deprecated).length, 1);
+    const matching = vercel.redirects?.filter((rule) =>
+      rule.source === deprecated ||
+      (rule.source === '/en/blog/:path*' && deprecated.startsWith('/en/blog/'))
+    ) ?? [];
+    assert.equal(matching.length, 1, deprecated);
+    const redirect = matching[0];
+    assert.equal(redirect.statusCode, 301);
+    assert.equal(
+      redirect.destination.replace(':path*', deprecated.slice('/en/blog/'.length)),
+      selected,
+    );
   }
 });
 
