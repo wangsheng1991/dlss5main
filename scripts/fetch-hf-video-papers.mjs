@@ -136,7 +136,20 @@ function toPaper(entry) {
  * Hugging Face CDN answers range requests), so this costs a few hundred kilobytes per paper rather
  * than the whole clip. When it fails the card falls back to the teaser Hugging Face publishes.
  */
+/** The measured frame already on disk, so a re-run keeps the poster it cut yesterday. */
+function existingPoster(paper, date) {
+  const target = resolve(POSTERS, date, `${paper.id}.jpg`);
+  if (!existsSync(target) || statSync(target).size < 2000) return null;
+  const size = execFileSync('sips', ['-g', 'pixelWidth', '-g', 'pixelHeight', target], { encoding: 'utf8' });
+  const width = Number(size.match(/pixelWidth:\s*(\d+)/)?.[1]);
+  const height = Number(size.match(/pixelHeight:\s*(\d+)/)?.[1]);
+  if (!width || !height) return null;
+  return { poster: `/papers/${date}/${paper.id}.jpg`, posterWidth: width, posterHeight: height };
+}
+
 function posterFor(paper, date) {
+  const known = existingPoster(paper, date);
+  if (known) return known;
   const dir = resolve(POSTERS, date);
   mkdirSync(dir, { recursive: true });
   const target = resolve(dir, `${paper.id}.jpg`);
@@ -151,11 +164,7 @@ function posterFor(paper, date) {
     }
     if (!wrote) return null;
   }
-  const size = execFileSync('sips', ['-g', 'pixelWidth', '-g', 'pixelHeight', target], { encoding: 'utf8' });
-  const width = Number(size.match(/pixelWidth:\s*(\d+)/)?.[1]);
-  const height = Number(size.match(/pixelHeight:\s*(\d+)/)?.[1]);
-  if (!width || !height) return null;
-  return { poster: `/papers/${date}/${paper.id}.jpg`, posterWidth: width, posterHeight: height };
+  return existingPoster(paper, date);
 }
 
 function scrape(date) {
@@ -207,6 +216,11 @@ const earlier = days
     ...(day.redirectedTo ? { redirectedTo: day.redirectedTo } : {}),
     archive: (day.papers || day.archive || []).slice(0, 8).map((paper) => ({ id: paper.id, title: paper.title, paperUrl: paper.paperUrl })),
   }));
+
+if (latest && !posters) {
+  // `--no-posters` skips ffmpeg, it does not throw away frames already on disk.
+  for (const paper of latest.papers) Object.assign(paper, existingPoster(paper, latest.date) ?? {});
+}
 
 if (latest && posters) {
   const queue = latest.papers.filter((paper) => paper.videos[0]);
