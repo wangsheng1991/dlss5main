@@ -194,6 +194,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.dlss5nvidia.com/gallery</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.dlss5nvidia.com/zh/gallery</loc>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.dlss5nvidia.com/game-character-style</loc>
     <lastmod>2026-09-25</lastmod>
     <changefreq>weekly</changefreq>

@@ -64,6 +64,8 @@ import { TOPAZ_FREE, topazFreeMailto, topazFreeSchema } from '../src/content/top
 import { GTA6_DUO, gta6DuoPath, gta6DuoSchema } from '../src/content/gta6Duo';
 import { TRY_ON_REFERENCES, tryOnReferencesPath, tryOnReferencesSchema } from '../src/content/tryOnReferences';
 import TryOnReferencesBody from '../src/components/TryOnReferencesBody';
+import GalleryBody from '../src/components/GalleryBody';
+import { GALLERY_PAGE, galleryPath, gallerySchema } from '../src/content/galleryPage';
 import { AI_OVERVIEW_DEFINITION } from '../src/content/seoDefinitions';
 import { PODCAST_EPISODES, PODCAST_INDEX_DESCRIPTION, type PodcastEpisode } from '../src/content/podcast';
 import { EXPANSION_PAGES, type ExpansionPage } from '../src/content/seoExpansion';
@@ -1303,6 +1305,8 @@ if (profileHas('tools')) {
   writeRoute(GTA6_DUO.zhPath, renderGta6Duo('zh'));
   writeRoute(TRY_ON_REFERENCES.path, renderTryOnReferences('en'));
   writeRoute(TRY_ON_REFERENCES.zhPath, renderTryOnReferences('zh'));
+  writeRoute(GALLERY_PAGE.path, renderGallery('en'));
+  writeRoute(GALLERY_PAGE.zhPath, renderGallery('zh'));
 }
 if (profileHas('useCases')) for (const item of USE_CASES) writeRoute(item.path, renderUseCaseLanding(item));
 if (profileHas('microTools')) {
@@ -1576,6 +1580,32 @@ function renderTryOnReferences(locale: 'en' | 'zh'): string {
       { hrefLang: 'en', href: `${BASE_URL}${TRY_ON_REFERENCES.path}` },
       { hrefLang: 'zh-CN', href: `${BASE_URL}${TRY_ON_REFERENCES.zhPath}` },
       { hrefLang: 'x-default', href: `${BASE_URL}${TRY_ON_REFERENCES.path}` },
+    ],
+  }), root);
+}
+
+/**
+ * The gallery (`/gallery`, `/zh/gallery`).
+ *
+ * The page is pictures and captions only, so the document is the component's own markup: every
+ * `alt` and caption a crawler reads here is the one a browser shows. No `image` is passed to
+ * `withHead` on purpose — the social card for a gallery would be a montage nobody has drawn, and
+ * the generated page carries no image that stands for all of them.
+ */
+function renderGallery(locale: 'en' | 'zh'): string {
+  const copy = GALLERY_PAGE[locale];
+  const root = renderToStaticMarkup(createElement(GalleryBody, { locale }));
+  return withRoot(withHead(TEMPLATE, {
+    title: copy.title,
+    description: copy.description,
+    canonicalPath: galleryPath(locale),
+    language: copy.language,
+    keywords: [...copy.keywords],
+    structuredData: gallerySchema(locale, BASE_URL),
+    alternates: [
+      { hrefLang: 'en', href: `${BASE_URL}${GALLERY_PAGE.path}` },
+      { hrefLang: 'zh-CN', href: `${BASE_URL}${GALLERY_PAGE.zhPath}` },
+      { hrefLang: 'x-default', href: `${BASE_URL}${GALLERY_PAGE.path}` },
     ],
   }), root);
 }

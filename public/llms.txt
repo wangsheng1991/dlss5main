@@ -83,6 +83,7 @@ AI tools for upscaling, restoration, portraits, virtual try-on, interior renders
 - Erase Object: https://www.dlss5nvidia.com/erase-object
 - Virtual Try-On: https://www.dlss5nvidia.com/virtual-try-on
 - Try-on references (person photo, pose, garment) and the free MIT pose/outfit library they come from: https://www.dlss5nvidia.com/ai-try-on-reference-library
+- Every example picture on the site, grouped and linked to its tool: https://www.dlss5nvidia.com/gallery
 - Interior Design Render: https://www.dlss5nvidia.com/interior-design
 - Portrait Retouch: https://www.dlss5nvidia.com/portrait-retouch
 - Virtual Makeup: https://www.dlss5nvidia.com/virtual-makeup

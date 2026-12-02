@@ -111,7 +111,7 @@ export const TRY_ON_REFERENCES = {
     related: [
       { path: '/virtual-try-on', label: 'Virtual Try-On' },
       { path: '/portrait-retouch', label: 'Portrait Retouch' },
-      { path: '/virtual-makeup', label: 'Virtual Makeup' },
+      { path: '/gallery', label: 'Every example picture' },
     ],
     cta: 'Open virtual try-on',
     ctaNote: 'Two images required · person first, garment second · about a minute · 1 credit',
@@ -229,7 +229,7 @@ export const TRY_ON_REFERENCES = {
     related: [
       { path: '/virtual-try-on', label: '虚拟试穿工具（英文页）' },
       { path: '/portrait-retouch', label: '人像精修（英文页）' },
-      { path: '/zh/before-after', label: '带运行记录的前后对照' },
+      { path: '/zh/gallery', label: '全部示例图' },
     ],
     cta: '打开虚拟试穿',
     ctaNote: '需要两张图 · 人像先、服装后 · 约一分钟 · 1 积分',

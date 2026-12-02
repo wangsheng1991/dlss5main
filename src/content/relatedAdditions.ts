@@ -40,6 +40,7 @@ export const RELATED_ADDITIONS: Record<string, Array<{ path: string; en: string;
   ],
   '/virtual-try-on': [
     { path: '/ai-try-on-reference-library', en: 'How the pose, outfit and person references decide a try-on', zh: '姿势、服装与人像参考各自决定什么' },
+    { path: '/gallery', en: 'Every example picture on the site', zh: '站上的全部示例图' },
   ],
   '/visual-enhancer': [
     { path: '/image-quality-enhancer', en: 'Image quality enhancer', zh: '图像质量增强器' },

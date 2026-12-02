@@ -57,6 +57,7 @@ const GameCharacterTogetherZh = lazy(() => import('./pages/GameCharacterTogether
 const TopazFree = lazy(() => import('./pages/TopazFree'));
 const Gta6Duo = lazy(() => import('./pages/Gta6Duo'));
 const TryOnReferences = lazy(() => import('./pages/TryOnReferences'));
+const Gallery = lazy(() => import('./pages/Gallery'));
 const VideoUpscaler = lazy(() => import('./pages/VideoUpscaler'));
 const VideoUpscaleLab = lazy(() => import('./pages/VideoUpscaleLab'));
 const VideoTool = lazy(() => import('./pages/VideoTool'));
@@ -169,6 +170,8 @@ export default function App({ prerenderedPage }: { prerenderedPage?: string } = 
                   <Route path="/zh/gta6-character-photo" element={orHome('tools', <Gta6Duo locale="zh" />)} />
                   <Route path="/ai-try-on-reference-library" element={orHome('tools', <TryOnReferences locale="en" />)} />
                   <Route path="/zh/ai-try-on-reference-library" element={orHome('tools', <TryOnReferences locale="zh" />)} />
+                  <Route path="/gallery" element={orHome('tools', <Gallery locale="en" />)} />
+                  <Route path="/zh/gallery" element={orHome('tools', <Gallery locale="zh" />)} />
                   <Route path="/game-character-style" element={orHome('tools', <GameCharacterStyle />)} />
                   <Route path="/video-upscaler" element={orHome('tools', <VideoUpscaler />)} />
                   <Route path="/vs/topaz-video-upscaling" element={orHome('tools', <VideoUpscaleLab locale="en" />)} />
