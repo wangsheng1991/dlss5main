@@ -63,6 +63,7 @@ const VideoUpscaler = lazy(() => import('./pages/VideoUpscaler'));
 const VideoUpscaleLab = lazy(() => import('./pages/VideoUpscaleLab'));
 const VideoTool = lazy(() => import('./pages/VideoTool'));
 const VideoStudioPreview = lazy(() => import('./pages/VideoStudioPreview'));
+const LiveTryOn = lazy(() => import('./pages/LiveTryOn'));
 const SeoExpansion = lazy(() => import('./pages/SeoExpansion'));
 const Dlss5Dll = lazy(() => import('./pages/Dlss5Dll'));
 const Dlss45 = lazy(() => import('./pages/Dlss45'));
@@ -180,6 +181,8 @@ export default function App({ prerenderedPage }: { prerenderedPage?: string } = 
                   <Route path="/vs/topaz-video-upscaling" element={orHome('tools', <VideoUpscaleLab locale="en" />)} />
                   <Route path="/zh/vs/topaz-video-upscaling" element={orHome('tools', <VideoUpscaleLab locale="zh" />)} />
                   <Route path="/video-studio" element={orHome('tools', <VideoStudioPreview page="/video-studio" locale="en" />)} />
+                  <Route path="/live-virtual-try-on" element={orHome('tools', <LiveTryOn />)} />
+                  <Route path="/zh/live-virtual-try-on" element={orHome('tools', <LiveTryOn zh />)} />
                   <Route path="/zh/video-studio" element={orHome('tools', <VideoStudioPreview page="/video-studio" locale="zh" />)} />
                   <Route path="/video-understanding" element={orHome('tools', <VideoStudioPreview page="/video-understanding" locale="en" />)} />
                   <Route path="/zh/video-understanding" element={orHome('tools', <VideoStudioPreview page="/video-understanding" locale="zh" />)} />

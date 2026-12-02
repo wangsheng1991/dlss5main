@@ -49,6 +49,7 @@ import { PASSPORT_PHOTO_LONG_FORM, PASSPORT_PHOTO_SPEC_SLUGS, passportPhotoSeoCo
 import { GAME_STYLE_LANDING, GAME_STYLE_LONG_FORM, gameStyleLandingSchema } from '../src/content/gameStyleLanding';
 import { VIDEO_LANDING, VIDEO_LONG_FORM, videoLandingSchema } from '../src/content/videoLanding';
 import { VideoPreviewContent, VideoStudioNotice } from '../src/components/VideoPreviewContent';
+import LiveTryOnPreview, { LiveTryOnTeaser, liveTryOnCopy, liveTryOnPath, liveTryOnAlternates, liveTryOnSchema } from '../src/components/LiveTryOnPreview';
 import { VideoUpscaleLabContent, VideoUpscaleLabLink } from '../src/components/VideoUpscaleLab';
 import { VIDEO_UPSCALE_MEDIA, videoUpscaleLabAlternates, videoUpscaleLabCopy, videoUpscaleLabPath, videoUpscaleLabSchema } from '../src/content/videoUpscaleLab';
 import { VIDEO_TOOLS, videoToolAlternates, videoToolPath, videoToolSchema, videoToolTitle } from '../src/content/videoTools';
@@ -912,7 +913,7 @@ function renderToolLanding(tool: ToolLanding): string {
     keywords: tool.keywords,
     structuredData: schema,
     alternates: toolAlternates(tool),
-  }), root);
+  }), tool.path === '/virtual-try-on' ? root.replace('</main>', renderToStaticMarkup(createElement(LiveTryOnTeaser)) + '</main>') : root);
 }
 
 function renderUseCaseLanding(item: UseCase): string {
@@ -1253,6 +1254,14 @@ writeRoute('/store', renderStore());
 for (const legalPage of ['terms', 'privacy', 'refund'] as const) writeRoute(`/${legalPage}`, renderLegalPage(legalPage));
 if (profileHas('tools')) {
   writeRoute(GAME_STYLE_LANDING.path, renderGameStyleLanding());
+  for (const zh of [false, true]) {
+    const copy = liveTryOnCopy(zh);
+    writeRoute(liveTryOnPath(zh), withRoot(withHead(TEMPLATE, {
+      title: copy.title, description: copy.description, canonicalPath: liveTryOnPath(zh),
+      language: zh ? 'zh-CN' : 'en-US', alternates: liveTryOnAlternates,
+      structuredData: liveTryOnSchema(zh),
+    }), renderToStaticMarkup(createElement(LiveTryOnPreview, { zh }))));
+  }
   writeRoute(VIDEO_LANDING.path, renderVideoLanding());
   for (const locale of ['en', 'zh'] as const) {
     const { title, lead } = videoUpscaleLabCopy(locale);

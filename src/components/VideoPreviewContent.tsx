@@ -1,4 +1,5 @@
 import LocalVideoEntry from './LocalVideoEntry';
+import { LiveTryOnTeaser } from './LiveTryOnPreview';
 import type { ReactNode } from 'react';
 import { ArrowRight, Clapperboard, Expand, Film, Image, ScanLine, Scissors } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -83,6 +84,7 @@ export function VideoPreviewContent({ page, locale, application }: Props) {
       </header>}
 
       {hub && <LocalVideoEntry chinese={zh} />}
+      {hub && <LiveTryOnTeaser zh={zh} />}
       {hub && <VideoToolDirectory locale={locale} />}
 
       {(hub || page === '/video-upscaler') && <VideoUpscaleLabLink locale={locale} />}

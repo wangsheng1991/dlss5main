@@ -143,6 +143,14 @@
       "destination": "/video-studio/index.html"
     },
     {
+      "source": "/live-virtual-try-on",
+      "destination": "/live-virtual-try-on/index.html"
+    },
+    {
+      "source": "/zh/live-virtual-try-on",
+      "destination": "/zh/live-virtual-try-on/index.html"
+    },
+    {
       "source": "/zh/video-studio",
       "destination": "/zh/video-studio/index.html"
     },
