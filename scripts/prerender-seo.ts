@@ -62,6 +62,8 @@ import { VISUAL_ENHANCER_COPY, visualEnhancerSchema, type VisualEnhancerLocale }
 import { TOGETHER_ZH, togetherZhSchema } from '../src/content/togetherZh';
 import { TOPAZ_FREE, topazFreeMailto, topazFreeSchema } from '../src/content/topazFree';
 import { GTA6_DUO, gta6DuoPath, gta6DuoSchema } from '../src/content/gta6Duo';
+import { TRY_ON_REFERENCES, tryOnReferencesPath, tryOnReferencesSchema } from '../src/content/tryOnReferences';
+import TryOnReferencesBody from '../src/components/TryOnReferencesBody';
 import { AI_OVERVIEW_DEFINITION } from '../src/content/seoDefinitions';
 import { PODCAST_EPISODES, PODCAST_INDEX_DESCRIPTION, type PodcastEpisode } from '../src/content/podcast';
 import { EXPANSION_PAGES, type ExpansionPage } from '../src/content/seoExpansion';
@@ -1299,6 +1301,8 @@ if (profileHas('tools')) {
   writeRoute(TOPAZ_FREE.zhPath, renderTopazFree('zh'));
   writeRoute(GTA6_DUO.path, renderGta6Duo('en'));
   writeRoute(GTA6_DUO.zhPath, renderGta6Duo('zh'));
+  writeRoute(TRY_ON_REFERENCES.path, renderTryOnReferences('en'));
+  writeRoute(TRY_ON_REFERENCES.zhPath, renderTryOnReferences('zh'));
 }
 if (profileHas('useCases')) for (const item of USE_CASES) writeRoute(item.path, renderUseCaseLanding(item));
 if (profileHas('microTools')) {
@@ -1545,6 +1549,32 @@ function renderGta6Duo(locale: 'en' | 'zh'): string {
       { hrefLang: 'en', href: `${BASE_URL}${GTA6_DUO.path}` },
       { hrefLang: 'zh-CN', href: `${BASE_URL}${GTA6_DUO.zhPath}` },
       { hrefLang: 'x-default', href: `${BASE_URL}${GTA6_DUO.path}` },
+    ],
+  }), root);
+}
+
+/**
+ * The try-on reference page (`/ai-try-on-reference-library`, `/zh/ai-try-on-reference-library`).
+ *
+ * Written from the same component the app routes to rather than rebuilt as a string: the page is all
+ * text, so the document a crawler reads and the document a browser hydrates are the same markup. The
+ * body links with plain anchors for exactly that reason — there is no router under
+ * `renderToStaticMarkup`.
+ */
+function renderTryOnReferences(locale: 'en' | 'zh'): string {
+  const copy = TRY_ON_REFERENCES[locale];
+  const root = renderToStaticMarkup(createElement(TryOnReferencesBody, { locale }));
+  return withRoot(withHead(TEMPLATE, {
+    title: copy.title,
+    description: copy.description,
+    canonicalPath: tryOnReferencesPath(locale),
+    language: copy.language,
+    keywords: [...copy.keywords],
+    structuredData: tryOnReferencesSchema(locale, BASE_URL),
+    alternates: [
+      { hrefLang: 'en', href: `${BASE_URL}${TRY_ON_REFERENCES.path}` },
+      { hrefLang: 'zh-CN', href: `${BASE_URL}${TRY_ON_REFERENCES.zhPath}` },
+      { hrefLang: 'x-default', href: `${BASE_URL}${TRY_ON_REFERENCES.path}` },
     ],
   }), root);
 }
