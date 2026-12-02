@@ -19,6 +19,8 @@ export const TRY_ON_REFERENCES = {
   path: '/ai-try-on-reference-library',
   zhPath: '/zh/ai-try-on-reference-library',
   checkedDate: '2026-12-01',
+  /** The three references of one recorded run, side by side, for social cards. */
+  og: '/examples/tryon-20261202/social.jpg',
   sources: [
     { label: 'atuizz/posewear — README and library table (MIT, checked 1 December 2026)', url: 'https://github.com/atuizz/posewear' },
     { label: '衣姿 PoseWear — official site', url: 'https://posewear.pages.dev/' },
@@ -115,6 +117,38 @@ export const TRY_ON_REFERENCES = {
     ctaNote: 'Two images required · person first, garment second · about a minute · 1 credit',
     sampleHeading: 'Try the two-reference workflow',
     sampleLead: 'The studio takes the person photo and the garment reference and keeps the face, pose and background as stable as the edit allows. Run one sample before you upload anything you care about.',
+    caseHeading: 'One run, three pictures',
+    caseLead: 'A recorded run from 25 September 2026: the same person photo and the same pose, one garment photo, 58 seconds, a 768 × 1024 result. Read the face, the background and the trousers against the first picture — that is the whole check.',
+    caseInputs: [
+      {
+        src: '/examples/tryon-person.jpg', width: 675, height: 900,
+        label: 'Reference 01 — person photo',
+        alt: 'A standing studio portrait of a woman in a white T-shirt and grey trousers, front-lit against a plain wall',
+      },
+      {
+        src: '/examples/tryon-garment.jpg', width: 525, height: 700,
+        label: 'Reference 02 — garment photo',
+        alt: 'A rust-coloured bomber jacket on a hanger, held up in front of a grey wall',
+      },
+    ],
+    caseOutput: {
+      src: '/examples/tryon-after.jpg', width: 675, height: 900,
+      label: 'The run — 768 × 1024',
+      alt: 'The same portrait wearing the rust bomber jacket instead of the white T-shirt, with the face, pose and background unchanged',
+    },
+    caseLookHeading: 'What moved, and what did not',
+    caseLook: [
+      'The rust colour, the ribbed cuffs and the zip come from the garment photo.',
+      'Face, hair, pose and the plain background are the ones in the person photo.',
+      'The trousers the person already wore are untouched — one run replaces one garment, so a top and a bottom need two runs.',
+    ],
+    detailsHeading: 'Three places to look at 100%',
+    detailsLead: 'Crops of the result above, taken from the delivered picture rather than rendered again. These are the parts a try-on gets right — and the parts a rushed one loses first.',
+    details: [
+      { src: '/examples/tryon-20261202/detail-collar.jpg', width: 640, height: 480, label: 'Collar and zip', alt: 'Close crop of the jacket collar and zip in the try-on result', text: 'Stand collar height and where the zip pull sits — both come from the garment photo, not from the prompt.' },
+      { src: '/examples/tryon-20261202/detail-cuff.jpg', width: 640, height: 480, label: 'Ribbed cuff', alt: 'Close crop of the ribbed jacket cuff and hem in the try-on result', text: 'The rib direction and how tightly the cuff closes. Fine ribbing is the first thing to smear.' },
+      { src: '/examples/tryon-20261202/detail-hem.jpg', width: 640, height: 478, label: 'Hem over the trousers', alt: 'Close crop of the jacket hem sitting over the grey trousers in the try-on result', text: 'Where the hem ends and whether the waistband underneath got stretched or eaten.' },
+    ],
   },
   zh: {
     language: 'zh-CN' as const,
@@ -201,6 +235,38 @@ export const TRY_ON_REFERENCES = {
     ctaNote: '需要两张图 · 人像先、服装后 · 约一分钟 · 1 积分',
     sampleHeading: '先跑一次两图流程',
     sampleLead: 'Studio 收人像照和服装参考，在生成能保住的范围里维持脸、姿势与背景。先跑一次示例，再传你在意的图。',
+    caseHeading: '一次运行，三张图',
+    caseLead: '2026 年 9 月 25 日的实测：同一张人像照、同一个姿势，加一张服装图，58 秒，产出 768 × 1024。拿第一张图对脸、对背景、对裤子——核对就是这三件事。',
+    caseInputs: [
+      {
+        src: '/examples/tryon-person.jpg', width: 675, height: 900,
+        label: '参考 01 · 人像照',
+        alt: '一张正面站姿的摄影棚人像：白 T 恤配灰裤子的女性，平光，纯色背景',
+      },
+      {
+        src: '/examples/tryon-garment.jpg', width: 525, height: 700,
+        label: '参考 02 · 服装图',
+        alt: '一件铁锈色的飞行员夹克挂在衣架上，被举在灰色墙面前',
+      },
+    ],
+    caseOutput: {
+      src: '/examples/tryon-after.jpg', width: 675, height: 900,
+      label: '运行结果 · 768 × 1024',
+      alt: '同一张人像换穿了那件铁锈色夹克、不再是白 T 恤，脸、姿势与背景都没有变',
+    },
+    caseLookHeading: '哪里变了，哪里没变',
+    caseLook: [
+      '铁锈色、罗纹袖口和拉链来自服装图。',
+      '脸、头发、姿势与纯色背景分别来自人像照。',
+      '人像原本穿的灰裤子没动——一次运行只换一件，上衣加下装要跑两次。',
+    ],
+    detailsHeading: '按 100% 该看的三个地方',
+    detailsLead: '上面那张结果的局部裁切，取自交付图本身，没有重新生成。这几处是试衣图做得对的地方，也是赶工时最先崩的地方。',
+    details: [
+      { src: '/examples/tryon-20261202/detail-collar.jpg', width: 640, height: 480, label: '领口与拉链', alt: '试衣结果里领口与拉链的局部特写', text: '立领的高度、拉链头落在哪，这两样都来自服装图，不来自提示词。' },
+      { src: '/examples/tryon-20261202/detail-cuff.jpg', width: 640, height: 480, label: '袖口罗纹', alt: '试衣结果里袖口罗纹与下摆的局部特写', text: '罗纹的方向和收口的松紧。细密的罗纹是第一个糊掉的地方。' },
+      { src: '/examples/tryon-20261202/detail-hem.jpg', width: 640, height: 478, label: '下摆与裤腰', alt: '试衣结果里下摆压在灰裤子上的局部特写', text: '下摆停在哪，底下的裤腰有没有被拉长或吃掉。' },
+    ],
   },
 };
 
@@ -224,6 +290,7 @@ export function tryOnReferencesSchema(locale: TryOnReferencesLocale, baseUrl = S
         description: copy.description,
         inLanguage: copy.language,
         dateModified: TRY_ON_REFERENCES.checkedDate,
+        image: `${baseUrl}${TRY_ON_REFERENCES.og}`,
         isPartOf: { '@type': 'WebSite', name: 'DLSS5NVIDIA', url: baseUrl },
       },
       {

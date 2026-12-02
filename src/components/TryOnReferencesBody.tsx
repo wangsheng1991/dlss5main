@@ -24,6 +24,33 @@ export default function TryOnReferencesBody({ locale }: { locale: TryOnReference
         <p className="mt-4 text-xs leading-relaxed text-zinc-400">{copy.attributionNote}</p>
       </header>
 
+      <figure className="mt-12">
+        <figcaption className="max-w-3xl">
+          <h2 className="text-2xl font-bold text-white">{copy.caseHeading}</h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">{copy.caseLead}</p>
+        </figcaption>
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+          {copy.caseInputs.map(input => (
+            <figure key={input.src} className="overflow-hidden rounded-xl border border-outline-variant/20 bg-surface-low">
+              <img src={input.src} alt={input.alt} width={input.width} height={input.height} loading="lazy" decoding="async" className="w-full object-cover" />
+              <figcaption className="px-3 py-2 text-xs text-zinc-400">{input.label}</figcaption>
+            </figure>
+          ))}
+          <figure className="col-span-2 overflow-hidden rounded-xl border border-primary/40 bg-surface-low sm:col-span-1">
+            <img src={copy.caseOutput.src} alt={copy.caseOutput.alt} width={copy.caseOutput.width} height={copy.caseOutput.height} fetchPriority="high" decoding="async" className="w-full object-cover" />
+            <figcaption className="px-3 py-2 text-xs text-primary">{copy.caseOutput.label}</figcaption>
+          </figure>
+        </div>
+        <div className="mt-6 rounded-xl border border-outline-variant/20 bg-surface-low p-5">
+          <h3 className="text-sm font-semibold text-white">{copy.caseLookHeading}</h3>
+          <ul className="mt-3 space-y-2 text-sm leading-relaxed text-zinc-300">
+            {copy.caseLook.map(item => (
+              <li key={item} className="flex gap-2"><span aria-hidden="true" className="text-primary">·</span>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </figure>
+
       <section className="mt-14" aria-labelledby="inputs-heading">
         <h2 id="inputs-heading" className="text-2xl font-bold text-white">{copy.inputsHeading}</h2>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">{copy.inputsIntro}</p>
@@ -64,6 +91,22 @@ export default function TryOnReferencesBody({ locale }: { locale: TryOnReference
               <h3 className="mt-2 text-lg font-semibold text-white">{step.name}</h3>
               <p className="mt-3 text-sm leading-relaxed text-zinc-400">{step.text}</p>
             </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-14" aria-labelledby="details-heading">
+        <h2 id="details-heading" className="text-2xl font-bold text-white">{copy.detailsHeading}</h2>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">{copy.detailsLead}</p>
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {copy.details.map(detail => (
+            <figure key={detail.src} className="overflow-hidden rounded-xl border border-outline-variant/20 bg-surface-low">
+              <img src={detail.src} alt={detail.alt} width={detail.width} height={detail.height} loading="lazy" decoding="async" className="w-full bg-black/20 object-cover" />
+              <figcaption className="p-4">
+                <p className="text-xs uppercase tracking-widest text-primary">{detail.label}</p>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-400">{detail.text}</p>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </section>

@@ -1569,6 +1569,7 @@ function renderTryOnReferences(locale: 'en' | 'zh'): string {
     description: copy.description,
     canonicalPath: tryOnReferencesPath(locale),
     language: copy.language,
+    image: TRY_ON_REFERENCES.og,
     keywords: [...copy.keywords],
     structuredData: tryOnReferencesSchema(locale, BASE_URL),
     alternates: [

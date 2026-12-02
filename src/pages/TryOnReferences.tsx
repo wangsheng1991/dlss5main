@@ -22,6 +22,7 @@ export default function TryOnReferences({ locale }: { locale: TryOnReferencesLoc
         keywords={[...copy.keywords]}
         canonical={tryOnReferencesPath(locale)}
         language={copy.language}
+        image={TRY_ON_REFERENCES.og}
         alternates={[
           { hrefLang: 'en', href: `${SITE_URL}${TRY_ON_REFERENCES.path}` },
           { hrefLang: 'zh-CN', href: `${SITE_URL}${TRY_ON_REFERENCES.zhPath}` },
