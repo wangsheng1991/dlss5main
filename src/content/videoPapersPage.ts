@@ -68,7 +68,7 @@ export const VIDEO_PAPERS_PAGE = {
     method: [
       '来源：huggingface.co/papers/date 的每日列表，每天读一次。标题、摘要和视频都是作者本人的内容，这一页只做计数和链接。',
       '「带视频」的判定标准：该论文的媒体列表里有 mp4、mov 或 webm 文件。GIF 演示和静态封面不计入，所以上面的数字是下限，不是上限。',
-      '顺序就是 Hugging Face 当天的顺序，不是我们的排名、评分或推荐。',
+      '顺序就是 Hugging Face 当天的顺序，不是我们的排名、评分或推荐；摘要照作者原文引用（大多是英文），本站不翻译也不改写。',
       '视频从 cdn-uploads.huggingface.co 直接播放，从不复制到本站。如果某段视频打不开，或作者已替换，以论文页上的当前文件为准。',
     ],
     latestHeading: (date: string) => `${date} 的清单`,

@@ -80,6 +80,7 @@ export default function Footer() {
               {profileHas('about') && <li><Link className="text-zinc-500 hover:text-nvidia-green text-sm transition-colors" to="/about">{t('navbar.about')}</Link></li>}
               {profileHas('tools') && <li><Link className="text-zinc-500 hover:text-nvidia-green text-sm transition-colors" to="/game-character-style">Game character cases</Link></li>}
               {profileHas('tools') && <li><Link className="text-zinc-500 hover:text-nvidia-green text-sm transition-colors" to="/video-upscaler">Video upscaler workflow</Link></li>}
+              {profileHas('tools') && <li><Link className="text-zinc-500 hover:text-nvidia-green text-sm transition-colors" to={i18n.language.startsWith('zh') ? '/zh/ai-papers-with-video' : '/ai-papers-with-video'}>{i18n.language.startsWith('zh') ? '每天带演示视频的论文' : 'Papers with a video, daily'}</Link></li>}
             </ul>
           </div>
 
