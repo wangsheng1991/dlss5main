@@ -14,6 +14,7 @@ This site is independent. Its browser image workflow is not NVIDIA's in-game DLS
 - Interior design: https://www.dlss5nvidia.com/interior-design
 - Portrait retouch: https://www.dlss5nvidia.com/portrait-retouch
 - Virtual try-on: https://www.dlss5nvidia.com/virtual-try-on
+- Try-on references, and the MIT pose/outfit library that supplies two of the three (Chinese edition at /zh/ai-try-on-reference-library): https://www.dlss5nvidia.com/ai-try-on-reference-library
 - Studio request guide: https://www.dlss5nvidia.com/download
 
 ## Browser workflow and limits
