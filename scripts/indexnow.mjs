@@ -21,6 +21,11 @@ const sitemapPath = resolve(root, valueFor('--sitemap', 'dist/sitemap.xml'));
 const sitemapUrl = valueFor('--sitemap-url', process.env.INDEXNOW_SITEMAP_URL || 'https://www.dlss5nvidia.com/sitemap.xml');
 const host = valueFor('--host', process.env.INDEXNOW_HOST || new URL(sitemapUrl).host);
 const dryRun = args.has('--dry-run');
+/** `--url=https://…` (repeatable) submits just those pages — what a single updated page needs. */
+const explicitUrls = process.argv.slice(2)
+  .filter(item => item.startsWith('--url='))
+  .map(item => item.slice('--url='.length).trim())
+  .filter(Boolean);
 const keyFromEnv = process.env.INDEXNOW_KEY?.trim();
 const keyFile = readdirSync(resolve(root, 'public'))
   .filter(file => /^[A-Za-z0-9-]{8,128}\.txt$/.test(file))
@@ -36,16 +41,18 @@ const xml = readFileSync(sitemapPath, 'utf8');
 const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1].trim()).filter(Boolean);
 const uniqueUrls = [...new Set(urls)];
 if (uniqueUrls.length === 0) throw new Error(`No URLs found in ${sitemapPath}`);
-if (uniqueUrls.length > 10_000) throw new Error(`IndexNow accepts at most 10,000 URLs per request; found ${uniqueUrls.length}`);
+
+const submittedUrls = explicitUrls.length ? [...new Set(explicitUrls)] : uniqueUrls;
+if (submittedUrls.length > 10_000) throw new Error(`IndexNow accepts at most 10,000 URLs per request; found ${submittedUrls.length}`);
 
 const payload = {
   host,
   key,
   keyLocation: `https://${host}/${key}.txt`,
-  urlList: uniqueUrls,
+  urlList: submittedUrls,
 };
 if (dryRun) {
-  console.log(JSON.stringify({ endpoint: 'https://api.indexnow.org/indexnow', host, urls: uniqueUrls.length, keyLocation: payload.keyLocation }, null, 2));
+  console.log(JSON.stringify({ endpoint: 'https://api.indexnow.org/indexnow', host, urls: submittedUrls.length, keyLocation: payload.keyLocation }, null, 2));
   process.exit(0);
 }
 
@@ -59,7 +66,7 @@ for (let attempt = 1; attempt <= 3; attempt += 1) {
     });
     const body = await response.text();
     if (!response.ok) throw new Error(`HTTP ${response.status}: ${body.slice(0, 400)}`);
-    console.log(`IndexNow accepted ${uniqueUrls.length} URLs for ${host} (HTTP ${response.status}).`);
+    console.log(`IndexNow accepted ${submittedUrls.length} URLs for ${host} (HTTP ${response.status}).`);
     process.exit(0);
   } catch (error) {
     lastError = error;

@@ -66,6 +66,8 @@ import { TRY_ON_REFERENCES, tryOnReferencesPath, tryOnReferencesSchema } from '.
 import TryOnReferencesBody from '../src/components/TryOnReferencesBody';
 import GalleryBody from '../src/components/GalleryBody';
 import { GALLERY_PAGE, galleryPath, gallerySchema } from '../src/content/galleryPage';
+import VideoPapersBody from '../src/components/VideoPapersBody';
+import { VIDEO_PAPERS_PAGE, videoPapersPath, videoPapersSchema } from '../src/content/videoPapersPage';
 import { AI_OVERVIEW_DEFINITION } from '../src/content/seoDefinitions';
 import { PODCAST_EPISODES, PODCAST_INDEX_DESCRIPTION, type PodcastEpisode } from '../src/content/podcast';
 import { EXPANSION_PAGES, type ExpansionPage } from '../src/content/seoExpansion';
@@ -1307,6 +1309,8 @@ if (profileHas('tools')) {
   writeRoute(TRY_ON_REFERENCES.zhPath, renderTryOnReferences('zh'));
   writeRoute(GALLERY_PAGE.path, renderGallery('en'));
   writeRoute(GALLERY_PAGE.zhPath, renderGallery('zh'));
+  writeRoute(VIDEO_PAPERS_PAGE.path, renderVideoPapers('en'));
+  writeRoute(VIDEO_PAPERS_PAGE.zhPath, renderVideoPapers('zh'));
 }
 if (profileHas('useCases')) for (const item of USE_CASES) writeRoute(item.path, renderUseCaseLanding(item));
 if (profileHas('microTools')) {
@@ -1606,6 +1610,30 @@ function renderGallery(locale: 'en' | 'zh'): string {
       { hrefLang: 'en', href: `${BASE_URL}${GALLERY_PAGE.path}` },
       { hrefLang: 'zh-CN', href: `${BASE_URL}${GALLERY_PAGE.zhPath}` },
       { hrefLang: 'x-default', href: `${BASE_URL}${GALLERY_PAGE.path}` },
+    ],
+  }), root);
+}
+
+/**
+ * The daily video-paper index (`/ai-papers-with-video`, `/zh/ai-papers-with-video`).
+ *
+ * The document is the component's own markup: the list, the abstracts and the `<video>` elements
+ * are the page, so a crawler that never runs JavaScript still reads every paper in it.
+ */
+function renderVideoPapers(locale: 'en' | 'zh'): string {
+  const copy = VIDEO_PAPERS_PAGE[locale];
+  const root = renderToStaticMarkup(createElement(VideoPapersBody, { locale }));
+  return withRoot(withHead(TEMPLATE, {
+    title: copy.title,
+    description: copy.description,
+    canonicalPath: videoPapersPath(locale),
+    language: copy.language,
+    keywords: [...copy.keywords],
+    structuredData: videoPapersSchema(locale, BASE_URL),
+    alternates: [
+      { hrefLang: 'en', href: `${BASE_URL}${VIDEO_PAPERS_PAGE.path}` },
+      { hrefLang: 'zh-CN', href: `${BASE_URL}${VIDEO_PAPERS_PAGE.zhPath}` },
+      { hrefLang: 'x-default', href: `${BASE_URL}${VIDEO_PAPERS_PAGE.path}` },
     ],
   }), root);
 }
