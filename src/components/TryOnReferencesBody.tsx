@@ -51,6 +51,22 @@ export default function TryOnReferencesBody({ locale }: { locale: TryOnReference
         </div>
       </figure>
 
+      <section className="mt-14" aria-labelledby="details-heading">
+        <h2 id="details-heading" className="text-2xl font-bold text-white">{copy.detailsHeading}</h2>
+        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">{copy.detailsLead}</p>
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {copy.details.map(detail => (
+            <figure key={detail.src} className="overflow-hidden rounded-xl border border-outline-variant/20 bg-surface-low">
+              <img src={detail.src} alt={detail.alt} width={detail.width} height={detail.height} loading="lazy" decoding="async" className="w-full bg-black/20 object-cover" />
+              <figcaption className="p-4">
+                <p className="text-xs uppercase tracking-widest text-primary">{detail.label}</p>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-400">{detail.text}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
       <section className="mt-14" aria-labelledby="inputs-heading">
         <h2 id="inputs-heading" className="text-2xl font-bold text-white">{copy.inputsHeading}</h2>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">{copy.inputsIntro}</p>
@@ -91,22 +107,6 @@ export default function TryOnReferencesBody({ locale }: { locale: TryOnReference
               <h3 className="mt-2 text-lg font-semibold text-white">{step.name}</h3>
               <p className="mt-3 text-sm leading-relaxed text-zinc-400">{step.text}</p>
             </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-14" aria-labelledby="details-heading">
-        <h2 id="details-heading" className="text-2xl font-bold text-white">{copy.detailsHeading}</h2>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">{copy.detailsLead}</p>
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {copy.details.map(detail => (
-            <figure key={detail.src} className="overflow-hidden rounded-xl border border-outline-variant/20 bg-surface-low">
-              <img src={detail.src} alt={detail.alt} width={detail.width} height={detail.height} loading="lazy" decoding="async" className="w-full bg-black/20 object-cover" />
-              <figcaption className="p-4">
-                <p className="text-xs uppercase tracking-widest text-primary">{detail.label}</p>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-400">{detail.text}</p>
-              </figcaption>
-            </figure>
           ))}
         </div>
       </section>

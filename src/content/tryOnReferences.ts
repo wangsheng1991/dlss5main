@@ -40,7 +40,7 @@ export const TRY_ON_REFERENCES = {
     ],
     eyebrow: 'Reference-led try-on',
     heading: 'Three References Decide the Try-On',
-    lead: 'The model is the last step, not the first. Before anything is generated you choose a person photo, a pose and a garment, and those three choices fix most of the outcome: the face you keep, the body the clothes are drawn onto, and the cut, colour and fold of the item. This page is about choosing them, and about a free library that supplies the pose and the outfit.',
+    lead: 'The model is the last step. Before anything is generated you choose three references — a person photo, a pose and a garment — and they fix most of the outcome. Here is what each one decides, and a free library that supplies two of them.',
     attributionNote: 'PoseWear (衣姿) is an independent open-source project under the MIT licence. This page is a guide to using it; we are not affiliated with it, we do not host it, and no asset from it is published here.',
     inputsHeading: 'What each reference controls',
     inputsIntro: 'Three inputs, three different failure modes. Getting one wrong is what "the try-on looks off" usually means.',
@@ -59,7 +59,7 @@ export const TRY_ON_REFERENCES = {
       },
     ],
     libraryHeading: 'Where the pose and the outfit come from',
-    libraryLead: 'Building a reference board by hand is where most of the time goes. 衣姿 PoseWear is a free, MIT-licensed reference library that already holds one, and it runs entirely in the browser: no account, no subscription, and the project states that an API key you paste in stays in your own browser storage. Its own README is the source for every number below; checked 1 December 2026.',
+    libraryLead: 'Building a reference board by hand is where the time goes. 衣姿 PoseWear is a free MIT library that already holds one — browser only, no account, and the project states that a key you paste in stays on your machine. Every number below is from its README, checked 1 December 2026.',
     libraryFactsHeading: 'What is in it',
     libraryFacts: [
       '12 libraries, 5,700+ references in total.',
@@ -77,19 +77,19 @@ export const TRY_ON_REFERENCES = {
     steps: [
       {
         name: 'Pick the pose first',
-        text: 'Choose the stance the final picture should have, then keep it. Changing pose after the garment is chosen means re-reading every fold against a new body position.',
+        text: 'Choose the stance the final picture should have, then keep it — changing it later means re-reading every fold against a new body position.',
       },
       {
         name: 'Choose the garment and read it back',
-        text: 'Name what matters: cut, sleeve length, colour, the one detail you would complain about if it moved. That list is what you will check in the result.',
+        text: 'Name what matters — cut, sleeve length, colour, the one detail you would complain about if it moved — because that list is what you check afterwards.',
       },
       {
         name: 'Take or choose the person photo',
-        text: 'Match the light direction to the pose reference where you can. A front-lit portrait against a side-lit pose is the most common reason a good try-on still looks pasted.',
+        text: 'Match its light direction to the pose reference. A front-lit portrait against a side-lit pose is the usual reason a good try-on still looks pasted.',
       },
       {
         name: 'Run it in the studio and inspect at full size',
-        text: 'Person first, garment second, then compare the face, hands, hem, logos and repeated patterns against both references before you use the picture anywhere.',
+        text: 'Person first, garment second, then compare face, hands, hem, logos and repeated patterns against both references.',
       },
     ],
     limitsHeading: 'What a try-on is not',
@@ -158,7 +158,7 @@ export const TRY_ON_REFERENCES = {
     keywords: ['ai 试衣 参考', '衣姿 posewear', 'posewear', '虚拟试衣 姿势参考', '服装参考 素材库', '自带 api key 的 ai 试衣'],
     eyebrow: '从参考开始',
     heading: '试衣图是由三张参考决定的',
-    lead: '模型是最后一步，不是第一步。出图之前你先定了三样东西：人像照、姿势、服装；这三样基本决定了结果——保住的是谁的脸、衣服画在什么体态上、以及单品的剪裁、颜色与褶子。这篇就讲这三样怎么选，以及一个免费参考库怎么补上前两项。',
+    lead: '模型是最后一步。出图之前，你先定了三张参考——人像照、姿势、服装，结果基本由它们决定。下面讲各自决定什么，以及一个免费库怎么补上前两项。',
     attributionNote: '「衣姿 PoseWear」是一个独立的开源项目（MIT 许可）。本文是使用说明：我们与它没有隶属关系，不托管它，也没有在本文中使用它的任何素材。',
     inputsHeading: '三种参考各决定什么',
     inputsIntro: '三张输入，三种不同的失败方式。多数「试衣看着不对劲」，都能落回其中一张。',
@@ -177,7 +177,7 @@ export const TRY_ON_REFERENCES = {
       },
     ],
     libraryHeading: '姿势和服装从哪来',
-    libraryLead: '从零拼参考板，时间基本都耗在这。衣姿 PoseWear 是一个免费的 MIT 参考库，已经把这块整理好了，而且完全跑在浏览器里：不需要账号、没有订阅，项目声明你填进去的 API Key 只留在本机浏览器存储里。下面每个数字都来自它自己的 README，核对日期 2026 年 12 月 1 日。',
+    libraryLead: '从零拼参考板，时间基本都耗在这。衣姿 PoseWear 是免费的 MIT 参考库，已经把这块整理好了：纯浏览器、不需要账号，项目声明你填进去的 Key 只留在本机。下面的数字都来自它自己的 README，核对日期 2026 年 12 月 1 日。',
     libraryFactsHeading: '里面有什么',
     libraryFacts: [
       '12 个素材库，合计 5,700+ 条参考。',
@@ -195,19 +195,19 @@ export const TRY_ON_REFERENCES = {
     steps: [
       {
         name: '先定姿势',
-        text: '先定下最终画面里的体态，然后别动它。衣服选完再换姿势，等于让每一道褶子对着一个新的身体重新读一遍。',
+        text: '先定下最终画面里的体态，然后别动它——之后换姿势，等于让每道褶子对着一个新身体重读一遍。',
       },
       {
         name: '选服装，并把它读回来',
-        text: '写下你在意的点：版型、袖长、颜色、哪一个细节挪了你会不满。这张清单就是你待会儿验图的标准。',
+        text: '写下你在意的点：版型、袖长、颜色、挪了你会不满的那个细节；这张清单就是你待会儿验图的标准。',
       },
       {
         name: '拍或挑人像照',
-        text: '能对上就让人像的光向和姿势参考一致。正面光的人像配侧光的姿势，是「试衣图为什么像贴上去的」最常见的原因。',
+        text: '让人像的光向对上姿势参考。正面光的人像配侧光的姿势，是「试衣图为什么像贴上去的」最常见的原因。',
       },
       {
         name: '在 Studio 里出图，并按原尺寸核对',
-        text: '人像先、服装后，然后对着两张参考检查脸、手、下摆、logo 和重复图案，确认之后再拿去用。',
+        text: '人像先、服装后；出图后对脸、手、下摆、logo 和重复图案各查一遍。',
       },
     ],
     limitsHeading: '试衣不是这些',
