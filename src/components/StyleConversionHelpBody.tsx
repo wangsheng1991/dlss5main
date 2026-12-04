@@ -17,7 +17,7 @@ export default function StyleConversionHelpBody({ locale = 'en' }: { locale?: St
     <section className="mt-12 rounded-2xl border border-outline-variant/20 bg-surface-low p-5 sm:p-7" aria-labelledby="help-visual-heading">
       <h2 id="help-visual-heading" className="text-2xl font-headline font-bold text-white">{copy.visualHeading}</h2>
       <p className="mt-3 text-sm leading-relaxed text-zinc-400">{copy.visualNote}</p>
-      <div className="mt-6 grid sm:grid-cols-2 gap-4">{STYLE_HELP_IMAGES.game.map((img, i) => <figure key={img.src} className="overflow-hidden rounded-xl border border-outline-variant/20"><img src={img.src} width={img.width} height={img.height} alt={copy.gameAlts[i]} className="w-full h-auto" loading="lazy"/><figcaption className="p-3 text-sm text-zinc-300">{copy.gameLabels[i]}</figcaption></figure>)}</div>
+      <div className="mt-6 grid sm:grid-cols-2 gap-4">{STYLE_HELP_IMAGES.game.map((img, i) => <figure key={img.src} className="overflow-hidden rounded-xl border border-outline-variant/20"><img src={img.src} width={img.width} height={img.height} alt={copy.gameAlts[i]} className="w-full h-auto" loading={i === 0 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : undefined}/><figcaption className="p-3 text-sm text-zinc-300">{copy.gameLabels[i]}</figcaption></figure>)}</div>
     </section>
     {copy.groups.map((group, groupIndex) => <section key={group.title} className="mt-14" aria-labelledby={`help-group-${groupIndex}`}>
       <p className="text-primary text-xs font-label tracking-widest">0{groupIndex + 1}</p>

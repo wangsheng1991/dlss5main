@@ -56,7 +56,7 @@ export const VISUAL_ENHANCER_COPY = {
     description: 'DLSS 5 视觉增强器：免登录运行免费示例，先对比光照、材质与细节变化，再登录处理自己的图片。独立图像工作流，不是 NVIDIA DLSS 游戏运行时。',
     eyebrow: '免费浏览器视觉增强器',
     heading: 'DLSS 5 视觉增强器在线使用',
-    lead: 'DLSS5NVIDIA 主做人物风格转换。本入口仅增强图片，缓存示例免费，上传自己的图见定价。',
+    lead: 'DLSS5NVIDIA 以游戏人物风格转换为主线。本入口只增强图片：缓存示例免费，上传自己的图见定价。',
     sampleHeading: '先免费运行一个示例',
     sampleIntro: '缓存示例不需要登录，也不需要上传。查看结果、下载结果，或登录后在本页增强自己的图片。',
     run: '免费试用示例 · 一键运行',
