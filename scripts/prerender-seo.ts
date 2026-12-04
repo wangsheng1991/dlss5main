@@ -1362,7 +1362,7 @@ function renderHomeZh(): string {
   };
   const root = `<div id="static-fallback">
       <h1>DLSS 5 风格转换器在线版</h1>
-      <p>DLSS5NVIDIA 游戏人物风格转换：改变光照材质。缓存示例免费，自传图见定价。</p>
+      <p>DLSS5NVIDIA 游戏人物风格转换：改变光照材质。缓存示例免费，上传自己的图见定价。</p>
       <p><a href="/dashboard?tool=game-character-style&amp;sample=characterStyle">免账号试一个缓存示例</a> · <a href="/dashboard?tool=game-character-style">登录后上传自己的图片</a> · <a href="/zh/download">申请 DLSS5 Studio</a></p>
       <p>只想让已有图片更清晰，而不是改变它的风格？先<a href="/zh/visual-enhancer">运行免登录视觉增强示例</a>，再打开<a href="/image-quality-enhancer">图像质量增强工作流</a>处理自己的图片。</p>
       <p>在几种图像工作流之间犹豫？<a href="/comparisons">对比 AI 图像工具</a>：可运行的示例、带来源的说明，以及一套可重复的检查清单。</p>
