@@ -185,53 +185,19 @@
       "status": "PASS"
     },
     {
-      "path": "/guides",
-      "faq_visible_and_schema_exact": 15,
-      "new_questions": 12,
-      "H2": [
-        "Start with evidence",
-        "Try before signing in",
-        "Keep the distinction clear",
-        "A four-step way to use this hub",
-        "What to record when you test a result",
-        "Character style conversion versus Super Resolution",
-        "Why a larger image target can hit a size ceiling",
-        "Turn the guide into a reviewable test",
-        "Sources and boundaries",
-        "Frequently asked questions",
-        "Related"
-      ],
-      "about": [
-        "DLSS 5-style character conversion",
-        "Neural rendering",
-        "Super Resolution",
-        "DLSS5 Studio"
-      ],
+      "path": "/style-conversion-help",
+      "faq_visible_and_schema_exact": 12,
+      "images": 4,
+      "group_navigation_blocks": 3,
+      "original_guide_faqs": 3,
       "status": "PASS"
     },
     {
-      "path": "/zh/guides",
-      "faq_visible_and_schema_exact": 15,
-      "new_questions": 12,
-      "H2": [
-        "先看证据",
-        "先试再登录",
-        "分清官方边界",
-        "使用本指南中心的四步路径",
-        "测试结果时应记录什么",
-        "人物风格转换与超分辨率有什么不同",
-        "为什么更大的图片目标会触及尺寸上限",
-        "把阅读变成一次可复核的体验",
-        "来源与边界",
-        "常见问题",
-        "相关"
-      ],
-      "about": [
-        "DLSS 5-style character conversion",
-        "Neural rendering",
-        "Super Resolution",
-        "DLSS5 Studio"
-      ],
+      "path": "/zh/style-conversion-help",
+      "faq_visible_and_schema_exact": 12,
+      "images": 4,
+      "group_navigation_blocks": 3,
+      "original_guide_faqs": 3,
       "status": "PASS"
     }
   ],

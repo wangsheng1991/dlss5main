@@ -1,61 +1,52 @@
-Serves R1–R5 / SHOU-POSITIONING-1. 主线保持游戏人物风格转换与 Studio 交付，图片增强为入口。
+Serves R1–R5 / SHOU-POSITIONING-1. 主线仍为游戏人物风格转换与 Studio 交付。
 
-# GEO implementation report — 2026-12-04
+# GEO final revision — dedicated FOQ page (2026-12-04)
 
-## Result / 交付状态
+本报告覆盖首轮67b5aca中的“复用guides”结论。按王胜更新的第5节，问答迁到新站内页：
+- `/style-conversion-help`
+- `/zh/style-conversion-help`
 
-已完成工单中的数据基线、CIT → SOM → BLUF/MEN+ENT/IGN → FOQ，以及本地构建与浏览器验收。工作分支 `geo-20261202`，从本次 fetch 后的 `origin/main`（`785df7b515ed0c962ed0dcb52ebe9fa2ecfe8b6a`）创建；没有携带本地 main 的未推送文档提交。**没有 push、没有部署；线上仍是原版。**
+分支仍是 `geo-20261202`，没有push或部署。首轮真实GSC基线与四类页面BLUF继续保留；原始数据未改。GSC窗口与数值见gsc-baseline.json / gsc-baseline.md。
 
-GSC 只通过已登录 Chrome（Sheng Wang / wustwangsheng@gmail.com）读取 `sc-domain:dlss5nvidia.com`：
+## Scope and intent
+新slug为3个英文词，来自CIT的online/image-converter/Studio问题簇，承担“试用前的路径选择与排障”；工具执行、软件下载、技术目录仍分别由原页面负责。不是同义工具页，不承诺新排名。正文只在Body组件，page只有SEO+Body，Node预渲染只import Body和content。
 
-|窗口原文|汇总原文：点击 / 展示 / CTR / 排名|查询 / 页面行数|
-|---|---|---|
-|图表，包含从 2026年11月4日到 2026年12月1日的总点击次数、总曝光次数、平均点击率和平均排名计数|6,370 / 12.5万 / 5.1% / 6.4|1000 / 149|
-|图表，包含从 2026年9月2日到 2026年12月1日的总点击次数、总曝光次数、平均点击率和平均排名计数|1.21万 / 19.1万 / 6.3% / 6.6|1000 / 173|
-
-窗口、抓取时间、原始AX、各维度表均在 `gsc-baseline.json`；“上次更新日期：4小时前”。约数沿用卡片原文，不替换成估计精确数。3个月国家/设备数据亦已保存。GSC查询表是匿名/长尾受限且截断式非全量可见数据（俗称“抽样”），并非随机统计抽样；本次两窗各只给1000行，不是全量需求。
-
-## What changed / 文件与原因
-
-|文件|改动与目的|
+## Changed files / why
+|文件|本轮变化|
 |---|---|
-|`src/i18n/locales/en-US.json`、`zh-CN.json`|首页首段直答：独立人物风格、光照材质、免费缓存与自传额度。保留标题/H1/主体结构。|
-|`index.html`|同步英文无JS首段；静态head不变。|
-|`src/content/studioPage.ts`|下载页中英首段明确云处理预览、本地RTX申请与在线人物转换，费用指向真实定价。|
-|`src/pages/StudioBeta.tsx`|第四个产品页中英首段简述本地RTX工作流、登录申请、价格/日期未公布；不增加交付承诺。|
-|`src/content/visualEnhancer.ts`|中英首段先回核心风格转换；图片增强只作为入口；视频FAQ明确该样例不能处理视频。|
-|`src/pages/VisualEnhancer.tsx`|视频FAQ增加一条真实视频工作流链接。GSC确有video词落图片页的证据；不是根据相似标题猜测内耗。|
-|`src/content/geoAnswers.ts`（新增）|指南中心新增12条中英长尾问答，统一数据源；逐条依据见FOQ-hub.md与evidence-locations.json。|
-|`src/content/seoExpansion.ts`|保留原3条问答并追加12条；现有段落补证据、加两个实质H2；列出定价/人物样例/Studio记录来源；中文来源入口用对应已有语言路由。|
-|`src/pages/SeoExpansion.tsx`|指南WebPage.about只列同页实质解释的实体；更新指南自己的修改日期，不更新未触碰页。|
-|`scripts/prerender-seo.ts`|同步中文首页、内测、视觉入口的首段与视频链接；指南实体/日期与客户端一致；指南正文/FAQ从相同数据源生成。|
-|`docs/geo/20261202/`|原始基线、30题CIT（19题源于当前GSC）、SOM实证交叉表、BLUF前后原文、MEN-ENT四来源审计、FOQ-hub、IGN，以及验收证据。|
+|src/content/styleConversionHelp.ts|新增中英文案、实体、证据链接、图片尺寸与3类schema；FAQ引用同一个数据源|
+|src/components/StyleConversionHelpBody.tsx|唯一正文：12问答、每4条后的任务链接、页尾相关列表、4张图与准确出处说明；用a不用Link|
+|src/pages/StyleConversionHelp.tsx|只组合SEO与Body，中英元数据、自指canonical与hreflang|
+|src/App.tsx|懒加载+orHome('tools')，注册两条语言路由|
+|scripts/prerender-seo.ts|新增renderStyleConversionHelp与writeRoute；移除上轮guides实体/日期特例，保留其他BLUF改动|
+|src/content/seoExpansion.ts|移除上轮guides新增12条与IGN扩写，恢复原3条问答，只增加一个新页入口|
+|src/pages/SeoExpansion.tsx|恢复原schema，不再让旧指南承担新hub|
+|src/content/geoAnswers.ts|12条中英答案不变，修正模块说明为独立hub|
+|src/components/Navbar.tsx|为新中英路由补语言切换与直访时语言同步；浏览器发现原菜单只换UI语言但不换新页URL，已修正|
+|src/components/Footer.tsx|资源列按i18n语言选择新页入口|
+|public/sitemap.xml|新增中英2条，lastmod 2026-12-04；未向任何站长后台提交|
+|public/llms.txt|新增一条含中英URL的说明|
+|vercel.json|补两条静态HTML重写，确保上线后直访能拿到预渲染正文|
+|docs/geo/20261202/*|更新CIT/SOM/FOQ/MEN-ENT/IGN与最终验收；首轮原始基线和记录保留|
 
-四类页面共8个语言URL的首段：英文30–33词，中文42–46个完整字符。精确前后文本见 `BLUF.md` / `bluf-changes.json`。没有改 `/pricing` 数字、支付、账号、API任务或模型调用；没有新增URL、提交sitemap/IndexNow或请求编入索引。
+## Images / 实际检查
+游戏人物参考为269×179 / 768×512，明确标注原创规划参考而非逐次实测。另有2张实测案例图片：portrait-source.jpg与retouch-after.jpg，均600×900；beforeAfter.ts的retouch-natural记录natural级别、59秒、2026-09-25。已打开原图与输出人眼核对；本轮没有重新运行模型、不新造图片，不将历史人像记录说成游戏DLSS性能。人像属于能力延伸，人物主线仍由第一组角色参考和试用入口承接。
 
-## Why this scope / 判据与未落地事项
+## Acceptance / 最终验收
+最终原始输出见revision-20261204/下的lint.log、build.log、tests.log、unsourced-gate.log，以及dist-verification.json和浏览器实看记录。
+- 每条中文答案≤80完整字符，首句直答。
+- 新页每种语言恰好12条可见问答，逐字匹配FAQPage；含WebPage/BreadcrumbList。
+- 原guides各保留3条问答，且能在静态HTML找到新页链接。
+- 新页4张图均有真实文件、width/height/alt；不是装饰图。
+- canonical/hreflang、语言切换、任务链接、sitemap、llms与Vercel重写逐项检查。
 
-- 推断：现有承接已经发生变化，不应继续使用10月“enhancer全在首页”的旧假设。28天精确 `dlss 5 visual enhancer`，图片专页79点击/605展示，画质页2/127，首页1/89（页面展示不可回加为属性展示）。保留已起效主承接，不改其标题或合并页面。
-- 推断：`dlss 5 video enhancer` 中75点击/282展示落图片页，视频页12/94。先澄清图片示例与独立视频入口；不承诺该图片例子能跑视频，也不据此断言分流导致排名下降。
-- 未做：新同义页、全站标题重写、页面合并或重定向。没有足够逐词证据支持这些操作。
-- 未做：Topaz/Magnific速度或画质胜出、通用游戏帧率、身份准确率、免费额度等于图片张数。没有可核实的本站同源测量。
-- 未做：浏览器与本地同源速度对比、所有显卡/驱动兼容性、模型全家族商用许可断言。供应商slug不证明具体权重，历史单机编码回退不能证明所有NVENC都要求610+。
-- 存量风险：Studio旧规格文案仍包含610+编码门槛。此次新增答案明确它不是通用结论；未凭一次旧记录改动本地软件的整个依赖说明。全面校正需该软件版本的原始依赖/驱动日志。
-- 引用测量限制：CIT/IGN的“AI现状”实际是联网检索，不是向ChatGPT/Perplexity完成的引用测试。逐问搜索与带产品上下文搜索均留档；部分原问检索返回无关结果。**没有声称AI已经引用本站、没有声称流量或收入提升。**
-- 访问限制：NVIDIA FAQ HTTP 200但直接读取为JS壳；仅沿用已有带日期的计划说明，不宣布硬件新支持。Reddit curl403，联网工具可读，作为四来源说法对照，不作新增技术结论依据。其余6条核查URL为200，见source-http.json。
-- 没有重拍生产保护名单基线：本分支未发布，线上基线不应被本地草稿替换。复核推送后再针对获准内容拍摄。
+## Limits / 没有做什么
+没有push、部署、GSC设置/索引请求、sitemap或IndexNow提交。没有改套餐、支付、账号或模型API。没有声称AI已经引用本站、没有承诺排名/流量提升、没有竞品性能对照。NVIDIA FAQ的JS读取限制、Reddit curl403、旧Studio通用驱动门槛风险仍按MEN-ENT.md记录。首轮的线上旗舰PASS只是生产基线，不冒充未上线新页验收；此次新页以本地真实dist和浏览器验收为准。
 
-## Validation / 验收原文
-
-- `npm run lint`：exit 0（`lint.log`）。
-- `npm run build`：exit 0；`ARTICLE-MARKDOWN: PASS — 38 pages, 19 assetBase articles, no raw table separators or image Markdown`（`build.log`）。既有bundle大小提示不作为失败。
-- `npm test`：`273/273 passed`（`tests.log`）。
-- 无来源闸门：`0 个文件命中（共扫 537 个文件）`；`判定: PASS — 没有无来源的数字/引语/技术名`（`unsourced-gate.log`）。
-- 分支dist：`GEO-DIST: PASS — 8 BLUF routes; EN/ZH hub 15 visible FAQ/schema pairs each (12 new); production canonicals + 3 hreflang; actual size function verified.`（`verify-built.py` / `dist-verification.json`）。本地直接校验真实生产canonical，没有把canonical临时改为localhost来凑通过。
-- Chrome本地实看：中英指南各15个问答均可展开，抽查尺寸答案显示；桌面没有横向溢出；视频FAQ的链接实际到达 `/video-upscaler` 并显示视频页H1。原始AX、截图、`browser-check.json` 留档。未运行模型，不将阅读文案验收说成生成实测。
-- 原始旗舰闸门：生产基线 `FLAGSHIP-PAGES: fails=0 verdict=PASS`（`flagship-production-baseline.log`）。**这是当前线上基线，不是尚未发布分支的验收。**直接对Python静态服务器运行原始脚本会因目录301失败，记录在 `flagship-local-inapplicable.log`，未改闸门。分支由上述dist检查覆盖。
-- `git diff --check`：通过。
-
-## Review / 复核入口
-
-先看 `BLUF.md` 的8个语言首段，再看 `FOQ-hub.md` 的12条答案与 `dist-verification.json`。本报告列出的源文件改动均在本地分支；推送和上线留给王胜复核后决定。本轮未向任何外部平台发布内容。
+### Final recorded results
+- lint / build exit 0；273/273 tests passed。
+- 无来源声明：0个文件命中（扫541个文件），PASS。
+- GEO-DIST PASS：8个既有BLUF语言URL保留；新中英页各12个逐字FAQ/schema对、4张真实文件图；旧guides恢复3问答并含回链。
+- Chrome实看英中页各12题、无横向溢出；4张图片全部加载，naturalWidth/naturalHeight与声明一致。导航中转英、英转中与对应H1一致。
+- 原始证据：revision-20261204/browser-check.json、help-en/zh.ax.txt、help-en/zh.jpg、help-recorded-pair.jpg、image-dimensions.txt。
+- 根目录browser-check.json与guides*.jpg/ax.txt是首轮历史记录（当时guides为15题），已被本节新证据取代，不能当作当前页的状态。

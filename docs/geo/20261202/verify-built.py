@@ -32,22 +32,40 @@ for key,routes in paths.items():
   alts=[(n['attrs'].get('hreflang'),n['attrs'].get('href')) for n in p.tags('link') if n['attrs'].get('rel')=='alternate'];assert len(alts)==3,(path,alts)
   report.append({'path':path,'bluf':lead,'words_or_full_characters':len(lead.split()) if lang=='en' else len(lead),'canonical':can,'alternates':alts,'status':'PASS'})
 source=json.loads((D/'verification-data.json').read_text())
-for lang,path in [('en','/guides'),('zh','/zh/guides')]:
+for lang,path in [('en','/style-conversion-help'),('zh','/zh/style-conversion-help')]:
  p=Page((ROOT/'dist'/path.strip('/')/'index.html').read_text());graphs=[]
  for n in p.tags('script'):
   if n['attrs'].get('type')=='application/ld+json':
    j=json.loads(n['text']);graphs.extend(j.get('@graph',[j]))
- faqs=[n for n in graphs if n.get('@type')=='FAQPage'];assert len(faqs)==1
- items=faqs[0]['mainEntity'];expected=source[lang]['faq'];assert len(items)==len(expected)==15
+ for t in ['FAQPage','WebPage','BreadcrumbList']:assert sum(n.get('@type')==t for n in graphs)==1,(path,t)
+ items=next(n for n in graphs if n.get('@type')=='FAQPage')['mainEntity'];expected=source['new_faq'][lang];assert len(items)==len(expected)==12
  for (q,a),item in zip(expected,items):
   assert item['name']==q and item['acceptedAnswer']['text']==a
   assert q in [n['text'] for n in p.tags('h3')],q
-  assert a in [n['text'] for n in p.tags('p')],q
- for q,a in source['new_faq'][lang]:
-  if lang=='zh':assert len(a)<=80,(q,len(a))
- webpage=next(n for n in graphs if n.get('@type')=='WebPage');assert len(webpage['about'])==4
- assert '1536×1024' in p.visible() and '87.4' in p.visible()
- report.append({'path':path,'faq_visible_and_schema_exact':len(items),'new_questions':12,'H2':[n['text'] for n in p.tags('h2')],'about':webpage['about'],'status':'PASS'})
+  assert a in [n['text'] for n in p.tags('p') if 'data-help-answer' in n['attrs']],q
+  assert len(a)<=80 if lang=='zh' else len(a.split())<=80
+ can=[n['attrs'].get('href') for n in p.tags('link') if n['attrs'].get('rel')=='canonical'];assert can==['https://www.dlss5nvidia.com'+path]
+ alts={n['attrs'].get('hreflang'):n['attrs'].get('href') for n in p.tags('link') if n['attrs'].get('rel')=='alternate'}
+ assert alts=={'en':'https://www.dlss5nvidia.com/style-conversion-help','zh-CN':'https://www.dlss5nvidia.com/zh/style-conversion-help','x-default':'https://www.dlss5nvidia.com/style-conversion-help'}
+ imgs=p.tags('img');assert len(imgs)==4
+ for n in imgs:
+  att=n['attrs'];assert att.get('alt') and int(att['width'])>0 and int(att['height'])>0
+  assert (ROOT/'public'/att['src'].lstrip('/')).is_file()
+  expected_image=next(img for group in source['images'].values() for img in group if img['src']==att['src'])
+  assert int(att['width'])==expected_image['width'] and int(att['height'])==expected_image['height']
+ group_navs=[n for n in p.tags('nav') if n['attrs'].get('aria-label')!='Breadcrumb'];assert len(group_navs)==3
+ assert all('/style-conversion-help' not in n['attrs'].get('href','') for n in p.tags('a'))
+ assert '87.4' in p.visible() and '1536' in p.visible() and '59' in p.visible()
+ sitemap=(ROOT/'public/sitemap.xml').read_text();assert '<loc>https://www.dlss5nvidia.com'+path+'</loc>' in sitemap
+ guide=Page((ROOT/'dist'/('zh/guides' if lang=='zh' else 'guides')/'index.html').read_text())
+ assert any(n['attrs'].get('href')==path for n in guide.tags('a'))
+ assert len(guide.tags('h3'))==3, 'original guide FAQs only'
+ report.append({'path':path,'faq_visible_and_schema_exact':len(items),'images':len(imgs),'group_navigation_blocks':len(group_navs),'original_guide_faqs':len(guide.tags('h3')),'status':'PASS'})
 assert source['calculation']=={'width':1536,'height':1024,'factor':1.28,'clamped':True},source['calculation']
+rewrites=json.loads((ROOT/'vercel.json').read_text())['rewrites']
+for path in ['/style-conversion-help','/zh/style-conversion-help']:assert {'source':path,'destination':path+'/index.html'} in rewrites
+script=(ROOT/'scripts/prerender-seo.ts').read_text();assert "../src/pages/StyleConversionHelp" not in script
+assert 'style-conversion-help' in (ROOT/'public/llms.txt').read_text()
+assert 'style-conversion-help' in (ROOT/'src/components/Footer.tsx').read_text()
 (D/'dist-verification.json').write_text(json.dumps({'checks':report,'size_calculation':source['calculation'],'result':'PASS'},ensure_ascii=False,indent=2)+'\n')
-print('GEO-DIST: PASS — 8 BLUF routes; EN/ZH hub 15 visible FAQ/schema pairs each (12 new); production canonicals + 3 hreflang; actual size function verified.')
+print('GEO-DIST: PASS — 8 retained BLUF routes; new EN/ZH hub 12 exact FAQ/schema pairs + 4 images each; guides restored to 3 FAQ + inbound link; routes/rewrites/sitemap/llms/canonical/hreflang verified.')

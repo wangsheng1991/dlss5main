@@ -63,6 +63,7 @@ const VideoUpscaler = lazy(() => import('./pages/VideoUpscaler'));
 const VideoUpscaleLab = lazy(() => import('./pages/VideoUpscaleLab'));
 const VideoTool = lazy(() => import('./pages/VideoTool'));
 const VideoStudioPreview = lazy(() => import('./pages/VideoStudioPreview'));
+const StyleConversionHelp = lazy(() => import('./pages/StyleConversionHelp'));
 const LiveTryOn = lazy(() => import('./pages/LiveTryOn'));
 const SeoExpansion = lazy(() => import('./pages/SeoExpansion'));
 const Dlss5Dll = lazy(() => import('./pages/Dlss5Dll'));
@@ -129,6 +130,8 @@ export default function App({ prerenderedPage }: { prerenderedPage?: string } = 
                   <Route path="/comparisons" element={orHome('comparisons', <Comparisons />)} />
                   <Route path="/before-after" element={orHome('comparisons', <BeforeAfter />)} />
                   <Route path="/zh/before-after" element={orHome('comparisons', <BeforeAfter locale="zh" />)} />
+                  <Route path="/style-conversion-help" element={orHome('tools', <StyleConversionHelp />)} />
+                  <Route path="/zh/style-conversion-help" element={orHome('tools', <StyleConversionHelp locale="zh" />)} />
                   <Route path="/guides" element={orHome('seoExpansion', <SeoExpansion kind="guides" />)} />
                   <Route path="/what-is-dlss-5" element={orHome('seoExpansion', <SeoExpansion kind="what-is" />)} />
                   <Route path="/vs/dlss-5-vs-dlss-4-5" element={orHome('seoExpansion', <SeoExpansion kind="vs-dlss-45" />)} />

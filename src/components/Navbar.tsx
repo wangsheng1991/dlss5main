@@ -39,6 +39,8 @@ export default function Navbar() {
   const videoTool = VIDEO_TOOLS.find(tool => videoToolPath(tool, 'en') === videoPath);
   const isUpscaleLab = videoPath === VIDEO_UPSCALE_LAB;
   const videoLanguage = (videoPage || videoTool || isUpscaleLab) ? (homePath === '/zh' ? 'zh-CN' : 'en-US') : undefined;
+  const styleHelpLanguage = /^\/(?:zh\/)?style-conversion-help\/?$/.test(location.pathname) ? (homePath === '/zh' ? 'zh-CN' : 'en-US') : undefined;
+  const routeLanguage = videoLanguage || styleHelpLanguage;
   const zh = videoLanguage ? videoLanguage === 'zh-CN' : homePath === '/zh' || i18n.language.startsWith('zh');
   const videoPreviewLink = videoPreviewPath('/video-studio', zh ? 'zh' : 'en');
   const wideMenu = videoLanguage ? '2xl:flex' : 'md:flex';
@@ -75,6 +77,12 @@ export default function Navbar() {
       setIsLangOpen(false);
       return;
     }
+    if (styleHelpLanguage) {
+      void i18n.changeLanguage(code);
+      navigate(`${code === 'zh-CN' ? '/zh' : ''}/style-conversion-help${location.search}${location.hash}`);
+      setIsLangOpen(false);
+      return;
+    }
     const blogMatch = location.pathname.match(/^\/(en|zh)?\/?blog(?:\/([^/?#]+))?\/?$/);
     if (blogMatch) {
       const slug = blogMatch[2] ? `/${blogMatch[2]}` : '';
@@ -95,8 +103,8 @@ export default function Navbar() {
   };
 
   useEffect(() => {
-    if (videoLanguage && i18n.language !== videoLanguage) void i18n.changeLanguage(videoLanguage);
-  }, [videoLanguage]);
+    if (routeLanguage && i18n.language !== routeLanguage) void i18n.changeLanguage(routeLanguage);
+  }, [routeLanguage]);
 
   useEffect(() => {
     setIsMobileMenuOpen(false);

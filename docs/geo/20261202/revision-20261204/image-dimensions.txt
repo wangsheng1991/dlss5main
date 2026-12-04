@@ -1,0 +1,12 @@
+/Users/wangsheng/code/shou/dlss5main/public/examples/generated/game-cyber-1-before.jpg
+  pixelWidth: 269
+  pixelHeight: 179
+/Users/wangsheng/code/shou/dlss5main/public/examples/generated/game-cyber-1-after.jpg
+  pixelWidth: 768
+  pixelHeight: 512
+/Users/wangsheng/code/shou/dlss5main/public/examples/portrait-source.jpg
+  pixelWidth: 600
+  pixelHeight: 900
+/Users/wangsheng/code/shou/dlss5main/public/examples/retouch-after.jpg
+  pixelWidth: 600
+  pixelHeight: 900

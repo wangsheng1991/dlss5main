@@ -1,0 +1,265 @@
+- navigation:
+  - link "DLSS 5":
+    - /url: /
+  - link "Models":
+    - /url: /models
+  - button "Free tools":
+    - text: Free tools
+  - link "Use cases":
+    - /url: /use-cases/product-photo-enhancer
+  - link "Small tools":
+    - /url: /tools/passport-photo
+  - link "About":
+    - /url: /about
+  - link "Blog":
+    - /url: /blog
+  - link "Podcast":
+    - /url: /podcast
+  - link "API Docs":
+    - /url: /docs
+  - link "DLSS5 Studio":
+    - /url: /download
+  - link "Enterprise":
+    - /url: /enterprise
+  - link "Pricing":
+    - /url: /pricing
+  - link "Login":
+    - /url: /login
+  - button "English":
+    - generic: English
+  - link "Login":
+    - /url: /login
+  - link "Register":
+    - /url: /register
+- main:
+  - navigation "Breadcrumb":
+    - link "DLSS5NVIDIA":
+      - /url: /
+    - text: /Try DLSS 5-style conversion online before choosing Studio
+  - paragraph: Workflow decisions · independent project
+  - heading "Try DLSS 5-style conversion online before choosing Studio" [level=1]
+  - paragraph: DLSS5NVIDIA turns game-character images into lighting and material references. Start with a free cached example, then decide whether your task needs account credits, a cloud-processing preview or the separate local Windows RTX beta.
+  - paragraph: This is an independent style-conversion workflow, not NVIDIA’s game runtime. Enhancement is a separate entry; a single image result does not prove video performance or identity accuracy.
+  - link "Try the character sample →":
+    - /url: /dashboard?tool=game-character-style&sample=characterStyle
+  - link "Compare the Studio paths →":
+    - /url: /download
+  - region "A visual brief, then a result you can inspect":
+    - heading "A visual brief, then a result you can inspect" [level=2]
+    - paragraph: The game-character pair below is an original planning reference, not a measured run or an NVIDIA capture. Use it to name the lighting and material changes you want; judge an actual run against its own input.
+    - figure "Original character reference · input":
+      - img "Original cyberpunk courier input reference, with pose and backpack to review"
+      - generic: Original character reference · input
+    - figure "Original lighting and material reference · target":
+      - img "Original cyberpunk courier target reference, showing the intended lighting and material direction"
+      - generic: Original lighting and material reference · target
+  - region "Start with the right input and workflow":
+    - paragraph: "01"
+    - heading "Start with the right input and workflow" [level=2]
+    - paragraph: The supplied cached character example is public; processing a personal upload follows a different account path.
+    - article:
+      - heading "Can I try character style conversion before creating an account?" [level=3]
+      - paragraph: "Yes: run the supplied cached character example without an account. Evidence: the public example on the game-character style page; your own uploads still require sign-in and credits."
+      - link "Read the supporting page →":
+        - /url: /game-character-style
+    - article:
+      - heading "Can I use the converter from a phone without an APK?" [level=3]
+      - paragraph: "Yes: open the browser character workflow; this site provides no APK. Evidence: the mobile-browser route on the download page, not an Android game integration."
+      - link "Read the supporting page →":
+        - /url: /download
+    - article:
+      - heading "Does the visual-enhancer example process a video?" [level=3]
+      - paragraph: "No: that example processes a still image. Evidence: the image sample on the visual-enhancer page; use the separate video workflow for video availability."
+      - link "Read the supporting page →":
+        - /url: /visual-enhancer
+    - article:
+      - heading "Are the downloadable preview and local RTX Studio beta the same product path?" [level=3]
+      - paragraph: "No: the published preview uses cloud processing, while local Windows RTX Studio has a separate request path. Evidence: the download page distinguishes the two."
+      - link "Read the supporting page →":
+        - /url: /download
+    - navigation "Start with the right input and workflow":
+      - link "Open the character sample →":
+        - /url: /game-character-style
+      - link "See mobile, cloud and local paths →":
+        - /url: /download
+      - link "Check video availability →":
+        - /url: /video-upscaler
+  - region "Check credits, dimensions and the measured Studio record":
+    - paragraph: "02"
+    - heading "Check credits, dimensions and the measured Studio record" [level=2]
+    - paragraph: The image-enhancement entry has a 1536-pixel edge limit. The separate Studio showcase records one 87.4-second batch; these are different pipelines.
+    - article:
+      - heading "When will I receive a local Studio beta invitation?" [level=3]
+      - paragraph: "No delivery date is promised. Evidence: the Studio beta request page says invitations are processed in batches; a request is not guaranteed access."
+      - link "Read the supporting page →":
+        - /url: /studio-beta
+    - article:
+      - heading "How many free credits can I use on my own images?" [level=3]
+      - paragraph: "The Free plan lists 10 monthly credits and a daily generation limit of 3. Evidence: the pricing page; credits are not a guaranteed image count."
+      - link "Read the supporting page →":
+        - /url: /pricing
+    - article:
+      - heading "Does choosing a larger target always multiply the image dimensions?" [level=3]
+      - paragraph: "No: this enhancement entry caps the longest output edge at 1536 pixels and rounds dimensions to multiples of 16. Evidence: its output-size contract; the target factor is not a guarantee."
+      - link "Read the supporting page →":
+        - /url: /visual-enhancer
+    - article:
+      - heading "What video processing time has the local Studio reference actually recorded?" [level=3]
+      - paragraph: "One recorded RTX 4090 batch took 87.4 seconds for a 3-second 720p clip, producing 2560×1440 H.264. Evidence: the download-page showcase; this is one configuration, not real-time performance."
+      - link "Read the supporting page →":
+        - /url: /download#showcase
+    - navigation "Check credits, dimensions and the measured Studio record":
+      - link "Read current credit limits →":
+        - /url: /pricing
+      - link "Check the image-only workflow →":
+        - /url: /visual-enhancer
+      - link "Inspect the recorded Studio configuration →":
+        - /url: /download#showcase
+  - region "Review the output before accepting it":
+    - paragraph: "03"
+    - heading "Review the output before accepting it" [level=2]
+    - paragraph: Identity and text need review against the source. The recipe ZIP contains review materials, not a game DLL installer.
+    - article:
+      - heading "Why did the recorded Studio job use H.264 instead of the preset encoder?" [level=3]
+      - paragraph: "The recorded job fell back to software H.264 on driver 591.86. Evidence: the download showcase; that observation does not establish a universal NVENC driver requirement."
+      - link "Read the supporting page →":
+        - /url: /download#showcase
+    - article:
+      - heading "Can style conversion guarantee my character will keep the same face?" [level=3]
+      - paragraph: "No identity guarantee is made. Evidence: the character-page review checklist asks you to compare face, pose, costume and silhouette against the original before accepting the result."
+      - link "Read the supporting page →":
+        - /url: /game-character-style
+    - article:
+      - heading "Is a style conversion the same as enlarging an existing picture?" [level=3]
+      - paragraph: "No: character conversion changes lighting and materials; enhancement is a separate entry for an existing image. Evidence: the character examples and visual-enhancer boundaries."
+      - link "Read the supporting page →":
+        - /url: /game-character-style
+    - article:
+      - heading "Does the review-materials ZIP install DLSS into my game?" [level=3]
+      - paragraph: "No: it contains review materials, not a game runtime or DLL installer. Evidence: the download-page recipe-kit contents; do not treat a checklist as game compatibility."
+      - link "Read the supporting page →":
+        - /url: /download
+    - navigation "Review the output before accepting it":
+      - link "Use the character review checklist →":
+        - /url: /game-character-style
+      - link "Read the download and recipe-kit details →":
+        - /url: /download
+  - region "A recorded edit shows why source comparison matters":
+    - heading "A recorded edit shows why source comparison matters" [level=2]
+    - paragraph: "Portrait editing is an extension of the redraw workflow, not the game-character default. This existing same-size pair is recorded in our before-and-after casebook: natural preset, 59 seconds, September 25, 2026. It is one historical run, not a speed or identity guarantee."
+    - figure "Recorded portrait input · 600 × 900":
+      - img "Existing portrait-edit input from the site casebook, before the natural-preset run"
+      - generic: Recorded portrait input · 600 × 900
+    - figure "Recorded portrait output · 600 × 900":
+      - img "Existing natural-preset portrait-edit output from the same recorded case"
+      - generic: Recorded portrait output · 600 × 900
+    - link "Read the case record and limits →":
+      - /url: /before-after
+  - region "Continue on the page that owns your task":
+    - heading "Continue on the page that owns your task" [level=2]
+    - list:
+      - link "Technical guide directory →":
+        - /url: /guides
+      - link "Character conversion and review →":
+        - /url: /game-character-style
+      - link "Downloads and Studio workflow →":
+        - /url: /download
+      - link "Local Windows RTX beta request →":
+        - /url: /studio-beta
+      - link "Current plans and credits →":
+        - /url: /pricing
+      - link "Image-only enhancement entry →":
+        - /url: /visual-enhancer
+- contentinfo:
+  - generic: DLSS 5
+  - paragraph: Advancing the frontier of neural super-resolution and high-resolution AI upscaling for a clearer digital future.
+  - paragraph: © 2026 INDEPENDENT DLSS 5-STYLE REFERENCE WORKFLOW.
+  - paragraph: ColorReco Tech · www.dlss5nvidia.com
+  - paragraph: This is an independent tool. Not affiliated with or endorsed by NVIDIA Corporation. DLSS is a registered trademark of NVIDIA Corporation.
+  - heading "Platform" [level=4]
+  - list:
+    - link "Models":
+      - /url: /models
+    - link "Pricing":
+      - /url: /pricing
+    - link "Enterprise":
+      - /url: /enterprise
+    - link "API Docs":
+      - /url: /docs
+  - heading "Free tools" [level=4]
+  - list:
+    - link "Local video tools":
+      - /url: /video-studio
+    - link "AI Image Upscaler":
+      - /url: /image-upscaler
+    - link "Image Quality Enhancer Online":
+      - /url: /image-quality-enhancer
+    - link "Unblur Image Online":
+      - /url: /unblur-image
+    - link "Old Photo Restoration":
+      - /url: /old-photo-restoration
+    - link "AI Headshot Enhancer":
+      - /url: /ai-headshot
+    - link "Mejorar la calidad de imagen":
+      - /url: /es/mejorar-calidad-imagen
+    - link "Remove Background":
+      - /url: /remove-background
+    - link "Erase Object":
+      - /url: /erase-object
+    - link "Image to SVG":
+      - /url: /image-to-svg
+    - link "Virtual Try-On":
+      - /url: /virtual-try-on
+    - link "AI Interior Design Render":
+      - /url: /interior-design
+    - link "AI Portrait Retouch":
+      - /url: /portrait-retouch
+    - link "Virtual Makeup Try-On":
+      - /url: /virtual-makeup
+    - link "A Photo With Your Game Character":
+      - /url: /game-character-together
+  - heading "Use cases" [level=4]
+  - list:
+    - link "Product Photo Enhancer":
+      - /url: /use-cases/product-photo-enhancer
+    - link "Architecture Render Upscaler":
+      - /url: /use-cases/architecture-render-upscaler
+    - link "Portrait Photo Enhancer":
+      - /url: /use-cases/portrait-photo-enhancer
+  - heading "Small tools" [level=4]
+  - list:
+    - link "Free Passport Photo Maker":
+      - /url: /tools/passport-photo
+  - heading "Resources" [level=4]
+  - list:
+    - link "Blog":
+      - /url: /blog
+    - link "Podcast":
+      - /url: /podcast
+    - link "Documentation":
+      - /url: /docs
+    - link "DLSS5 Studio":
+      - /url: /download
+    - link "About":
+      - /url: /about
+    - link "Game character cases":
+      - /url: /game-character-style
+    - link "Character conversion & Studio help":
+      - /url: /style-conversion-help
+    - link "Video upscaler workflow":
+      - /url: /video-upscaler
+    - link "Papers with a video, daily":
+      - /url: /ai-papers-with-video
+  - heading "Legal" [level=4]
+  - list:
+    - link "Privacy Policy":
+      - /url: /privacy
+    - link "Terms of Service":
+      - /url: /terms
+    - link "Refund & Cancellation":
+      - /url: /refund
+    - link "Pricing":
+      - /url: /pricing
+  - link "support@dlss5nvidia.com":
+    - /url: mailto:support@dlss5nvidia.com
+  - generic: All Systems Operational

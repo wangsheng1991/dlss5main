@@ -1,8 +1,16 @@
 Serves R1–R5 / SHOU-POSITIONING-1: style conversion and Studio delivery remain the core; enhancement is an entry point.
 
-# FOQ hub — reuse /guides and /zh/guides
+# FOQ hub — /style-conversion-help + /zh/style-conversion-help
 
-No new URL; three existing FAQ slots remain and twelve long-tail questions are appended (15 total per locale). No synthetic FAQ-only page. All answers originate in `src/content/geoAnswers.ts`; `expansionPage` supplies the same array to React visible FAQ, React FAQPage, prerender visible FAQ and prerender FAQPage. Chinese answers ≤80 full characters.
+2026-12-04 王胜更新第5节，覆盖首轮复用 /guides 的做法。本版新开站内页，`/guides` 原有3条问答保留，仅增加一条对应语言的入口。12条新增问答全部迁至新页，不塞已有工具页。
+
+- Intent: help visitors choose between a cached character example, personal uploads and Studio paths; not a replacement tool, installer directory or a general technical guide. CIT derives this from `dlss 5 online`, `dlss 5 image converter` and `dlss 5 studio`; source numbers remain in gsc-baseline.json.
+- Slug: `style-conversion-help` (3 English words). 中英路由各有自指canonical与3条hreflang，不复制已有工具的目标意图。
+- Single markup source: `StyleConversionHelpBody.tsx`, using plain `<a href>`. Page adds SEO only; prerender imports Body + content, never the Helmet page module.
+- Same FAQ data: `src/content/geoAnswers.ts` → Body and `styleConversionHelpSchema()`; 12 visible answers exactly equal FAQPage answers, Chinese ≤80 full characters.
+- After each 4 questions: navigation to actual responsible pages (character example / download / video / pricing / image entry), plus individual evidence links and a related-page list.
+- Four existing images, measured dimensions via `sips`: original character references 269×179 / 768×512 (explicitly not measured), and the recorded portrait source/output 600×900 each. Portrait record: `src/content/beforeAfter.ts`, `retouch-natural`, natural, 59 seconds, 2026-09-25. No new generation or performance claim; the two original reference images do not count as measured results.
+- Full registration: lazy App routes with tools guard, shared Body/content renderer, explicit Vercel static rewrites, sitemap EN/ZH with 2026-12-04 lastmod, one llms entry, bilingual footer resource entry and guides inbound link.
 
 ## 1. Can I try character style conversion before creating an account?
 

@@ -1,5 +1,5 @@
 /**
- * Site-specific, source-checkable answers for the existing guide hub (reviewed 2026-12-04).
+ * Site-specific, source-checkable answers for the dedicated style-conversion help hub (reviewed 2026-12-04).
  * Source locations and retrieval limits: docs/geo/20261202/FOQ-hub.md and IGN.md.
  * Credits are not images; historical Studio observations are not current speed promises.
  */

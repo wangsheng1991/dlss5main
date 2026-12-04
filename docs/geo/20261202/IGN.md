@@ -13,25 +13,19 @@ Serves R1–R5 / SHOU-POSITIONING-1: style conversion and Studio delivery remain
 |身份复核|能变风格不等于完全保留脸|gameStyleLanding.ts review / gameStyleCases.ts|人工对照身份、姿态、服装，不编准确率|
 |费用|积分容易被当成张数|plans.ts / Pricing.tsx|月10积分与日3次分开；不改套餐、不保证10张|
 
-## One hub, every H2 has a verifiable anchor
-目标仅 /guides 与 /zh/guides（同一页型的两种语言），未给整个站点硬塞数字。
+## Dedicated hub, every H2 has a verifiable anchor
 
-|H2段落|可验证点|依据|
+更新目标：`/style-conversion-help` + `/zh/style-conversion-help`。原有 /guides 不再承载新增问答/IGN段落，只加入口。
+
+|新页H2|可验证点|依据|
 |---|---|---|
-|Start with evidence / 先看证据|/dlss-checker有日期/型号/VRAM来源|checker已有页面数据|
-|Try before signing in / 先试再登录|公开人物与图片示例，不是任意自传|samples guest whitelist|
-|Keep distinction clear / 边界|NVIDIA文章标明2026-09-01；本站独立|已核实NVIDIA文章|
-|Four-step way / 四步路径|人物缓存免费、自传需账户|samples / generation flow|
-|What to record / 测试记录|3秒720p → 2560×1440 / 87.4秒，单机|studioPage showcase.video.body|
-|Character conversion versus Super Resolution|10月积分、3每日生成上限；不是张数|plans.free|
-|Size ceiling / 尺寸上限|1536、16；1200×800请求1536×1024|enhanceOutput函数|
-|Reviewable test / 体验|链接可到具体缓存示例与独立工作流|expansionLinks / sample catalog|
-|Sources / 来源|来源列表含NVIDIA有日期文章、本站定价与单机案例|sourceLinks(guides)|
-|FAQ / 问答|新增12条带具体依据的答案，原有3条不删|geoAnswers / expansionPage|
+|Visual brief / 视觉目标|角色参考269×179与768×512；只作原创规划参考|实际文件尺寸、gameStyleCases.ts|
+|Right input / 选对输入|人物缓存免登录、自传账号路径、图片示例不处理视频|samples.ts、公共样例白名单、VisualEnhancer|
+|Credits and dimensions / 额度尺寸|月10积分、日3次、图片边限1536、单配置87.4秒|plans.ts、enhance.ts、studioPage.ts|
+|Review / 复核|驱动591.86的历史H.264回退不是通用门槛；ZIP为材料非运行库|studioPage.ts、build-review-kit.mjs|
+|Recorded edit / 实测编辑|natural人像记录：59秒，2026-09-25；输入输出600×900|beforeAfter.ts retouch-natural；真实公开文件|
+|Related / 相关页面|对应任务有明确既有页面与可点路径|content/styleConversionHelp.ts related|
 
-## Three complete site-specific answers
-1. 怎样免登录试人物转换且不混淆自传额度？指南FOQ 1+6，链接人物页/定价。
-2. 为什么目标放大后尺寸不是预想值？指南尺寸H2+FOQ7，给函数边界及可复算输入/输出。
-3. 本地Studio测过什么、能不能称实时？指南测试记录H2+FOQ8/9，保留输入、输出、耗时和历史单配置边界。
+Three complete answers remain on the new page: cached sample vs own-upload access; enhancement size cap vs target; historical Studio batch time vs real-time promise. Their evidence links lead to the responsible tool or recorded showcase. Original guides retain only their three existing FAQ entries.
 
 不能补：浏览器与本地同源速度对比、所有驱动版本效果、Topaz/Magnific优劣、客户转化提升、AI引用率；这些没有本轮可核实数据。

@@ -1,3 +1,5 @@
+import StyleConversionHelpBody from '../src/components/StyleConversionHelpBody';
+import { STYLE_HELP_COPY, STYLE_HELP_ALTERNATES, styleHelpPath, styleConversionHelpSchema, type StyleHelpLocale } from '../src/content/styleConversionHelp';
 import { VIDEO_FRAME_PNG_SLUG } from '../src/content/articles/videoFramePng';
 import { DocsContent, DOCS_TITLE, DOCS_DESCRIPTION } from '../src/components/DocsContent';
 import { GAME_RELEASES_REVIEWED } from '../src/content/gamesStatusEvidence';
@@ -647,9 +649,9 @@ function renderExpansionPage(page: ExpansionPage): string {
       // Additive only: these expansion routes shipped with Article + FAQPage but no page-level node and
       // no breadcrumb, so crawlers never saw the trail that the visible <nav> already shows. Nothing in
       // the visible page changes (see additive-20261012/WEEK-PLAN.md §3.4).
-      { '@type': 'WebPage', '@id': `${BASE_URL}${page.path}#webpage`, url: `${BASE_URL}${page.path}`, name: page.heading, description: page.description, inLanguage: isZh ? 'zh-CN' : 'en-US', ...(page.kind === 'guides' ? { about: ['DLSS 5-style character conversion', 'Neural rendering', 'Super Resolution', 'DLSS5 Studio'] } : {}) },
+      { '@type': 'WebPage', '@id': `${BASE_URL}${page.path}#webpage`, url: `${BASE_URL}${page.path}`, name: page.heading, description: page.description, inLanguage: isZh ? 'zh-CN' : 'en-US' },
       { '@type': 'BreadcrumbList', '@id': `${BASE_URL}${page.path}#breadcrumb`, itemListElement: [{ '@type': 'ListItem', position: 1, name: 'DLSS5NVIDIA', item: `${BASE_URL}/` }, { '@type': 'ListItem', position: 2, name: page.heading, item: `${BASE_URL}${page.path}` }] },
-      { '@type': 'Article', '@id': `${BASE_URL}${page.path}#article`, headline: page.heading, description: page.description, dateModified: page.kind === 'guides' ? '2026-12-04' : page.kind === 'games' ? GAME_RELEASES_REVIEWED : page.kind === 'status' ? '2026-10-26' : isCheckedComparison(page.path) ? '2026-10-23' : '2026-10-11', inLanguage: isZh ? 'zh-CN' : 'en-US', mainEntityOfPage: `${BASE_URL}${page.path}`, author: { '@type': 'Organization', name: 'DLSS5NVIDIA' } },
+      { '@type': 'Article', '@id': `${BASE_URL}${page.path}#article`, headline: page.heading, description: page.description, dateModified: page.kind === 'games' ? GAME_RELEASES_REVIEWED : page.kind === 'status' ? '2026-10-26' : isCheckedComparison(page.path) ? '2026-10-23' : '2026-10-11', inLanguage: isZh ? 'zh-CN' : 'en-US', mainEntityOfPage: `${BASE_URL}${page.path}`, author: { '@type': 'Organization', name: 'DLSS5NVIDIA' } },
       ...(!isCheckedComparison(page.path) ? [{ '@type': 'FAQPage', '@id': `${BASE_URL}${page.path}#faq`, mainEntity: page.faq.map(([question, answer]) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) }] : []),
       ...(page.itemList ? [{ '@type': 'ItemList', '@id': `${BASE_URL}${page.path}#itemlist`, itemListElement: page.itemList.map((item, index) => ({ '@type': 'ListItem', position: index + 1, name: item.name, url: item.url })) }] : []),
     ],
@@ -1252,7 +1254,12 @@ writeRoute('/register', renderPublicGuide({
 writeRoute('/dashboard', renderDashboard());
 writeRoute('/store', renderStore());
 for (const legalPage of ['terms', 'privacy', 'refund'] as const) writeRoute(`/${legalPage}`, renderLegalPage(legalPage));
+function renderStyleConversionHelp(locale: StyleHelpLocale): string {
+  const copy = STYLE_HELP_COPY[locale];
+  return withRoot(withHead(TEMPLATE, { title: copy.title, description: copy.description, canonicalPath: styleHelpPath(locale), keywords: [...copy.keywords], language: locale === 'zh' ? 'zh-CN' : 'en-US', alternates: STYLE_HELP_ALTERNATES, structuredData: styleConversionHelpSchema(locale) }), renderToStaticMarkup(createElement(StyleConversionHelpBody, { locale })));
+}
 if (profileHas('tools')) {
+  for (const locale of ['en', 'zh'] as const) writeRoute(styleHelpPath(locale), renderStyleConversionHelp(locale));
   writeRoute(GAME_STYLE_LANDING.path, renderGameStyleLanding());
   for (const zh of [false, true]) {
     const copy = liveTryOnCopy(zh);

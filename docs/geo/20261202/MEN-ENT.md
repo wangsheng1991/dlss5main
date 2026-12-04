@@ -46,7 +46,7 @@ Checked 2026-12-04; “未核实” remains unknown, never a license or speed as
 [FLUX厂商说明](https://bfl.ai/blog/flux2-klein-towards-interactive-visual-intelligence)和[Qwen开发者仓库](https://github.com/QwenLM/Qwen-Image)见search-6/7；具体许可随版本变化。本轮没有核实供应商flux-klein的权重版本，因此不新增商用许可断言。
 
 ## Implemented / 已落地
-/guides 两种语言现有H2补充人物风格转换/超分辨率职责和尺寸契约，WebPage.about只列同页实际解释的实体；未造新schema类型，未把竞品名字硬塞页面。/visual-enhancer的图片/视频边界与链接回应已实测的查询分流。
+更新：/style-conversion-help 两种语言的Body解释人物风格转换、尺寸契约与Studio路径，WebPage.about只列同页实际解释的2个实体；未造新schema类型，未把竞品名字硬塞页面。/guides恢复原内容，仅加入口。/visual-enhancer的图片/视频边界与链接回应已实测的查询分流。
 
 ## Deferred / 未落地
 通用NVENC“610+门槛”不能由一次回退证明。此次新增答案明确历史单机边界，旧Studio规格表未扩写成全卡结论；如要全面校正旧表需原生工具的版本化依赖与驱动日志，REPORT列出这项风险。

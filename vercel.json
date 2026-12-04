@@ -143,6 +143,14 @@
       "destination": "/video-studio/index.html"
     },
     {
+      "source": "/style-conversion-help",
+      "destination": "/style-conversion-help/index.html"
+    },
+    {
+      "source": "/zh/style-conversion-help",
+      "destination": "/zh/style-conversion-help/index.html"
+    },
+    {
       "source": "/live-virtual-try-on",
       "destination": "/live-virtual-try-on/index.html"
     },

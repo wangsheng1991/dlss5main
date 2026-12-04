@@ -11,5 +11,6 @@
     "overflow": false
   },
   "som_video_link": "http://127.0.0.1:4194/video-upscaler",
-  "note": "Read-only local UI checks; did not run a model or claim a live generation test."
+  "note": "Historical first-iteration check. The 12 new questions have now moved to /style-conversion-help; guides restored to 3 original FAQs.",
+  "superseded_by": "revision-20261204/browser-check.json"
 }

@@ -1,4 +1,3 @@
-import { GEO_GUIDE_FAQ } from './geoAnswers';
 import { GAME_EVIDENCE, GAME_SOURCES } from './gamesStatusEvidence';
 import { LOCAL_SOFTWARE } from './dlssChecker';
 import { w2Page } from './w2Expansion';
@@ -43,9 +42,9 @@ const copy = {
       lead: 'Start with the task you actually need: understand the technology, check the evidence, run a free conversion, or inspect a before-and-after result.',
       keywords: ['dlss 5 setup guide', 'how to enable dlss 5', 'dlss 5 online converter', 'dlss 5 visual enhancer'],
       facts: [
-        ['Start with evidence', 'The sister GPU checker keeps model status, VRAM and source links separate from our browser tools. Open /dlss-checker for these dated records.'],
-        ['Try before signing in', 'Cached character and enhancer examples let you inspect a result before uploading your own image. Both are public examples, not a free-upload allowance.'],
-        ['Keep the distinction clear', 'NVIDIA DLSS 5 is an in-game neural-rendering technology; this site provides independent image workflows and explanations. NVIDIA’s September 1, 2026 article is linked below.'],
+        ['Start with evidence', 'The sister GPU checker keeps model status, VRAM and source links separate from our browser tools.'],
+        ['Try before signing in', 'Cached character and enhancer examples let you inspect a result before uploading your own image.'],
+        ['Keep the distinction clear', 'Official DLSS 5 is an in-game neural-rendering technology; this site provides independent image workflows and explanations.'],
       ],
       faq: [
         ['Where should I start?', 'Use the technical guide for concepts, the free enhancer for an existing image, or the character workflow for a game-frame style conversion.'],
@@ -53,10 +52,8 @@ const copy = {
         ['Can I check my GPU first?', 'Yes. Open the source-linked GPU evidence checker before deciding whether a game feature or local Studio workflow applies to your card.'],
       ],
       sections: [
-        { heading: 'A four-step way to use this hub', body: 'Start with the definition page when the terminology is unclear. Next, use the comparison pages to separate neural rendering, super resolution and frame generation. Then check the dated status page or the sister GPU checker before treating a hardware claim as current. Finally, run the independent browser sample so you can inspect a result instead of inferring quality from a label. Each step has a different job; combining them keeps an official game claim separate from a browser conversion result. The character page exposes a free cached example; personal uploads follow the separate account-and-credit path.' },
-        { heading: 'What to record when you test a result', body: 'Keep the source image, output dimensions, browser or local Studio path, model or preset name, and the date you ran it. For a visual review, inspect structure, identity, texture and edge halos at the same zoom. For a game feature, record the game build, driver, GPU and setting. These notes make a later comparison reproducible and prevent a single attractive screenshot from becoming an unsupported performance promise. Our published Studio reference records a 3-second 720p clip to 2560×1440 H.264 in 87.4 seconds on one RTX 4090 configuration; see the download showcase. This is a historical batch observation, not a real-time claim.' },
-        { heading: 'Character style conversion versus Super Resolution', body: 'The independent character workflow changes lighting and materials; it is not NVIDIA game integration, frame generation or ray tracing. Its cached character example is free; personal uploads use plan credits. The Free plan currently lists 10 monthly credits and a daily generation limit of 3, not a promise of 10 pictures. See the pricing page for the current plan.' },
-        { heading: 'Why a larger image target can hit a size ceiling', body: 'The image-enhancement entry asks for output with a longest edge no larger than 1536 pixels, rounding dimensions to multiples of 16. A 1200×800 input with a larger target therefore requests 1536×1024. This is a reproducible size calculation, not a measured quality gain or a claim about the separate Studio pipeline. Generated faces, lettering and materials still need review.' },
+        { heading: 'A four-step way to use this hub', body: 'Start with the definition page when the terminology is unclear. Next, use the comparison pages to separate neural rendering, super resolution and frame generation. Then check the dated status page or the sister GPU checker before treating a hardware claim as current. Finally, run the independent browser sample so you can inspect a result instead of inferring quality from a label. Each step has a different job; combining them keeps an official game claim separate from a browser conversion result.' },
+        { heading: 'What to record when you test a result', body: 'Keep the source image, output dimensions, browser or local Studio path, model or preset name, and the date you ran it. For a visual review, inspect structure, identity, texture and edge halos at the same zoom. For a game feature, record the game build, driver, GPU and setting. These notes make a later comparison reproducible and prevent a single attractive screenshot from becoming an unsupported performance promise.' },
       ],
     },
     'what-is': {
@@ -284,8 +281,8 @@ const zhOverrides: Partial<Record<ExpansionKind, Record<string, unknown>>> = {
     heading: 'DLSS 5 指南：建立可复核的工作流',
     lead: '先选择你真正要完成的任务：理解技术、检查证据、运行免费转换，或查看前后效果。',
     keywords: ['dlss 5 设置指南', '如何开启 dlss 5', 'dlss 5 在线转换', 'dlss 5 视觉增强'],
-    facts: [['先看证据', '姊妹 GPU 检测站把型号状态、显存和来源链接与浏览器工具分开；/dlss-checker保留带日期的记录。'], ['先试再登录', '缓存的人物与增强示例允许你先查看结果，再上传自己的图片；公开示例不等于免费上传额度。'], ['分清官方边界', 'NVIDIA DLSS 5是游戏内神经渲染技术；本站提供独立图像工作流。下方附NVIDIA 2026年9月1日文章。']],
-    sections: [{ heading: '使用本指南中心的四步路径', body: '术语不清时先看解释页；再用对比页区分神经渲染、超分辨率和帧生成；涉及硬件时查看带日期的状态页或姊妹 GPU 检测器；最后运行独立浏览器示例，直接检查结果。每一步用途不同，这样能把官方游戏功能和浏览器转换结果分开。人物页提供免登录缓存示例；自传图片另走登录及额度路径。' }, { heading: '测试结果时应记录什么', body: '记录原图、输出尺寸、浏览器或本地 Studio 路径、模型或预设名称及运行日期。视觉复核时固定缩放，检查结构、身份、纹理和边缘光晕；游戏功能则记录游戏版本、驱动、显卡和设置。这样后续比较可以复现，也不会把一张好看的截图写成普遍性能承诺。下载页保留一条历史RTX 4090记录：3秒720p片段输出2560×1440 H.264，用时87.4秒；这是单机批处理记录，不是实时性能承诺。' }, { heading: '人物风格转换与超分辨率有什么不同', body: '独立人物流程改变光照与材质，不是NVIDIA游戏集成、插帧或光追。缓存人物示例免费；自传图片按套餐额度处理。免费档列明每月10积分、每日生成上限3次，不保证10张图片；当前规则见定价页。' }, { heading: '为什么更大的图片目标会触及尺寸上限', body: '图片增强入口最长输出边限1536像素，两边按16像素取整；1200×800输入选择更大目标时请求1536×1024。这是可复算的尺寸约束，不是画质增益实测，也不是本地Studio上限。人物、文字与材质仍需人工复核。' }],
+    facts: [['先看证据', '姊妹 GPU 检测站把型号状态、显存和来源链接与浏览器工具分开。'], ['先试再登录', '缓存的人物与增强示例允许你先查看结果，再上传自己的图片。'], ['分清官方边界', '官方 DLSS 5 是游戏内神经渲染技术；本站提供独立的图像工作流与解释。']],
+    sections: [{ heading: '使用本指南中心的四步路径', body: '术语不清时先看解释页；再用对比页区分神经渲染、超分辨率和帧生成；涉及硬件时查看带日期的状态页或姊妹 GPU 检测器；最后运行独立浏览器示例，直接检查结果。每一步用途不同，这样能把官方游戏功能和浏览器转换结果分开。' }, { heading: '测试结果时应记录什么', body: '记录原图、输出尺寸、浏览器或本地 Studio 路径、模型或预设名称及运行日期。视觉复核时固定缩放，检查结构、身份、纹理和边缘光晕；游戏功能则记录游戏版本、驱动、显卡和设置。这样后续比较可以复现，也不会把一张好看的截图写成普遍性能承诺。' }],
     faq: [['从哪里开始？', '技术指南适合了解概念；已有图片用免费增强工具；游戏画面可使用人物风格转换。'], ['这会安装 NVIDIA 运行库吗？', '不会。浏览器工具是独立工作流，不替换或修改 NVIDIA 官方游戏运行库。'], ['可以先检查显卡吗？', '可以。先打开带来源的 GPU 证据检测器，再判断游戏功能或本地 Studio 是否适用于你的显卡。']],
   },
   'what-is': {
@@ -386,6 +383,7 @@ const sharedLinks = (locale: ExpansionLocale): LinkItem[] => locale === 'zh'
 
 const expansionLinks = (kind: ExpansionKind, locale: ExpansionLocale): LinkItem[] => {
   const links = [...sharedLinks(locale)];
+  if (kind === 'guides') links.push({ label: locale === 'zh' ? '先试人物风格转换，再选择 Studio 工作流' : 'Try character conversion before choosing Studio', href: locale === 'zh' ? '/zh/style-conversion-help' : '/style-conversion-help' });
   if (kind === 'games') {
     links.push({ label: locale === 'zh' ? 'NBA 2K27 首发证据页' : 'NBA 2K27 launch evidence', href: locale === 'zh' ? '/zh/games/nba-2k27' : '/games/nba-2k27' });
     links.push({ label: locale === 'zh' ? '影之刃零（Phantom Blade Zero）：DLSS 5 状态、mod 说法与全部相关资料' : 'Phantom Blade Zero: DLSS 5 status, the mod claims and every resource in one list', href: '/games/phantom-blade-zero' });
@@ -399,17 +397,11 @@ const expansionLinks = (kind: ExpansionKind, locale: ExpansionLocale): LinkItem[
   return links;
 };
 
-const sourceLinks = (kind: ExpansionKind, locale: ExpansionLocale): LinkItem[] => {
+const sourceLinks = (kind: ExpansionKind): LinkItem[] => {
   const common = [
     { label: 'NVIDIA DLSS 5 launch article', href: OFFICIAL_DLSS5 },
     { label: 'NVIDIA DLSS 5 FAQ (September 2026; checked 2026-10-11)', href: OFFICIAL_FAQ },
   ];
-  if (kind === 'guides') return [...common, ...[
-    { label: locale === 'zh' ? '本站当前额度（定价页）' : 'Current site credits (pricing)', href: '/pricing' },
-    { label: locale === 'zh' ? '已记录的 Studio 单机配置' : 'Recorded Studio configuration', href: `${locale === 'zh' ? '/zh' : ''}/download#showcase` },
-    { label: locale === 'zh' ? '人物示例与复核清单' : 'Character sample and review checklist', href: '/game-character-style' },
-    { label: locale === 'zh' ? '图片示例与尺寸边界' : 'Image-only example and output limits', href: `${locale === 'zh' ? '/zh' : ''}/visual-enhancer` },
-  ]];
   if (kind === 'vs-dlss-45') return [...common, { label: 'NVIDIA DLSS 4.5 announcement', href: OFFICIAL_DLSS45 }];
   if (kind === 'vs-fsr-4') return [...common, { label: 'AMD FidelityFX Super Resolution', href: OFFICIAL_FSR }];
   if (kind === 'what-is') return [...common, { label: 'NVIDIA March 2026 announcement', href: OFFICIAL_MARCH }];
@@ -432,7 +424,7 @@ export function expansionPage(kind: ExpansionKind, locale: ExpansionLocale): Exp
     locale,
     path,
     ...c,
-    faq: [...c.faq, ...(kind === 'guides' ? GEO_GUIDE_FAQ[locale] : []), ...(kind === 'what-is' ? (locale === 'zh' ? [
+    faq: [...c.faq, ...(kind === 'what-is' ? (locale === 'zh' ? [
       ['DLSS 5 真的是 DLSS 吗？', '是，NVIDIA 将 DLSS 5 列为 DLSS 技术的新阶段，但它不只是原有超分功能换名。官方发布页说明，它在游戏渲染流程中增加光照与材质的神经渲染，可与超分等功能配合；本站的游戏人物风格转换与神经渲染重绘是独立图像工作流，不是该官方运行时。来源：下方 NVIDIA DLSS 5 launch article，“DLSS 5 introduces 3D-Guided Neural Rendering”小节；核对日期：2026-10-26。'],
     ] : [
       ['Is DLSS 5 actually DLSS?', 'Yes. NVIDIA presents DLSS 5 as a new stage of its DLSS technology, rather than merely renaming Super Resolution. Its launch article describes neural rendering for lighting and materials that can work alongside Super Resolution; our game-character style conversion and neural-render redraw are independent image workflows, not that official runtime. Source: NVIDIA DLSS 5 launch article below, “DLSS 5 introduces 3D-Guided Neural Rendering”; checked 2026-10-26.'],
@@ -443,7 +435,7 @@ export function expansionPage(kind: ExpansionKind, locale: ExpansionLocale): Exp
     ]) : [])],
     ...(kind === 'games' ? { itemList: GAME_EVIDENCE.filter(row => row.state !== 'unconfirmed').map(row => ({ name: `${row.game} — ${row.state}`, url: GAME_SOURCES[row.sources[0]] })) } : {}),
     links: expansionLinks(kind, locale),
-    sourceLinks: sourceLinks(kind, locale),
+    sourceLinks: sourceLinks(kind),
   } as ExpansionPage;
 }
 

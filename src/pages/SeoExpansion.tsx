@@ -22,7 +22,6 @@ export default function SeoExpansion({ kind, locale = 'en' }: Props) {
         name: page.heading,
         description: page.description,
         inLanguage: isZh ? 'zh-CN' : 'en-US',
-        ...(kind === 'guides' ? { about: ['DLSS 5-style character conversion', 'Neural rendering', 'Super Resolution', 'DLSS5 Studio'] } : {}),
       },
       {
         '@type': 'BreadcrumbList',
@@ -37,7 +36,7 @@ export default function SeoExpansion({ kind, locale = 'en' }: Props) {
         '@id': `https://www.dlss5nvidia.com${page.path}#article`,
         headline: page.heading,
         description: page.description,
-        dateModified: kind === 'guides' ? '2026-12-04' : kind === 'games' ? GAME_RELEASES_REVIEWED : kind === 'status' ? '2026-10-26' : isCheckedComparison(page.path) ? '2026-10-23' : '2026-10-11',
+        dateModified: kind === 'games' ? GAME_RELEASES_REVIEWED : kind === 'status' ? '2026-10-26' : isCheckedComparison(page.path) ? '2026-10-23' : '2026-10-11',
         inLanguage: isZh ? 'zh-CN' : 'en-US',
         mainEntityOfPage: `https://www.dlss5nvidia.com${page.path}`,
         author: { '@type': 'Organization', name: 'DLSS5NVIDIA' },

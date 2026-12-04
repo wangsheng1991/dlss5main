@@ -1,0 +1,265 @@
+- navigation:
+  - link "DLSS 5":
+    - /url: /zh
+  - link "模型":
+    - /url: /models
+  - button "免费工具":
+    - text: 免费工具
+  - link "应用场景":
+    - /url: /use-cases/product-photo-enhancer
+  - link "小工具":
+    - /url: /tools/passport-photo
+  - link "关于":
+    - /url: /about
+  - link "博客":
+    - /url: /zh/blog
+  - link "播客":
+    - /url: /podcast
+  - link "API 文档":
+    - /url: /docs
+  - link "DLSS5 Studio":
+    - /url: /download
+  - link "企业版":
+    - /url: /enterprise
+  - link "Pricing":
+    - /url: /pricing
+  - link "登录":
+    - /url: /login
+  - button "中文":
+    - generic: 中文
+  - link "登录":
+    - /url: /login
+  - link "注册":
+    - /url: /register
+- main:
+  - navigation "Breadcrumb":
+    - link "DLSS5NVIDIA":
+      - /url: /zh
+    - text: /先在线试游戏人物风格转换，再选择 Studio 工作流
+  - paragraph: 工作流选择 · 独立项目
+  - heading "先在线试游戏人物风格转换，再选择 Studio 工作流" [level=1]
+  - paragraph: DLSS5NVIDIA 将游戏人物图变成光照与材质参考。先看免费缓存示例，再判断自己的任务需要账号积分、云处理预览，还是单独申请本地 Windows RTX 内测。
+  - paragraph: 这是独立风格转换工作流，不是 NVIDIA 游戏运行时。图片增强只是独立入口；一张输出图不能证明视频性能或身份准确率。
+  - link "先试人物缓存示例 →":
+    - /url: /dashboard?tool=game-character-style&sample=characterStyle
+  - link "比较 Studio 路径 →":
+    - /url: /zh/download
+  - region "先说清视觉目标，再对照真实输入验收":
+    - heading "先说清视觉目标，再对照真实输入验收" [level=2]
+    - paragraph: 下方游戏人物图对是本站原创规划参考，不是逐次实测，也不是 NVIDIA 截图。用它明确想改变的光照与材质；实际运行仍须对照那次任务自己的输入。
+    - figure "原创人物参考 · 输入":
+      - img "本站原创赛博朋克快递员输入参考，复核姿态与背包轮廓"
+      - generic: 原创人物参考 · 输入
+    - figure "原创光照与材质参考 · 目标":
+      - img "本站原创赛博朋克快递员目标参考，说明预期光照与材质方向"
+      - generic: 原创光照与材质参考 · 目标
+  - region "先选对输入与工作流":
+    - paragraph: "01"
+    - heading "先选对输入与工作流" [level=2]
+    - paragraph: 内置人物缓存示例公开可试；处理自己的上传图片另走账号路径。
+    - article:
+      - heading "注册前能先试游戏人物风格转换吗？" [level=3]
+      - paragraph: 可以，内置缓存人物示例免登录。依据：人物页免费示例；自己的图片仍需登录及可用额度。
+      - link "阅读对应依据页 →":
+        - /url: /game-character-style
+    - article:
+      - heading "手机不装 APK 也能用转换器吗？" [level=3]
+      - paragraph: 可以，直接走浏览器人物转换；本站不提供APK。依据：下载页手机路径，不是安卓游戏集成。
+      - link "阅读对应依据页 →":
+        - /url: /zh/download
+    - article:
+      - heading "视觉增强示例能处理视频吗？" [level=3]
+      - paragraph: 不能，该示例处理静态图片。依据：视觉增强页的图片示例；视频请查看独立视频工作流。
+      - link "阅读对应依据页 →":
+        - /url: /zh/visual-enhancer
+    - article:
+      - heading "可下载预览与本地 RTX Studio 内测是一条路径吗？" [level=3]
+      - paragraph: 不是，已发布预览走云处理，本地Windows RTX版另行申请。依据：下载页的两条独立入口。
+      - link "阅读对应依据页 →":
+        - /url: /zh/download
+    - navigation "先选对输入与工作流":
+      - link "打开人物示例 →":
+        - /url: /game-character-style
+      - link "查看手机、云端与本地路径 →":
+        - /url: /zh/download
+      - link "核对视频能力与可用情况 →":
+        - /url: /video-upscaler
+  - region "核对积分、尺寸与 Studio 历史记录":
+    - paragraph: "02"
+    - heading "核对积分、尺寸与 Studio 历史记录" [level=2]
+    - paragraph: 图片增强入口最长边限1536像素；另一条本地Studio案例记录过87.4秒批处理。两者不是同一管线。
+    - article:
+      - heading "申请后什么时候能拿到本地 Studio 内测？" [level=3]
+      - paragraph: 不承诺到达日期。依据：内测页按批次处理申请，申请不等于保证获得资格。
+      - link "阅读对应依据页 →":
+        - /url: /zh/studio-beta
+    - article:
+      - heading "自己的图片有多少免费额度？" [level=3]
+      - paragraph: 免费档每月10积分、每日生成上限3次。依据：定价页；积分不等于保证生成的图片张数。
+      - link "阅读对应依据页 →":
+        - /url: /pricing
+    - article:
+      - heading "选择更大目标就一定得到对应尺寸吗？" [level=3]
+      - paragraph: 不一定，本增强入口最长边限1536像素，尺寸按16像素取整。依据：输出尺寸约束；目标倍率不是保证。
+      - link "阅读对应依据页 →":
+        - /url: /zh/visual-enhancer
+    - article:
+      - heading "本地 Studio 真正记录过的视频耗时是多少？" [level=3]
+      - paragraph: 一次RTX 4090记录：3秒720p片段用时87.4秒，输出2560×1440 H.264。依据：下载页案例；非实时承诺。
+      - link "阅读对应依据页 →":
+        - /url: /zh/download#showcase
+    - navigation "核对积分、尺寸与 Studio 历史记录":
+      - link "阅读当前额度 →":
+        - /url: /pricing
+      - link "核对仅图片的工作流 →":
+        - /url: /zh/visual-enhancer
+      - link "查看 Studio 单机记录 →":
+        - /url: /zh/download#showcase
+  - region "接受输出之前，先对照原图":
+    - paragraph: "03"
+    - heading "接受输出之前，先对照原图" [level=2]
+    - paragraph: 身份与文字需要回看输入。配方ZIP提供审阅材料，不是游戏DLL安装器。
+    - article:
+      - heading "为什么记录中的 Studio 作业退到 H.264？" [level=3]
+      - paragraph: 该次驱动591.86的作业退到软件H.264。依据：下载页案例；不能推广为所有NVENC的驱动门槛。
+      - link "阅读对应依据页 →":
+        - /url: /zh/download#showcase
+    - article:
+      - heading "人物风格转换能保证脸不变吗？" [level=3]
+      - paragraph: 不保证身份完全一致。依据：人物页复核清单要求对照脸、姿态、服装与轮廓后再接受结果。
+      - link "阅读对应依据页 →":
+        - /url: /game-character-style
+    - article:
+      - heading "风格转换就是把原图放大吗？" [level=3]
+      - paragraph: 不是，人物转换改变光照材质；图片增强只是独立入口。依据：人物案例与视觉增强页的边界说明。
+      - link "阅读对应依据页 →":
+        - /url: /game-character-style
+    - article:
+      - heading "下载审阅材料 ZIP 就能给游戏装 DLSS 吗？" [level=3]
+      - paragraph: 不能，ZIP是审阅材料，不是游戏运行库或DLL安装器。依据：下载页配方包内容，不能当作游戏兼容证明。
+      - link "阅读对应依据页 →":
+        - /url: /zh/download
+    - navigation "接受输出之前，先对照原图":
+      - link "使用人物复核清单 →":
+        - /url: /game-character-style
+      - link "查看下载与配方包说明 →":
+        - /url: /zh/download
+  - region "一组有记录的编辑案例，说明为何要保留输入":
+    - heading "一组有记录的编辑案例，说明为何要保留输入" [level=2]
+    - paragraph: 人像编辑属于重绘能力延伸，不替代游戏人物主线。这组同尺寸输入输出已有案例记录：natural级别，59秒，2026年9月25日。它是一次历史运行，不保证速度或身份完全一致。
+    - figure "已记录的人像输入 · 600 × 900":
+      - img "本站案例台账中的人像编辑输入，natural级别运行之前"
+      - generic: 已记录的人像输入 · 600 × 900
+    - figure "已记录的人像输出 · 600 × 900":
+      - img "同一已记录案例的natural级别人像编辑输出"
+      - generic: 已记录的人像输出 · 600 × 900
+    - link "阅读案例记录与限制 →":
+      - /url: /zh/before-after
+  - region "到真正负责该任务的页面继续":
+    - heading "到真正负责该任务的页面继续" [level=2]
+    - list:
+      - link "技术指南目录 →":
+        - /url: /zh/guides
+      - link "人物转换与复核 →":
+        - /url: /game-character-style
+      - link "下载与 Studio 工作流 →":
+        - /url: /zh/download
+      - link "本地 Windows RTX 内测申请 →":
+        - /url: /zh/studio-beta
+      - link "当前方案与积分 →":
+        - /url: /pricing
+      - link "仅图片增强入口 →":
+        - /url: /zh/visual-enhancer
+- contentinfo:
+  - generic: DLSS 5
+  - paragraph: 推进 NVIDIA DLSS 5 神经超分辨率与高分辨率 AI 图像增强的边界，为更清晰的数字未来而奋斗。
+  - paragraph: © 2026 独立的 DLSS 5 风格参考工作流
+  - paragraph: ColorReco Tech · www.dlss5nvidia.com
+  - paragraph: 这是一个独立工具。不隶属于或受 NVIDIA Corporation 支持或认可。DLSS 是 NVIDIA Corporation 的注册商标。
+  - heading "平台" [level=4]
+  - list:
+    - link "模型":
+      - /url: /models
+    - link "价格":
+      - /url: /pricing
+    - link "企业版":
+      - /url: /enterprise
+    - link "API 文档":
+      - /url: /docs
+  - heading "免费工具" [level=4]
+  - list:
+    - link "本地视频工具":
+      - /url: /video-studio
+    - link "AI Image Upscaler":
+      - /url: /image-upscaler
+    - link "Image Quality Enhancer Online":
+      - /url: /image-quality-enhancer
+    - link "Unblur Image Online":
+      - /url: /unblur-image
+    - link "Old Photo Restoration":
+      - /url: /old-photo-restoration
+    - link "AI Headshot Enhancer":
+      - /url: /ai-headshot
+    - link "Mejorar la calidad de imagen":
+      - /url: /es/mejorar-calidad-imagen
+    - link "Remove Background":
+      - /url: /remove-background
+    - link "Erase Object":
+      - /url: /erase-object
+    - link "Image to SVG":
+      - /url: /image-to-svg
+    - link "Virtual Try-On":
+      - /url: /virtual-try-on
+    - link "AI Interior Design Render":
+      - /url: /interior-design
+    - link "AI Portrait Retouch":
+      - /url: /portrait-retouch
+    - link "Virtual Makeup Try-On":
+      - /url: /virtual-makeup
+    - link "A Photo With Your Game Character":
+      - /url: /game-character-together
+  - heading "应用场景" [level=4]
+  - list:
+    - link "Product Photo Enhancer":
+      - /url: /use-cases/product-photo-enhancer
+    - link "Architecture Render Upscaler":
+      - /url: /use-cases/architecture-render-upscaler
+    - link "Portrait Photo Enhancer":
+      - /url: /use-cases/portrait-photo-enhancer
+  - heading "小工具" [level=4]
+  - list:
+    - link "Free Passport Photo Maker":
+      - /url: /tools/passport-photo
+  - heading "资源" [level=4]
+  - list:
+    - link "博客":
+      - /url: /zh/blog
+    - link "播客":
+      - /url: /podcast
+    - link "文档":
+      - /url: /docs
+    - link "DLSS5 Studio":
+      - /url: /download
+    - link "关于":
+      - /url: /about
+    - link "Game character cases":
+      - /url: /game-character-style
+    - link "人物风格转换与 Studio 路径":
+      - /url: /zh/style-conversion-help
+    - link "Video upscaler workflow":
+      - /url: /video-upscaler
+    - link "每天带演示视频的论文":
+      - /url: /zh/ai-papers-with-video
+  - heading "法律" [level=4]
+  - list:
+    - link "隐私政策":
+      - /url: /privacy
+    - link "服务条款":
+      - /url: /terms
+    - link "退款与取消政策":
+      - /url: /refund
+    - link "价格":
+      - /url: /pricing
+  - link "support@dlss5nvidia.com":
+    - /url: mailto:support@dlss5nvidia.com
+  - generic: 所有系统运行正常

@@ -1,0 +1,52 @@
+{
+  "captured_at": "2026-12-04T00:39:48.770Z",
+  "pages": [
+    {
+      "h1": "Try DLSS 5-style conversion online before choosing Studio",
+      "overflow": false,
+      "path": "/style-conversion-help/",
+      "questions": 12
+    },
+    {
+      "footerLink": "人物风格转换与 Studio 路径",
+      "h1": "先在线试游戏人物风格转换，再选择 Studio 工作流",
+      "overflow": false,
+      "path": "/zh/style-conversion-help",
+      "questions": 12
+    }
+  ],
+  "images": [
+    {
+      "complete": true,
+      "height": 179,
+      "src": "/examples/generated/game-cyber-1-before.jpg",
+      "width": 269
+    },
+    {
+      "complete": true,
+      "height": 512,
+      "src": "/examples/generated/game-cyber-1-after.jpg",
+      "width": 768
+    },
+    {
+      "complete": true,
+      "height": 900,
+      "src": "/examples/portrait-source.jpg",
+      "width": 600
+    },
+    {
+      "complete": true,
+      "height": 900,
+      "src": "/examples/retouch-after.jpg",
+      "width": 600
+    }
+  ],
+  "guides": {
+    "faq": 3,
+    "newQuestionPresent": false,
+    "path": "/guides/"
+  },
+  "language_switch": "English → 中文 route and H1 verified; 中文 → English route and H1 verified",
+  "links": "New page → /zh/visual-enhancer; new page → /guides; /guides → new page verified",
+  "note": "Local browser only; unpublished; no model run, indexing request or production deployment."
+}
