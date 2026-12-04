@@ -1,0 +1,17 @@
+
+== http://127.0.0.1:4194/zh  (home/zh)
+   FAIL HTTP 301 — 页面不存在或未部署
+
+== http://127.0.0.1:4194/before-after  (before-after/en)
+   FAIL HTTP 301 — 页面不存在或未部署
+
+== http://127.0.0.1:4194/zh/before-after  (before-after/zh)
+   FAIL HTTP 301 — 页面不存在或未部署
+
+== http://127.0.0.1:4194/download  (download/en)
+   FAIL HTTP 301 — 页面不存在或未部署
+
+== http://127.0.0.1:4194/zh/download  (download/zh)
+   FAIL HTTP 301 — 页面不存在或未部署
+
+FLAGSHIP-PAGES: fails=5 verdict=NEEDS-WORK

@@ -1,0 +1,280 @@
+
+> react-example@0.0.0 test
+> tsx tests/run.ts
+
+✓ mmToPx agrees with the printed sizes a shop actually measures
+✓ mmToPx refuses a length or resolution that cannot be printed
+✓ specPixels is exactly the specification, at any resolution
+✓ every named sheet is a real paper size
+✓ a 30 × 40 tile fills the sheets a visitor can actually buy
+✓ no two photos overlap, and none is closer to the edge than the margin
+✓ cut marks stay on the paper and out of the neighbouring photo
+✓ the block is centred, so a cut sheet keeps its rows straight
+✓ a photo larger than the paper is refused rather than cropped silently
+✓ the head ends up the size and height the document asks for
+✓ the same input always produces the same plan
+✓ a source too small for the frame is flagged instead of upscaled quietly
+✓ framing at the edge of the source is allowed, but warns
+✓ framing an empty head box, or a spec with no head height, throws
+✓ spec ids are unique and URL-safe
+✓ every row carries a source, a quotation and a date it was read
+✓ every row states a printable size, a background and a floor for resolution
+✓ head and headroom are ordered, and both fit inside the frame
+✓ a head is a plausible share of the frame, which is what caught the rejected figure
+✓ a verified row has two hosts and has resolved every disagreement
+✓ only verified rows reach a page, and there is at least one
+✓ the table names at least one row per sheet, so every page has a printable deliverable
+✓ a quotation is found across the elements a page renders it in
+✓ a quotation is found whatever the case, but never with a number changed
+✓ text inside a script is not evidence
+✓ an empty quotation never counts as a match
+✓ each page is fetched once however many numbers came from it
+✓ a page that cannot be read is reported, not thrown
+✓ every provider model maps back to the mode it was uploaded for
+✓ the two enhancer pages claim different queries instead of sharing one title
+✓ the upload check refuses a 48 MP photo under every mode that has a ceiling
+✓ the check passes what the studio already accepts
+✓ the eraser has no pixel ceiling, and the file ceiling still applies to it
+✓ a caller that reports no size is not blocked, and a reported size over the edge is
+✓ the upstream 413 is translated, so a failure still reads like advice
+✓ a failure reason nobody can read is replaced instead of shown
+✓ the example warm-up reads the failure reason the gateway actually fills
+✓ every tool page has its own path, and its related links stay inside the set
+✓ a pose gallery shows real runs, and every picture in it is deployed
+✓ every tool page is in the sitemap, so a crawler finds it without a link
+✓ high-intent tool pages show a matching free case and ship every referenced asset
+✓ the served homepage links every tool page, for the crawler and for the visitor who runs no scripts
+✓ the game character gallery contains 20 complete before-and-after pairs
+✓ the video workflow has crawlable demos, FAQ copy and a sitemap entry
+✓ the before-and-after page keeps measured cases, videos and both locale routes discoverable
+✓ the static homepage exposes the same search intent and crawlable structured data before JavaScript runs
+✓ related visual projects are crawlable from the static homepage and llms profile
+✓ the enhancer asks for the factor it can actually get, and never over the ceiling
+✓ a normal edit keeps the source shape and only shrinks what is over the ceiling
+✓ the tool parameters are clamped into the range the services accept
+✓ each tool sends the fields its own service accepts, and no size or format
+✓ the enhancement prompt names the size that was actually requested
+✓ the free examples are the catalog minus the eraser, and nothing else
+✓ the samples route refuses an example that is not on the guest list
+✓ every tool names the model it runs on, and the mode maps back to the same tool
+✓ the duo portrait reads two references, and its brief is written on the server
+✓ each tool declares how many references it reads and what they are
+✓ the downloader accepts links from the sites it names and refuses the rest
+✓ the A-line tools send named options, never a prompt and never a size
+✓ the chosen option travels with the task, and the default travels when nothing was chosen
+✓ the option names and values are the frozen public contract of the A-line tools
+✓ a wrong option is refused with the values that exist, and an unknown key is refused too
+✓ the interior brief is capped before it can fight the instruction that holds the room in place
+✓ every case in the studio book is a run the tools could actually have made
+✓ the case book covers every tool, and every picture it shows is deployed
+✓ the reviewed kitchen pair keeps its landscape frame and cannot reuse the old square cache
+✓ the HOT flag marks one tool, and it is the one that just shipped
+✓ two references with unset camera preserve every legacy prompt and provider body byte
+✓ every camera and pose names the scene reference and forbids a third face only when present
+✓ the form submission omits unset camera and retains the exact legacy JSON body
+✓ the third upload keeps slot order and survives saved-operation recovery with either camera state
+✓ an invalid third file is rejected before any upload or generation
+✓ the catalog names exactly the models the gateway serves, and none besides
+✓ every model id, label, summary and measurement is present and dated
+✓ a model never both accepts and refuses the same field
+✓ the example body is a request the model actually accepts
+✓ the studio and the catalog describe the same references
+✓ the named options on the four productised models are the studio vocabulary, verbatim
+✓ the vectorizer and eraser ranges match the studio clamps
+✓ a prompt is required exactly where the model reads one
+✓ the four productised models take the same aspect buckets
+✓ the published limits and endpoints are the ones every client shares
+✓ the JSON documents survive serialization with nothing lost
+✓ every page the catalog links to exists, and every case it cites is published
+✓ workflow guides are unique, substantive and point to real tools
+✓ workflow guides are discoverable from crawler files and the static homepage
+✓ passport photo routes expose only verified specifications
+✓ passport photo pages are discoverable from crawler files and the static homepage
+✓ a same-site path is honoured, which is how /download gets its reader back
+✓ a missing or empty next lands on the dashboard
+✓ an absolute URL is refused
+✓ a protocol-relative path is refused
+✓ a path that a browser would later rewrite into a redirect is refused
+✓ whitespace and control characters cannot smuggle the checks above
+✓ the caller can name its own fallback
+✓ a deployment holds no more than 12 serverless functions
+✓ every api path the client fetches resolves to a function
+✓ every account route is reachable through the one function, and refuses a stranger
+✓ a download request without a session is refused too
+✓ history refreshes only when this account finishes the same operation
+✓ history refresh downloads small results once and serves the original bytes
+✓ history refresh downloads oversized results once and serves the original bytes
+✓ history refresh downloads storage-failure results once and serves the original bytes
+✓ the transcript-first podcast has stable episodes with crawlable evidence
+✓ podcast index and every episode are linked from the crawler files
+✓ duplicate English article URLs have one 301 hop to the selected article
+✓ the sitemap and SPA fallback do not advertise or serve the deprecated duplicate
+✓ evidence-led expansion pages are published in both current site locales
+✓ the home page is published in both locales and the pair declares itself from both sides
+✓ checker: normalizeGpuName strips vendor noise and API suffixes
+✓ checker: matchGpu finds the card from a real browser string
+✓ checker: cleanWebglRenderer keeps the model, drops the ANGLE wrapper
+✓ checker: a verdict needs a source and a date
+✓ checker: a rule without a source may not publish a verdict
+✓ checker: the local-build axis is independent and evidence-backed
+✓ checker: the local-build requirements match the published /download page
+✓ checker: every published entry in the table carries its evidence
+✓ checker: slugs are unique and the page copy points at the checker route
+✓ checker: near-name variants never inherit a desktop verdict
+✓ checker: every feature cell needs dated evidence and plans never become current support
+✓ checker: published model pages require their own evidence deliverable
+✓ feature picker: every out-of-scope GPU or game remains unknown for every feature
+✓ feature picker: known support is limited to the sourced local game/hardware combinations
+✓ feature picker: both editions keep a source-linked static table without interactive controls
+✓ desktop style catalog distinguishes the shipped enhancement client from planned style conversion
+✓ desktop style catalog supplies usable web prompts and a real fixed guest source
+✓ desktop style output contract describes the actual editor rather than enhancement scaling
+✓ highlights keep a worker available throughout a valid lease
+✓ highlights expire a stalled queue from enqueue time
+✓ highlights allow a worker to reclaim its lease during the recovery grace period
+✓ analyze and export expose separate gateway task states
+✓ channel ingress and result reads use the video channel credential
+✓ video gateway submissions use independent stable keys and private artifact reads
+✓ video gateway requires an explicitly selected canary
+✓ public trial sends verified accounts to the enabled video gateway without a canary UID
+✓ retired fetching is refused before authentication, database, provider or credits
+✓ retired public URL returns a real 410 with noindex and a local-file handoff
+✓ public catalog retains all models without external signup, billing or a pretend public API
+✓ Waffo gate: allow permits a new generation
+✓ Waffo gate: review stops a new generation
+✓ Waffo gate: block stops a new generation
+✓ Waffo gate: degraded stops a new generation
+✓ Waffo gate: invalid stops a new generation
+✓ Waffo gate: network-error stops a new generation
+✓ missing Waffo credentials never permits a text-driven generation
+✓ site sexual-content policy blocks explicit English and Chinese, not adult portraits or nude makeup
+✓ a Waffo allow does not override the site explicit-sexual-content prohibition
+✓ Waffo checkout intent persists the server-owned buyer, product and environment
+✓ Production Waffo purchase tolerates an unapproved PayPal sandbox binding while preserving its history
+✓ Production Waffo refuses active, approved and unverified PayPal bindings without transaction writes
+✓ Waffo concurrent checkout retries reuse one pending intent per account
+✓ Waffo concurrent different-plan checkout attempts permit only one pending checkout
+✓ Waffo pending checkout expires after 31 minutes and paid subscriptions reject another checkout
+✓ Waffo underpaid Pro and Team payments cannot grant the advertised allowance
+✓ Waffo parallel deliveries of one payment grant once and write one ledger entry
+✓ Waffo different delivery ids and payment aliases cannot refill a consumed period
+✓ Waffo buyer, product and environment mismatches never mutate either account
+✓ Waffo subscription activation and renewal lifecycle events never grant credits
+✓ Waffo shared entity ids do not collide across activation, payment and repeated cancel lifecycles
+✓ Waffo legacy entity-id receipts deduplicate only matching event type and business event id
+✓ Waffo missing business event identity is rejected without any receipt or account mutation
+✓ Waffo full refund claws back the paid period remainder and preserves bonus credits
+✓ Waffo refund of an unknown payment never guesses the latest paid order
+✓ Waffo USD amount parsing rejects rounding, exponent, signs and unsafe integers
+✓ Waffo partial refunds accumulate exactly once and excess refunds roll back
+✓ Waffo cancellation preserves paid access until the verified paid period ends
+✓ Waffo cancellation effective one hour earlier never shortens the canonical paid period
+✓ Waffo paid access works one second before expiry and stops exactly at the canonical UTC boundary
+✓ Waffo renewal lifecycle without payment cannot extend paid access and the later payment grants once
+✓ Waffo a paid next-period event with a lagging expired canonical period remains retryable
+✓ Waffo a lagging canonical cancellation remains retryable until its paid renewal snapshot catches up
+✓ Waffo early canceled or missing canonical dates cannot shorten a verified paid-through boundary
+✓ Waffo confirmed immediate cancellation truncates service at its effective instant without extending paid time
+✓ Waffo canceling with immediate mode cannot stop service before canonical cancellation confirms
+✓ Waffo confirmed immediate cancellation without a valid effective timestamp remains retryable
+✓ Waffo canonical period-end mode preserves the one-hour paid window despite immediate-mode event metadata
+✓ Waffo explicit old-period cancellation is ignored without changing a newer paid allowance
+✓ Waffo UTC and UTC plus eight paid-through timestamps represent the same exact expiry instant
+✓ Waffo failed transaction leaves no partial order, event, ledger or balance update
+✓ Waffo a late old-period payment or refund cannot overwrite the newer allowance
+✓ Waffo replacement subscription survives retired subscription payments, lifecycle and refunds
+✓ Waffo stale canceled notification cannot downgrade a canonical active subscription
+✓ Waffo successful payment requires a verified paid period end and never revives an expired period
+✓ Waffo generation across a calendar month consumes the paid balance without refilling it
+✓ Waffo expired paid credits without bonus refuse generation without any writes
+✓ Waffo expired subscriptions spend only bonus credits under free daily and concurrency limits
+✓ Existing provider generation retains the existing calendar-month allowance behavior
+✓ Waffo enabled checkout blocks all legacy new-purchase lanes before database or provider access
+✓ Waffo authoritative outstanding-order lookup scopes the buyer and fails closed on GraphQL errors
+✓ Waffo RSA webhook verification rejects tampering, missing signature and wrong store or environment
+✓ Waffo reconciliation passes a complete provider-payment and local-receipt chain
+✓ Waffo reconciliation flags an ungranted current paid period even when its stale zero-delta chain is complete
+✓ Waffo reconciliation permits legitimate stale history and an old subscription superseded by a paid replacement
+✓ Waffo reconciliation excludes settled full refunds from missing grants and requires complete refund coverage
+✓ Waffo reconciliation detects a successful payment missing a local receipt, period or ledger
+✓ Waffo reconciliation detects repeated grant ledger entries for one paid period
+✓ Waffo reconciliation rejects allowance rows with no authoritative paid period
+✓ Waffo reconciliation rejects incorrect account attribution and receipt amounts
+✓ Waffo reconciliation detects a local active subscription that is canonically canceling
+✓ Waffo reconciliation treats missing local or canonical subscription status as incomplete
+✓ Waffo reconciliation reports a successful provider refund missing its local refund and ledger
+✓ Waffo reconciliation passes an exactly matched full-refund receipt and adjustment chain
+✓ Waffo reconciliation detects refund-total drift and a missing refund adjustment ledger
+✓ Waffo reconciliation rejects credit clawback for a payment that never granted an allowance
+✓ Waffo reconciliation never merges production, test or another store payment evidence
+✓ Waffo reconciliation labels incomplete pagination and missing collections as incomplete
+✓ Waffo reconciliation does not report refund-total drift from an unfinished provider refund page
+✓ Waffo reconciliation does not guess missing payment period from the current subscription period
+✓ Waffo reconciliation marks an active subscription without successful payment evidence as incomplete
+✓ Waffo reconciliation rejects unsafe provider amounts, negative balances and over-limit paid credits
+✓ Waffo reconciliation never claims a full balance sum when consumption-ledger coverage is incomplete
+✓ Waffo collector reads a complete paginated chain without writes or user PII
+✓ Waffo collector reports provider and Firestore pagination caps as incomplete
+✓ Waffo collector exhausts refund pages and reconciles cumulative partial refunds
+✓ Waffo collector query failures never pass or expose provider error text
+✓ Waffo collector database failures are incomplete and do not expose error details
+✓ Waffo collector never substitutes listed prices for missing, zero or invalid actual PSP charges
+✓ Waffo collector never substitutes listed refund prices for an unknown PSP refund amount
+✓ Waffo collector rejects another environment before reading its intent or customer
+✓ Waffo collector rejects payments and refunds from another environment
+✓ Waffo collector excludes failed and pending payments from successful-payment evidence
+✓ Waffo reconciliation CLI requires bounded scope and separate report and snapshot paths
+✓ Waffo monitor alerts once, suppresses equivalent reordered issues and never mutates money records
+✓ Waffo monitor repeats an unresolved alert at the daily boundary and alerts immediately for changed incidents
+✓ Waffo monitor mail failures are not marked sent and retry on the next sweep
+✓ Waffo monitor sends one recovery after a notified incident and suppresses healthy repeats
+✓ Waffo monitor retries a failed recovery email instead of silently marking recovery delivered
+✓ Waffo monitor concurrent sweeps inspect and notify only once while the lease is held
+✓ Waffo monitor a slow sweep superseded after lease expiry cannot send a duplicate alert
+✓ Waffo monitor an expired lease permits a later sweep and inspection failures become sanitized alerts
+✓ Waffo monitor incomplete coverage cannot report pass even when no issue rows are available
+✓ Waffo monitor discovers every provider page including orders absent from Firestore
+✓ Waffo monitor discovery rejects foreign stores, environments and unsafe order ids
+✓ Waffo monitor discovery caps and duplicated provider pages remain incomplete
+✓ Waffo monitor discovery provider errors produce generic incomplete evidence without leaking secrets
+✓ Waffo monitor default inspection alerts on a provider renewal past due
+✓ Waffo monitor HTTP authorization rejects absent, wrong, short and malformed credentials before any service access
+✓ Billing watchdog uses the verified stable production alias, independently of public DNS
+✓ A 522 still alerts once with bounded request diagnostics, without retries or raw bodies
+✓ Waffo billing mail Worker requires its shared secret and only sends to the configured inbox
+✓ Waffo billing mail Worker rejects malformed alerts and reports email-service rejection without provider details
+✓ Waffo independent scheduled watchdog emails on endpoint failure and stays quiet after a healthy check
+✓ Waffo monitor probe rejects unauthenticated and non-GET requests without calling any backend
+✓ Waffo authenticated probe uses the fixed monitor target and explicit bot user agent without sending email
+✓ Waffo probe returns safe HTTP and edge diagnostics without forwarding blocked response bodies
+✓ Waffo scheduled watchdog includes the same safe edge diagnostics while withholding raw response bodies
+✓ Waffo Worker manually rejects monitor redirects without forwarding its authorization or following Location
+✓ Waffo Worker reports safe failure stage and category without exposing exception details
+✓ Existing Studio and runtime mail paths retain the fixed recipient and customer reply address
+✓ Production legacy payment policy cannot be enabled by credentials or legacy override flags
+✓ Preview, development and local environments retain their existing legacy testing routes
+✓ Production policy closes every legacy route without disabling history, shared portals or Waffo
+✓ Only an explicit own PayPal approval-pending sandbox binding permits production Waffo migration
+✓ Terminal legacy bindings are normalized and remain nonblocking without deleting history
+✓ Production Waffo checkout rejects test mode while preview retains isolated test checkout
+✓ Production legacy checkout, change and confirmation requests fail closed before authentication or provider access
+✓ Production disabled legacy webhooks acknowledge without reading bodies or touching financial state
+studio_checkout { outcome: 'error', http_status: 405, plan: 'unknown', code: 'none' }
+✓ Production shared history and Waffo routes retain their own authentication and method handling
+✓ Production plans never advertise Stripe, PayPal or Dodo purchase paths even with configured sandbox keys
+✓ crc32 matches the reference vector
+✓ a frame pack reads back as a stored zip with the frames in order
+✓ an export is byte-stable, so two runs of the same picks are comparable
+✓ the manifest names the clip, the tool and every timestamp
+✓ file names and time codes sort in capture order
+✓ a shot list is ordered, rounded to milliseconds and drops empty windows
+✓ overlapping windows are reported by the shot numbers an editor sees
+✓ touching windows do not count as an overlap
+✓ an empty or degenerate list exports zeros rather than nonsense
+✓ the shot list numbers shots in playback order after sorting
+✓ conversion endpoint strips personal content and rejects invented events or invalid idempotency keys
+✓ conversion records are owner scoped, idempotent and bounded, without financial writes
+✓ generation request errors distinguish credit exhaustion from provider outages without logging text
+✓ a plan link only follows an explicit credit or daily application limit, never concurrency or provider throttling
+
+273/273 passed

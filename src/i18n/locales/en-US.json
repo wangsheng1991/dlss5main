@@ -18,7 +18,7 @@
   },
   "home": {
     "title": "DLSS 5 Style Converter Online",
-    "subtitle": "Use an independent AI image generator to convert a game frame or character image into a DLSS 5-inspired visual reference. Try a free cached example without an account, or sign in to upload your own image and compare the result — no RTX GPU or download required.",
+    "subtitle": "DLSS5NVIDIA converts game frames and character images into independent DLSS 5-style lighting and material references. Try a free cached example; personal uploads use account credits. See pricing for current limits.",
     "tryExample": "Try a free example",
     "uploadOwnImage": "Upload your image",
     "freeDemoNote": "Free cached example · no account needed",

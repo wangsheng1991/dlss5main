@@ -1,0 +1,216 @@
+- navigation:
+  - link "DLSS 5":
+    - /url: /zh
+  - link "模型":
+    - /url: /models
+  - button "免费工具":
+    - text: 免费工具
+  - link "应用场景":
+    - /url: /use-cases/product-photo-enhancer
+  - link "小工具":
+    - /url: /tools/passport-photo
+  - link "关于":
+    - /url: /about
+  - link "博客":
+    - /url: /zh/blog
+  - link "播客":
+    - /url: /podcast
+  - link "API 文档":
+    - /url: /docs
+  - link "DLSS5 Studio":
+    - /url: /download
+  - link "企业版":
+    - /url: /enterprise
+  - link "Pricing":
+    - /url: /pricing
+  - link "登录":
+    - /url: /login
+  - button "中文":
+    - generic: 中文
+  - link "登录":
+    - /url: /login
+  - link "注册":
+    - /url: /register
+- main:
+  - navigation:
+    - link "博客":
+      - /url: /zh/blog
+    - text: /DLSS 5 指南：建立可复核的工作流
+  - paragraph: 来源驱动的独立指南
+  - heading "DLSS 5 指南：建立可复核的工作流" [level=1]
+  - paragraph: 先选择你真正要完成的任务：理解技术、检查证据、运行免费转换，或查看前后效果。
+  - paragraph: 以来源为基础的 DLSS 5 指南中心，覆盖设置问题、图像转换、视觉增强和 GPU 证据。
+  - region "关键事实":
+    - article:
+      - heading "先看证据" [level=2]
+      - paragraph: 姊妹 GPU 检测站把型号状态、显存和来源链接与浏览器工具分开；/dlss-checker保留带日期的记录。
+    - article:
+      - heading "先试再登录" [level=2]
+      - paragraph: 缓存的人物与增强示例允许你先查看结果，再上传自己的图片；公开示例不等于免费上传额度。
+    - article:
+      - heading "分清官方边界" [level=2]
+      - paragraph: NVIDIA DLSS 5是游戏内神经渲染技术；本站提供独立图像工作流。下方附NVIDIA 2026年9月1日文章。
+  - region "使用本指南中心的四步路径":
+    - heading "使用本指南中心的四步路径" [level=2]
+    - paragraph: 术语不清时先看解释页；再用对比页区分神经渲染、超分辨率和帧生成；涉及硬件时查看带日期的状态页或姊妹 GPU 检测器；最后运行独立浏览器示例，直接检查结果。每一步用途不同，这样能把官方游戏功能和浏览器转换结果分开。人物页提供免登录缓存示例；自传图片另走登录及额度路径。
+  - region "测试结果时应记录什么":
+    - heading "测试结果时应记录什么" [level=2]
+    - paragraph: 记录原图、输出尺寸、浏览器或本地 Studio 路径、模型或预设名称及运行日期。视觉复核时固定缩放，检查结构、身份、纹理和边缘光晕；游戏功能则记录游戏版本、驱动、显卡和设置。这样后续比较可以复现，也不会把一张好看的截图写成普遍性能承诺。下载页保留一条历史RTX 4090记录：3秒720p片段输出2560×1440 H.264，用时87.4秒；这是单机批处理记录，不是实时性能承诺。
+  - region "人物风格转换与超分辨率有什么不同":
+    - heading "人物风格转换与超分辨率有什么不同" [level=2]
+    - paragraph: 独立人物流程改变光照与材质，不是NVIDIA游戏集成、插帧或光追。缓存人物示例免费；自传图片按套餐额度处理。免费档列明每月10积分、每日生成上限3次，不保证10张图片；当前规则见定价页。
+  - region "为什么更大的图片目标会触及尺寸上限":
+    - heading "为什么更大的图片目标会触及尺寸上限" [level=2]
+    - paragraph: 图片增强入口最长输出边限1536像素，两边按16像素取整；1200×800输入选择更大目标时请求1536×1024。这是可复算的尺寸约束，不是画质增益实测，也不是本地Studio上限。人物、文字与材质仍需人工复核。
+  - region "把阅读变成一次可复核的体验":
+    - heading "把阅读变成一次可复核的体验" [level=2]
+    - paragraph: 先看缓存示例，再决定是否上传自己的图片；官方技术结论与本站独立转换结果始终分开标注。
+    - link "免费图像增强工具 →":
+      - /url: /image-quality-enhancer
+    - link "游戏人物风格转换 →":
+      - /url: /game-character-style
+    - link "GPU 来源证据检测器 →":
+      - /url: https://www.dlss5.app/en/supported-cards
+    - link "下载与本地 Studio 说明 →":
+      - /url: /download
+    - link "DLSS 5 安卓下载事实 →":
+      - /url: /zh/dlss-5-apk
+    - link "DLSS 5 游戏支持追踪 →":
+      - /url: /zh/games
+  - region "来源与边界":
+    - heading "来源与边界" [level=2]
+    - list:
+      - link "NVIDIA DLSS 5 launch article ↗":
+        - /url: https://www.nvidia.com/en-us/geforce/news/dlss-5-3d-guided-neural-rendering/
+      - link "NVIDIA DLSS 5 FAQ (September 2026; checked 2026-10-11) ↗":
+        - /url: https://www.nvidia.com/en-us/geforce/forums/nvidia-app/129/583738/dlss-5-faq-932026/
+      - link "本站当前额度（定价页） ↗":
+        - /url: /pricing
+      - link "已记录的 Studio 单机配置 ↗":
+        - /url: /zh/download#showcase
+      - link "人物示例与复核清单 ↗":
+        - /url: /game-character-style
+      - link "图片示例与尺寸边界 ↗":
+        - /url: /zh/visual-enhancer
+    - paragraph: 本文为独立资料整理，不代表 NVIDIA 官方页面或合作关系。
+  - region "常见问题":
+    - heading "常见问题" [level=2]
+    - generic "从哪里开始？"
+    - generic "这会安装 NVIDIA 运行库吗？"
+    - generic "可以先检查显卡吗？"
+    - generic "注册前能先试游戏人物风格转换吗？"
+    - generic "手机不装 APK 也能用转换器吗？"
+    - generic "视觉增强示例能处理视频吗？"
+    - generic "可下载预览与本地 RTX Studio 内测是一条路径吗？"
+    - generic "申请后什么时候能拿到本地 Studio 内测？"
+    - generic "自己的图片有多少免费额度？"
+    - generic "选择更大目标就一定得到对应尺寸吗？" [active]
+    - paragraph: 不一定，本增强入口最长边限1536像素，尺寸按16像素取整。依据：输出尺寸约束；目标倍率不是保证。
+    - generic "本地 Studio 真正记录过的视频耗时是多少？"
+    - generic "为什么记录中的 Studio 作业退到 H.264？"
+    - generic "人物风格转换能保证脸不变吗？"
+    - generic "风格转换就是把原图放大吗？"
+    - generic "下载审阅材料 ZIP 就能给游戏装 DLSS 吗？"
+- complementary "相关页面":
+  - heading "相关" [level=2]
+  - paragraph: 继续核对案例、支持状态与使用条件。
+  - list:
+    - link "DLSS 运行时 DLL 事实与邮件申请 →":
+      - /url: /zh/dlss-5-dll
+    - link "DLSS 基准实测与边界 →":
+      - /url: /zh/benchmark
+    - link "DLSS 4.5 功能组成与发布状态 →":
+      - /url: /zh/dlss-4-5
+    - link "RTX 30 与 4090 FP/BF16 解锁报告——不是 DLSS 5 解锁 →":
+      - /url: /zh/guides/gpu-unlock-rtx-30-4090
+- contentinfo:
+  - generic: DLSS 5
+  - paragraph: 推进 NVIDIA DLSS 5 神经超分辨率与高分辨率 AI 图像增强的边界，为更清晰的数字未来而奋斗。
+  - paragraph: © 2026 独立的 DLSS 5 风格参考工作流
+  - paragraph: ColorReco Tech · www.dlss5nvidia.com
+  - paragraph: 这是一个独立工具。不隶属于或受 NVIDIA Corporation 支持或认可。DLSS 是 NVIDIA Corporation 的注册商标。
+  - heading "平台" [level=4]
+  - list:
+    - link "模型":
+      - /url: /models
+    - link "价格":
+      - /url: /pricing
+    - link "企业版":
+      - /url: /enterprise
+    - link "API 文档":
+      - /url: /docs
+  - heading "免费工具" [level=4]
+  - list:
+    - link "本地视频工具":
+      - /url: /video-studio
+    - link "AI Image Upscaler":
+      - /url: /image-upscaler
+    - link "Image Quality Enhancer Online":
+      - /url: /image-quality-enhancer
+    - link "Unblur Image Online":
+      - /url: /unblur-image
+    - link "Old Photo Restoration":
+      - /url: /old-photo-restoration
+    - link "AI Headshot Enhancer":
+      - /url: /ai-headshot
+    - link "Mejorar la calidad de imagen":
+      - /url: /es/mejorar-calidad-imagen
+    - link "Remove Background":
+      - /url: /remove-background
+    - link "Erase Object":
+      - /url: /erase-object
+    - link "Image to SVG":
+      - /url: /image-to-svg
+    - link "Virtual Try-On":
+      - /url: /virtual-try-on
+    - link "AI Interior Design Render":
+      - /url: /interior-design
+    - link "AI Portrait Retouch":
+      - /url: /portrait-retouch
+    - link "Virtual Makeup Try-On":
+      - /url: /virtual-makeup
+    - link "A Photo With Your Game Character":
+      - /url: /game-character-together
+  - heading "应用场景" [level=4]
+  - list:
+    - link "Product Photo Enhancer":
+      - /url: /use-cases/product-photo-enhancer
+    - link "Architecture Render Upscaler":
+      - /url: /use-cases/architecture-render-upscaler
+    - link "Portrait Photo Enhancer":
+      - /url: /use-cases/portrait-photo-enhancer
+  - heading "小工具" [level=4]
+  - list:
+    - link "Free Passport Photo Maker":
+      - /url: /tools/passport-photo
+  - heading "资源" [level=4]
+  - list:
+    - link "博客":
+      - /url: /zh/blog
+    - link "播客":
+      - /url: /podcast
+    - link "文档":
+      - /url: /docs
+    - link "DLSS5 Studio":
+      - /url: /download
+    - link "关于":
+      - /url: /about
+    - link "Game character cases":
+      - /url: /game-character-style
+    - link "Video upscaler workflow":
+      - /url: /video-upscaler
+    - link "每天带演示视频的论文":
+      - /url: /zh/ai-papers-with-video
+  - heading "法律" [level=4]
+  - list:
+    - link "隐私政策":
+      - /url: /privacy
+    - link "服务条款":
+      - /url: /terms
+    - link "退款与取消政策":
+      - /url: /refund
+    - link "价格":
+      - /url: /pricing
+  - link "support@dlss5nvidia.com":
+    - /url: mailto:support@dlss5nvidia.com
+  - generic: 所有系统运行正常

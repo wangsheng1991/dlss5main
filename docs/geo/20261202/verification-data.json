@@ -1,0 +1,432 @@
+{
+  "en": {
+    "kind": "guides",
+    "locale": "en",
+    "path": "/guides",
+    "title": "DLSS 5 Guides: Setup, Conversion and Evidence | DLSS5NVIDIA",
+    "description": "A source-led guide hub for DLSS 5 setup questions, image conversion, visual enhancement and GPU evidence.",
+    "heading": "DLSS 5 guides for a repeatable workflow",
+    "lead": "Start with the task you actually need: understand the technology, check the evidence, run a free conversion, or inspect a before-and-after result.",
+    "keywords": [
+      "dlss 5 setup guide",
+      "how to enable dlss 5",
+      "dlss 5 online converter",
+      "dlss 5 visual enhancer"
+    ],
+    "facts": [
+      [
+        "Start with evidence",
+        "The sister GPU checker keeps model status, VRAM and source links separate from our browser tools. Open /dlss-checker for these dated records."
+      ],
+      [
+        "Try before signing in",
+        "Cached character and enhancer examples let you inspect a result before uploading your own image. Both are public examples, not a free-upload allowance."
+      ],
+      [
+        "Keep the distinction clear",
+        "NVIDIA DLSS 5 is an in-game neural-rendering technology; this site provides independent image workflows and explanations. NVIDIA’s September 1, 2026 article is linked below."
+      ]
+    ],
+    "faq": [
+      [
+        "Where should I start?",
+        "Use the technical guide for concepts, the free enhancer for an existing image, or the character workflow for a game-frame style conversion."
+      ],
+      [
+        "Does this install an NVIDIA runtime?",
+        "No. The browser tools are independent workflows and do not replace or modify an official NVIDIA game runtime."
+      ],
+      [
+        "Can I check my GPU first?",
+        "Yes. Open the source-linked GPU evidence checker before deciding whether a game feature or local Studio workflow applies to your card."
+      ],
+      [
+        "Can I try character style conversion before creating an account?",
+        "Yes: run the supplied cached character example without an account. Evidence: the public example on the game-character style page; your own uploads still require sign-in and credits."
+      ],
+      [
+        "Can I use the converter from a phone without an APK?",
+        "Yes: open the browser character workflow; this site provides no APK. Evidence: the mobile-browser route on the download page, not an Android game integration."
+      ],
+      [
+        "Does the visual-enhancer example process a video?",
+        "No: that example processes a still image. Evidence: the image sample on the visual-enhancer page; use the separate video workflow for video availability."
+      ],
+      [
+        "Are the downloadable preview and local RTX Studio beta the same product path?",
+        "No: the published preview uses cloud processing, while local Windows RTX Studio has a separate request path. Evidence: the download page distinguishes the two."
+      ],
+      [
+        "When will I receive a local Studio beta invitation?",
+        "No delivery date is promised. Evidence: the Studio beta request page says invitations are processed in batches; a request is not guaranteed access."
+      ],
+      [
+        "How many free credits can I use on my own images?",
+        "The Free plan lists 10 monthly credits and a daily generation limit of 3. Evidence: the pricing page; credits are not a guaranteed image count."
+      ],
+      [
+        "Does choosing a larger target always multiply the image dimensions?",
+        "No: this enhancement entry caps the longest output edge at 1536 pixels and rounds dimensions to multiples of 16. Evidence: its output-size contract; the target factor is not a guarantee."
+      ],
+      [
+        "What video processing time has the local Studio reference actually recorded?",
+        "One recorded RTX 4090 batch took 87.4 seconds for a 3-second 720p clip, producing 2560×1440 H.264. Evidence: the download-page showcase; this is one configuration, not real-time performance."
+      ],
+      [
+        "Why did the recorded Studio job use H.264 instead of the preset encoder?",
+        "The recorded job fell back to software H.264 on driver 591.86. Evidence: the download showcase; that observation does not establish a universal NVENC driver requirement."
+      ],
+      [
+        "Can style conversion guarantee my character will keep the same face?",
+        "No identity guarantee is made. Evidence: the character-page review checklist asks you to compare face, pose, costume and silhouette against the original before accepting the result."
+      ],
+      [
+        "Is a style conversion the same as enlarging an existing picture?",
+        "No: character conversion changes lighting and materials; enhancement is a separate entry for an existing image. Evidence: the character examples and visual-enhancer boundaries."
+      ],
+      [
+        "Does the review-materials ZIP install DLSS into my game?",
+        "No: it contains review materials, not a game runtime or DLL installer. Evidence: the download-page recipe-kit contents; do not treat a checklist as game compatibility."
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "A four-step way to use this hub",
+        "body": "Start with the definition page when the terminology is unclear. Next, use the comparison pages to separate neural rendering, super resolution and frame generation. Then check the dated status page or the sister GPU checker before treating a hardware claim as current. Finally, run the independent browser sample so you can inspect a result instead of inferring quality from a label. Each step has a different job; combining them keeps an official game claim separate from a browser conversion result. The character page exposes a free cached example; personal uploads follow the separate account-and-credit path."
+      },
+      {
+        "heading": "What to record when you test a result",
+        "body": "Keep the source image, output dimensions, browser or local Studio path, model or preset name, and the date you ran it. For a visual review, inspect structure, identity, texture and edge halos at the same zoom. For a game feature, record the game build, driver, GPU and setting. These notes make a later comparison reproducible and prevent a single attractive screenshot from becoming an unsupported performance promise. Our published Studio reference records a 3-second 720p clip to 2560×1440 H.264 in 87.4 seconds on one RTX 4090 configuration; see the download showcase. This is a historical batch observation, not a real-time claim."
+      },
+      {
+        "heading": "Character style conversion versus Super Resolution",
+        "body": "The independent character workflow changes lighting and materials; it is not NVIDIA game integration, frame generation or ray tracing. Its cached character example is free; personal uploads use plan credits. The Free plan currently lists 10 monthly credits and a daily generation limit of 3, not a promise of 10 pictures. See the pricing page for the current plan."
+      },
+      {
+        "heading": "Why a larger image target can hit a size ceiling",
+        "body": "The image-enhancement entry asks for output with a longest edge no larger than 1536 pixels, rounding dimensions to multiples of 16. A 1200×800 input with a larger target therefore requests 1536×1024. This is a reproducible size calculation, not a measured quality gain or a claim about the separate Studio pipeline. Generated faces, lettering and materials still need review."
+      }
+    ],
+    "links": [
+      {
+        "label": "Free visual enhancer",
+        "href": "/image-quality-enhancer"
+      },
+      {
+        "label": "Game character style conversion",
+        "href": "/game-character-style"
+      },
+      {
+        "label": "Source-linked GPU evidence checker",
+        "href": "https://www.dlss5.app/en/supported-cards"
+      },
+      {
+        "label": "Download and local Studio guide",
+        "href": "/download"
+      },
+      {
+        "label": "DLSS 5 APK and Android facts",
+        "href": "/dlss-5-apk"
+      },
+      {
+        "label": "DLSS 5 game support tracker",
+        "href": "/games"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "label": "NVIDIA DLSS 5 launch article",
+        "href": "https://www.nvidia.com/en-us/geforce/news/dlss-5-3d-guided-neural-rendering/"
+      },
+      {
+        "label": "NVIDIA DLSS 5 FAQ (September 2026; checked 2026-10-11)",
+        "href": "https://www.nvidia.com/en-us/geforce/forums/nvidia-app/129/583738/dlss-5-faq-932026/"
+      },
+      {
+        "label": "Current site credits (pricing)",
+        "href": "/pricing"
+      },
+      {
+        "label": "Recorded Studio configuration",
+        "href": "/download#showcase"
+      },
+      {
+        "label": "Character sample and review checklist",
+        "href": "/game-character-style"
+      },
+      {
+        "label": "Image-only example and output limits",
+        "href": "/visual-enhancer"
+      }
+    ]
+  },
+  "zh": {
+    "kind": "guides",
+    "locale": "zh",
+    "path": "/zh/guides",
+    "title": "DLSS 5 指南：设置、转换与证据 | DLSS5NVIDIA",
+    "description": "以来源为基础的 DLSS 5 指南中心，覆盖设置问题、图像转换、视觉增强和 GPU 证据。",
+    "heading": "DLSS 5 指南：建立可复核的工作流",
+    "lead": "先选择你真正要完成的任务：理解技术、检查证据、运行免费转换，或查看前后效果。",
+    "keywords": [
+      "dlss 5 设置指南",
+      "如何开启 dlss 5",
+      "dlss 5 在线转换",
+      "dlss 5 视觉增强"
+    ],
+    "facts": [
+      [
+        "先看证据",
+        "姊妹 GPU 检测站把型号状态、显存和来源链接与浏览器工具分开；/dlss-checker保留带日期的记录。"
+      ],
+      [
+        "先试再登录",
+        "缓存的人物与增强示例允许你先查看结果，再上传自己的图片；公开示例不等于免费上传额度。"
+      ],
+      [
+        "分清官方边界",
+        "NVIDIA DLSS 5是游戏内神经渲染技术；本站提供独立图像工作流。下方附NVIDIA 2026年9月1日文章。"
+      ]
+    ],
+    "faq": [
+      [
+        "从哪里开始？",
+        "技术指南适合了解概念；已有图片用免费增强工具；游戏画面可使用人物风格转换。"
+      ],
+      [
+        "这会安装 NVIDIA 运行库吗？",
+        "不会。浏览器工具是独立工作流，不替换或修改 NVIDIA 官方游戏运行库。"
+      ],
+      [
+        "可以先检查显卡吗？",
+        "可以。先打开带来源的 GPU 证据检测器，再判断游戏功能或本地 Studio 是否适用于你的显卡。"
+      ],
+      [
+        "注册前能先试游戏人物风格转换吗？",
+        "可以，内置缓存人物示例免登录。依据：人物页免费示例；自己的图片仍需登录及可用额度。"
+      ],
+      [
+        "手机不装 APK 也能用转换器吗？",
+        "可以，直接走浏览器人物转换；本站不提供APK。依据：下载页手机路径，不是安卓游戏集成。"
+      ],
+      [
+        "视觉增强示例能处理视频吗？",
+        "不能，该示例处理静态图片。依据：视觉增强页的图片示例；视频请查看独立视频工作流。"
+      ],
+      [
+        "可下载预览与本地 RTX Studio 内测是一条路径吗？",
+        "不是，已发布预览走云处理，本地Windows RTX版另行申请。依据：下载页的两条独立入口。"
+      ],
+      [
+        "申请后什么时候能拿到本地 Studio 内测？",
+        "不承诺到达日期。依据：内测页按批次处理申请，申请不等于保证获得资格。"
+      ],
+      [
+        "自己的图片有多少免费额度？",
+        "免费档每月10积分、每日生成上限3次。依据：定价页；积分不等于保证生成的图片张数。"
+      ],
+      [
+        "选择更大目标就一定得到对应尺寸吗？",
+        "不一定，本增强入口最长边限1536像素，尺寸按16像素取整。依据：输出尺寸约束；目标倍率不是保证。"
+      ],
+      [
+        "本地 Studio 真正记录过的视频耗时是多少？",
+        "一次RTX 4090记录：3秒720p片段用时87.4秒，输出2560×1440 H.264。依据：下载页案例；非实时承诺。"
+      ],
+      [
+        "为什么记录中的 Studio 作业退到 H.264？",
+        "该次驱动591.86的作业退到软件H.264。依据：下载页案例；不能推广为所有NVENC的驱动门槛。"
+      ],
+      [
+        "人物风格转换能保证脸不变吗？",
+        "不保证身份完全一致。依据：人物页复核清单要求对照脸、姿态、服装与轮廓后再接受结果。"
+      ],
+      [
+        "风格转换就是把原图放大吗？",
+        "不是，人物转换改变光照材质；图片增强只是独立入口。依据：人物案例与视觉增强页的边界说明。"
+      ],
+      [
+        "下载审阅材料 ZIP 就能给游戏装 DLSS 吗？",
+        "不能，ZIP是审阅材料，不是游戏运行库或DLL安装器。依据：下载页配方包内容，不能当作游戏兼容证明。"
+      ]
+    ],
+    "sections": [
+      {
+        "heading": "使用本指南中心的四步路径",
+        "body": "术语不清时先看解释页；再用对比页区分神经渲染、超分辨率和帧生成；涉及硬件时查看带日期的状态页或姊妹 GPU 检测器；最后运行独立浏览器示例，直接检查结果。每一步用途不同，这样能把官方游戏功能和浏览器转换结果分开。人物页提供免登录缓存示例；自传图片另走登录及额度路径。"
+      },
+      {
+        "heading": "测试结果时应记录什么",
+        "body": "记录原图、输出尺寸、浏览器或本地 Studio 路径、模型或预设名称及运行日期。视觉复核时固定缩放，检查结构、身份、纹理和边缘光晕；游戏功能则记录游戏版本、驱动、显卡和设置。这样后续比较可以复现，也不会把一张好看的截图写成普遍性能承诺。下载页保留一条历史RTX 4090记录：3秒720p片段输出2560×1440 H.264，用时87.4秒；这是单机批处理记录，不是实时性能承诺。"
+      },
+      {
+        "heading": "人物风格转换与超分辨率有什么不同",
+        "body": "独立人物流程改变光照与材质，不是NVIDIA游戏集成、插帧或光追。缓存人物示例免费；自传图片按套餐额度处理。免费档列明每月10积分、每日生成上限3次，不保证10张图片；当前规则见定价页。"
+      },
+      {
+        "heading": "为什么更大的图片目标会触及尺寸上限",
+        "body": "图片增强入口最长输出边限1536像素，两边按16像素取整；1200×800输入选择更大目标时请求1536×1024。这是可复算的尺寸约束，不是画质增益实测，也不是本地Studio上限。人物、文字与材质仍需人工复核。"
+      }
+    ],
+    "links": [
+      {
+        "label": "免费图像增强工具",
+        "href": "/image-quality-enhancer"
+      },
+      {
+        "label": "游戏人物风格转换",
+        "href": "/game-character-style"
+      },
+      {
+        "label": "GPU 来源证据检测器",
+        "href": "https://www.dlss5.app/en/supported-cards"
+      },
+      {
+        "label": "下载与本地 Studio 说明",
+        "href": "/download"
+      },
+      {
+        "label": "DLSS 5 安卓下载事实",
+        "href": "/zh/dlss-5-apk"
+      },
+      {
+        "label": "DLSS 5 游戏支持追踪",
+        "href": "/zh/games"
+      }
+    ],
+    "sourceLinks": [
+      {
+        "label": "NVIDIA DLSS 5 launch article",
+        "href": "https://www.nvidia.com/en-us/geforce/news/dlss-5-3d-guided-neural-rendering/"
+      },
+      {
+        "label": "NVIDIA DLSS 5 FAQ (September 2026; checked 2026-10-11)",
+        "href": "https://www.nvidia.com/en-us/geforce/forums/nvidia-app/129/583738/dlss-5-faq-932026/"
+      },
+      {
+        "label": "本站当前额度（定价页）",
+        "href": "/pricing"
+      },
+      {
+        "label": "已记录的 Studio 单机配置",
+        "href": "/zh/download#showcase"
+      },
+      {
+        "label": "人物示例与复核清单",
+        "href": "/game-character-style"
+      },
+      {
+        "label": "图片示例与尺寸边界",
+        "href": "/zh/visual-enhancer"
+      }
+    ]
+  },
+  "new_faq": {
+    "en": [
+      [
+        "Can I try character style conversion before creating an account?",
+        "Yes: run the supplied cached character example without an account. Evidence: the public example on the game-character style page; your own uploads still require sign-in and credits."
+      ],
+      [
+        "Can I use the converter from a phone without an APK?",
+        "Yes: open the browser character workflow; this site provides no APK. Evidence: the mobile-browser route on the download page, not an Android game integration."
+      ],
+      [
+        "Does the visual-enhancer example process a video?",
+        "No: that example processes a still image. Evidence: the image sample on the visual-enhancer page; use the separate video workflow for video availability."
+      ],
+      [
+        "Are the downloadable preview and local RTX Studio beta the same product path?",
+        "No: the published preview uses cloud processing, while local Windows RTX Studio has a separate request path. Evidence: the download page distinguishes the two."
+      ],
+      [
+        "When will I receive a local Studio beta invitation?",
+        "No delivery date is promised. Evidence: the Studio beta request page says invitations are processed in batches; a request is not guaranteed access."
+      ],
+      [
+        "How many free credits can I use on my own images?",
+        "The Free plan lists 10 monthly credits and a daily generation limit of 3. Evidence: the pricing page; credits are not a guaranteed image count."
+      ],
+      [
+        "Does choosing a larger target always multiply the image dimensions?",
+        "No: this enhancement entry caps the longest output edge at 1536 pixels and rounds dimensions to multiples of 16. Evidence: its output-size contract; the target factor is not a guarantee."
+      ],
+      [
+        "What video processing time has the local Studio reference actually recorded?",
+        "One recorded RTX 4090 batch took 87.4 seconds for a 3-second 720p clip, producing 2560×1440 H.264. Evidence: the download-page showcase; this is one configuration, not real-time performance."
+      ],
+      [
+        "Why did the recorded Studio job use H.264 instead of the preset encoder?",
+        "The recorded job fell back to software H.264 on driver 591.86. Evidence: the download showcase; that observation does not establish a universal NVENC driver requirement."
+      ],
+      [
+        "Can style conversion guarantee my character will keep the same face?",
+        "No identity guarantee is made. Evidence: the character-page review checklist asks you to compare face, pose, costume and silhouette against the original before accepting the result."
+      ],
+      [
+        "Is a style conversion the same as enlarging an existing picture?",
+        "No: character conversion changes lighting and materials; enhancement is a separate entry for an existing image. Evidence: the character examples and visual-enhancer boundaries."
+      ],
+      [
+        "Does the review-materials ZIP install DLSS into my game?",
+        "No: it contains review materials, not a game runtime or DLL installer. Evidence: the download-page recipe-kit contents; do not treat a checklist as game compatibility."
+      ]
+    ],
+    "zh": [
+      [
+        "注册前能先试游戏人物风格转换吗？",
+        "可以，内置缓存人物示例免登录。依据：人物页免费示例；自己的图片仍需登录及可用额度。"
+      ],
+      [
+        "手机不装 APK 也能用转换器吗？",
+        "可以，直接走浏览器人物转换；本站不提供APK。依据：下载页手机路径，不是安卓游戏集成。"
+      ],
+      [
+        "视觉增强示例能处理视频吗？",
+        "不能，该示例处理静态图片。依据：视觉增强页的图片示例；视频请查看独立视频工作流。"
+      ],
+      [
+        "可下载预览与本地 RTX Studio 内测是一条路径吗？",
+        "不是，已发布预览走云处理，本地Windows RTX版另行申请。依据：下载页的两条独立入口。"
+      ],
+      [
+        "申请后什么时候能拿到本地 Studio 内测？",
+        "不承诺到达日期。依据：内测页按批次处理申请，申请不等于保证获得资格。"
+      ],
+      [
+        "自己的图片有多少免费额度？",
+        "免费档每月10积分、每日生成上限3次。依据：定价页；积分不等于保证生成的图片张数。"
+      ],
+      [
+        "选择更大目标就一定得到对应尺寸吗？",
+        "不一定，本增强入口最长边限1536像素，尺寸按16像素取整。依据：输出尺寸约束；目标倍率不是保证。"
+      ],
+      [
+        "本地 Studio 真正记录过的视频耗时是多少？",
+        "一次RTX 4090记录：3秒720p片段用时87.4秒，输出2560×1440 H.264。依据：下载页案例；非实时承诺。"
+      ],
+      [
+        "为什么记录中的 Studio 作业退到 H.264？",
+        "该次驱动591.86的作业退到软件H.264。依据：下载页案例；不能推广为所有NVENC的驱动门槛。"
+      ],
+      [
+        "人物风格转换能保证脸不变吗？",
+        "不保证身份完全一致。依据：人物页复核清单要求对照脸、姿态、服装与轮廓后再接受结果。"
+      ],
+      [
+        "风格转换就是把原图放大吗？",
+        "不是，人物转换改变光照材质；图片增强只是独立入口。依据：人物案例与视觉增强页的边界说明。"
+      ],
+      [
+        "下载审阅材料 ZIP 就能给游戏装 DLSS 吗？",
+        "不能，ZIP是审阅材料，不是游戏运行库或DLL安装器。依据：下载页配方包内容，不能当作游戏兼容证明。"
+      ]
+    ]
+  },
+  "calculation": {
+    "width": 1536,
+    "height": 1024,
+    "factor": 1.28,
+    "clamped": true
+  }
+}

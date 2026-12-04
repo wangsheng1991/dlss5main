@@ -1,0 +1,74 @@
+[
+  {
+    "page": "home en",
+    "file": "src/i18n/locales/en-US.json",
+    "before": "\"Use an independent AI image generator to convert a game frame or character image into a DLSS 5-inspired visual reference. Try a free cached example without an account, or sign in to upload your own image and compare the result — no RTX GPU or download required.\"",
+    "after": "\"DLSS5NVIDIA converts game frames and character images into independent DLSS 5-style lighting and material references. Try a free cached example; personal uploads use account credits. See pricing for current limits.\""
+  },
+  {
+    "page": "home zh",
+    "file": "src/i18n/locales/zh-CN.json",
+    "before": "\"使用独立的 AI 图像生成器，把游戏帧或人物图片转换成受 DLSS 5 思路启发的视觉参考。无需账户即可免费试跑缓存示例；登录后可上传自己的图片并对比结果，也不需要 RTX 显卡或下载。\"",
+    "after": "\"DLSS5NVIDIA 游戏人物风格转换：改变光照材质。缓存示例免费，自传图见定价。\""
+  },
+  {
+    "page": "home en static",
+    "file": "index.html",
+    "before": "DLSS5NVIDIA is an independent browser-based DLSS 5-style effect converter for game frames and character images. Generate a new style, lighting or material direction, compare the reference, and optionally upscale it — no GPU, no installation.",
+    "after": "DLSS5NVIDIA converts game frames and character images into independent DLSS 5-style lighting and material references. Try a free cached example; personal uploads use account credits. See pricing for current limits."
+  },
+  {
+    "page": "home zh static",
+    "file": "scripts/prerender-seo.ts",
+    "before": "DLSS5NVIDIA 是一个独立的浏览器端 DLSS 5 风格效果转换器，面向游戏帧和人物图片：生成新的风格、光照与材质方向，先对照原始图检查，需要时再单独放大——不需要显卡，也不需要安装。",
+    "after": "DLSS5NVIDIA 游戏人物风格转换：改变光照材质。缓存示例免费，自传图见定价。"
+  },
+  {
+    "page": "download en",
+    "file": "src/content/studioPage.ts",
+    "before": "Download the Windows or macOS preview, try game-character style conversion in your browser, or apply for the Windows RTX Studio beta.",
+    "after": "DLSS5 Studio offers independent image and video workflows: download the cloud-processing preview or request the separate local Windows RTX beta. Character style conversion runs online. Account credits fund cloud tasks; see pricing."
+  },
+  {
+    "page": "visual en",
+    "file": "src/content/visualEnhancer.ts",
+    "before": "Run a visual-enhancement example before you upload anything. The independent browser workflow re-renders edges, texture and noise while asking the scene, framing and identity to stay recognizable.",
+    "after": "DLSS5NVIDIA’s style-conversion workflow creates game-character lighting and material references. This image-only enhancement entry offers a free cached sample; personal uploads require sign-in and credits. It does not run NVIDIA’s game runtime."
+  },
+  {
+    "page": "beta en",
+    "file": "src/pages/StudioBeta.tsx",
+    "before": "DLSS5 Studio is an independent Windows desktop tool for batch image and video processing on an NVIDIA RTX machine. It is being developed as a limited beta: sign in, submit a request, and we reply in submission order as invitation batches are processed.",
+    "after": "DLSS5 Studio is an independent Windows RTX tool for local image and video workflows, including neural-rendering style changes. Request limited beta access after signing in; no beta price or delivery date is published."
+  },
+  {
+    "page": "beta en static",
+    "file": "scripts/prerender-seo.ts",
+    "before": "DLSS5 Studio is an independent Windows desktop tool for batch image and video processing on an NVIDIA RTX machine. It is being developed as a limited beta: sign in, submit a request, and we reply in submission order as invitation batches are processed.",
+    "after": "DLSS5 Studio is an independent Windows RTX tool for local image and video workflows, including neural-rendering style changes. Request limited beta access after signing in; no beta price or delivery date is published."
+  },
+  {
+    "page": "download zh",
+    "file": "src/content/studioPage.ts",
+    "before": "下载 Windows / macOS 预览版，在浏览器里试用游戏人物风格转换，或申请 Windows RTX Studio 内测。",
+    "after": "DLSS5 Studio 图像视频工作流：云预览可下载，本地RTX内测需申请；云任务见定价。"
+  },
+  {
+    "page": "visual zh",
+    "file": "src/content/visualEnhancer.ts",
+    "before": "先运行一个视觉增强示例，再决定是否上传。这个独立浏览器工作流会重新渲染边缘、纹理与噪声，同时要求场景、构图和身份保持可识别。",
+    "after": "DLSS5NVIDIA 主做人物风格转换。本入口仅增强图片，缓存示例免费，自传图见定价。"
+  },
+  {
+    "page": "beta zh",
+    "file": "src/pages/StudioBeta.tsx",
+    "before": "DLSS5 Studio 是面向 NVIDIA RTX 机器的独立 Windows 桌面工具，用于批量处理图片和视频。当前按有限名额内测：登录、提交申请，我们会按提交顺序处理并分批发送邀请。",
+    "after": "DLSS5 Studio 本地RTX图像视频风格处理内测：登录申请，未公布价格，不承诺日期。"
+  },
+  {
+    "page": "beta zh static",
+    "file": "scripts/prerender-seo.ts",
+    "before": "DLSS5 Studio 是面向 NVIDIA RTX 机器的独立 Windows 桌面工具，用于批量处理图片和视频。当前按有限名额内测：登录、提交申请，我们会按提交顺序处理并分批发送邀请。",
+    "after": "DLSS5 Studio 本地RTX图像视频风格处理内测：登录申请，未公布价格，不承诺日期。"
+  }
+]

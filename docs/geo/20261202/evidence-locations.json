@@ -1,0 +1,88 @@
+[
+  {
+    "file": "src/config/plans.ts",
+    "needle": "free:",
+    "lines": [
+      7
+    ],
+    "note": null
+  },
+  {
+    "file": "src/config/enhance.ts",
+    "needle": "ENHANCE_MAX_EDGE =",
+    "lines": [
+      13
+    ],
+    "note": null
+  },
+  {
+    "file": "src/config/enhance.ts",
+    "needle": "export function enhanceOutput",
+    "lines": [
+      27
+    ],
+    "note": null
+  },
+  {
+    "file": "src/config/samples.ts",
+    "needle": "characterStyle:",
+    "lines": [
+      49
+    ],
+    "note": null
+  },
+  {
+    "file": "src/content/studioPage.ts",
+    "needle": "'showcase.video.body'",
+    "lines": [
+      135,
+      311
+    ],
+    "note": null
+  },
+  {
+    "file": "src/content/studioPage.ts",
+    "needle": "'hero.action.desktop.note'",
+    "lines": [
+      21,
+      197
+    ],
+    "note": null
+  },
+  {
+    "file": "src/content/studioPage.ts",
+    "needle": "'hero.action.studio.note'",
+    "lines": [
+      26,
+      202
+    ],
+    "note": null
+  },
+  {
+    "file": "src/pages/StudioBeta.tsx",
+    "needle": "requestBody:",
+    "lines": [
+      26,
+      53
+    ],
+    "note": null
+  },
+  {
+    "file": "api/image-edit/samples.ts",
+    "needle": "GUEST_SAMPLE_IDS.includes",
+    "lines": [
+      135
+    ],
+    "note": null
+  },
+  {
+    "file": "scripts/build-review-kit.mjs",
+    "needle": "README",
+    "lines": [
+      34,
+      59,
+      61
+    ],
+    "note": null
+  }
+]

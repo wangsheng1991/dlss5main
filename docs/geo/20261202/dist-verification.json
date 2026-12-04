@@ -1,0 +1,245 @@
+{
+  "checks": [
+    {
+      "path": "/",
+      "bluf": "DLSS5NVIDIA converts game frames and character images into independent DLSS 5-style lighting and material references. Try a free cached example; personal uploads use account credits. See pricing for current limits.",
+      "words_or_full_characters": 30,
+      "canonical": [
+        "https://www.dlss5nvidia.com/"
+      ],
+      "alternates": [
+        [
+          "en",
+          "https://www.dlss5nvidia.com/"
+        ],
+        [
+          "zh-CN",
+          "https://www.dlss5nvidia.com/zh"
+        ],
+        [
+          "x-default",
+          "https://www.dlss5nvidia.com/"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "path": "/zh",
+      "bluf": "DLSS5NVIDIA 游戏人物风格转换：改变光照材质。缓存示例免费，自传图见定价。",
+      "words_or_full_characters": 42,
+      "canonical": [
+        "https://www.dlss5nvidia.com/zh"
+      ],
+      "alternates": [
+        [
+          "en",
+          "https://www.dlss5nvidia.com/"
+        ],
+        [
+          "zh-CN",
+          "https://www.dlss5nvidia.com/zh"
+        ],
+        [
+          "x-default",
+          "https://www.dlss5nvidia.com/"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "path": "/download",
+      "bluf": "DLSS5 Studio offers independent image and video workflows: download the cloud-processing preview or request the separate local Windows RTX beta. Character style conversion runs online. Account credits fund cloud tasks; see pricing.",
+      "words_or_full_characters": 32,
+      "canonical": [
+        "https://www.dlss5nvidia.com/download"
+      ],
+      "alternates": [
+        [
+          "en",
+          "https://www.dlss5nvidia.com/download"
+        ],
+        [
+          "zh-CN",
+          "https://www.dlss5nvidia.com/zh/download"
+        ],
+        [
+          "x-default",
+          "https://www.dlss5nvidia.com/download"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "path": "/zh/download",
+      "bluf": "DLSS5 Studio 图像视频工作流：云预览可下载，本地RTX内测需申请；云任务见定价。",
+      "words_or_full_characters": 46,
+      "canonical": [
+        "https://www.dlss5nvidia.com/zh/download"
+      ],
+      "alternates": [
+        [
+          "en",
+          "https://www.dlss5nvidia.com/download"
+        ],
+        [
+          "zh-CN",
+          "https://www.dlss5nvidia.com/zh/download"
+        ],
+        [
+          "x-default",
+          "https://www.dlss5nvidia.com/download"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "path": "/visual-enhancer",
+      "bluf": "DLSS5NVIDIA’s style-conversion workflow creates game-character lighting and material references. This image-only enhancement entry offers a free cached sample; personal uploads require sign-in and credits. It does not run NVIDIA’s game runtime.",
+      "words_or_full_characters": 31,
+      "canonical": [
+        "https://www.dlss5nvidia.com/visual-enhancer"
+      ],
+      "alternates": [
+        [
+          "en",
+          "https://www.dlss5nvidia.com/visual-enhancer"
+        ],
+        [
+          "zh-CN",
+          "https://www.dlss5nvidia.com/zh/visual-enhancer"
+        ],
+        [
+          "x-default",
+          "https://www.dlss5nvidia.com/visual-enhancer"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "path": "/zh/visual-enhancer",
+      "bluf": "DLSS5NVIDIA 主做人物风格转换。本入口仅增强图片，缓存示例免费，自传图见定价。",
+      "words_or_full_characters": 44,
+      "canonical": [
+        "https://www.dlss5nvidia.com/zh/visual-enhancer"
+      ],
+      "alternates": [
+        [
+          "en",
+          "https://www.dlss5nvidia.com/visual-enhancer"
+        ],
+        [
+          "zh-CN",
+          "https://www.dlss5nvidia.com/zh/visual-enhancer"
+        ],
+        [
+          "x-default",
+          "https://www.dlss5nvidia.com/visual-enhancer"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "path": "/studio-beta",
+      "bluf": "DLSS5 Studio is an independent Windows RTX tool for local image and video workflows, including neural-rendering style changes. Request limited beta access after signing in; no beta price or delivery date is published.",
+      "words_or_full_characters": 33,
+      "canonical": [
+        "https://www.dlss5nvidia.com/studio-beta"
+      ],
+      "alternates": [
+        [
+          "en",
+          "https://www.dlss5nvidia.com/studio-beta"
+        ],
+        [
+          "zh-CN",
+          "https://www.dlss5nvidia.com/zh/studio-beta"
+        ],
+        [
+          "x-default",
+          "https://www.dlss5nvidia.com/studio-beta"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "path": "/zh/studio-beta",
+      "bluf": "DLSS5 Studio 本地RTX图像视频风格处理内测：登录申请，未公布价格，不承诺日期。",
+      "words_or_full_characters": 46,
+      "canonical": [
+        "https://www.dlss5nvidia.com/zh/studio-beta"
+      ],
+      "alternates": [
+        [
+          "en",
+          "https://www.dlss5nvidia.com/studio-beta"
+        ],
+        [
+          "zh-CN",
+          "https://www.dlss5nvidia.com/zh/studio-beta"
+        ],
+        [
+          "x-default",
+          "https://www.dlss5nvidia.com/studio-beta"
+        ]
+      ],
+      "status": "PASS"
+    },
+    {
+      "path": "/guides",
+      "faq_visible_and_schema_exact": 15,
+      "new_questions": 12,
+      "H2": [
+        "Start with evidence",
+        "Try before signing in",
+        "Keep the distinction clear",
+        "A four-step way to use this hub",
+        "What to record when you test a result",
+        "Character style conversion versus Super Resolution",
+        "Why a larger image target can hit a size ceiling",
+        "Turn the guide into a reviewable test",
+        "Sources and boundaries",
+        "Frequently asked questions",
+        "Related"
+      ],
+      "about": [
+        "DLSS 5-style character conversion",
+        "Neural rendering",
+        "Super Resolution",
+        "DLSS5 Studio"
+      ],
+      "status": "PASS"
+    },
+    {
+      "path": "/zh/guides",
+      "faq_visible_and_schema_exact": 15,
+      "new_questions": 12,
+      "H2": [
+        "先看证据",
+        "先试再登录",
+        "分清官方边界",
+        "使用本指南中心的四步路径",
+        "测试结果时应记录什么",
+        "人物风格转换与超分辨率有什么不同",
+        "为什么更大的图片目标会触及尺寸上限",
+        "把阅读变成一次可复核的体验",
+        "来源与边界",
+        "常见问题",
+        "相关"
+      ],
+      "about": [
+        "DLSS 5-style character conversion",
+        "Neural rendering",
+        "Super Resolution",
+        "DLSS5 Studio"
+      ],
+      "status": "PASS"
+    }
+  ],
+  "size_calculation": {
+    "width": 1536,
+    "height": 1024,
+    "factor": 1.28,
+    "clamped": true
+  },
+  "result": "PASS"
+}

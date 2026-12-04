@@ -1,0 +1,75 @@
+[
+  {
+    "path": "/image-upscaler",
+    "title": "AI Image Upscaler Online — Preview Your Output Size",
+    "description": "Enlarge small photos with AI using 2x or 4x targets, up to 1536 pixels per edge. Preview the output size, compare the result and download it online.",
+    "keywords": [
+      "ai image upscaler",
+      "image upscaler online",
+      "upscale image 2x",
+      "upscale image 4x",
+      "increase image resolution"
+    ]
+  },
+  {
+    "path": "/image-quality-enhancer",
+    "title": "Image Quality Enhancer Online — Free Example, No Login Required",
+    "description": "Try a free, no-login image quality enhancer example online, then improve your own compressed or soft photo in the browser after signing in. Independent DLSS 5-style rendering, no install.",
+    "keywords": [
+      "image quality enhancer",
+      "image quality enhancer online",
+      "free image quality enhancer",
+      "make image clearer",
+      "improve photo quality",
+      "ai photo enhancer",
+      "enhance image online",
+      "improve image quality"
+    ]
+  },
+  {
+    "path": "/unblur-image",
+    "title": "Unblur Image Online — Restore Soft Photos with AI",
+    "description": "Unblur a soft or compressed image online with AI enhancement. Restore edge definition and texture while keeping the original subject and framing.",
+    "keywords": [
+      "unblur image online",
+      "unblur photo ai",
+      "fix blurry picture",
+      "sharpen blurry image",
+      "restore photo detail"
+    ]
+  },
+  {
+    "path": "/old-photo-restoration",
+    "title": "Free Old Photo Restoration Online — Repair Faded Family Photos",
+    "description": "Preview a free old photo restoration online with AI enhancement. Preserve faces and the original composition while recovering contrast and texture; processing your own image uses the signed-in enhancement workflow.",
+    "keywords": [
+      "free old photo restoration",
+      "old photo restoration",
+      "restore old photos online free",
+      "AI photo restoration",
+      "restore faded photo",
+      "family photo enhancer",
+      "repair scanned photo"
+    ]
+  },
+  {
+    "path": "/video-upscaler",
+    "title": "AI Video Upscaler Online — 4K Frame Enhancement Workflow",
+    "description": "Explore a cost-aware AI video super-resolution workflow for low-resolution drafts, frame checks and 1080p or 4K finishing. Try the image frame workflow today and review the video demos.",
+    "keywords": [
+      "ai video upscaler",
+      "video super resolution",
+      "4k video enhancer",
+      "video frame enhancement",
+      "seedance 2.5 video upscaling",
+      "low resolution to 4k video",
+      "game video enhancer"
+    ]
+  },
+  {
+    "path": "/visual-enhancer",
+    "title": "DLSS 5 Visual Enhancer Online — Free Example, No Login Required",
+    "description": "DLSS 5 visual enhancer: longest edge 1536 pixels, target factors 2/4. Try a free browser example; sign in for your image. Independent, not NVIDIA DLSS.",
+    "keywords": []
+  }
+]

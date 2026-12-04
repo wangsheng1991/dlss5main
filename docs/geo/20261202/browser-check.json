@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-04T00:25:48.482Z",
+  "guides_en": {
+    "faq": 15,
+    "expand": "size ceiling answer visible",
+    "overflow": false
+  },
+  "guides_zh": {
+    "faq": 15,
+    "expand": "尺寸边界答案可见",
+    "overflow": false
+  },
+  "som_video_link": "http://127.0.0.1:4194/video-upscaler",
+  "note": "Read-only local UI checks; did not run a model or claim a live generation test."
+}

@@ -1,0 +1,41 @@
+{
+  "captured_at": "2026-12-04T08:20:25.729688+08:00",
+  "note": "HTTP status does not establish content accuracy; web-rendered primary content checked separately.",
+  "items": [
+    {
+      "url": "https://www.nvidia.com/en-us/geforce/news/dlss-5-3d-guided-neural-rendering/",
+      "http": "200",
+      "curl_exit": 0
+    },
+    {
+      "url": "https://www.nvidia.com/en-us/geforce/forums/nvidia-app/129/583738/dlss-5-faq-932026/",
+      "http": "200",
+      "curl_exit": 0
+    },
+    {
+      "url": "https://huggingface.co/taowen/dlss5-onnx",
+      "http": "200",
+      "curl_exit": 0
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Deep_Learning_Super_Sampling",
+      "http": "200",
+      "curl_exit": 0
+    },
+    {
+      "url": "https://www.reddit.com/r/hardware/comments/1rvrgsk/nvidia_dlss_5_faq/",
+      "http": "403",
+      "curl_exit": 0
+    },
+    {
+      "url": "https://bfl.ai/blog/flux2-klein-towards-interactive-visual-intelligence",
+      "http": "200",
+      "curl_exit": 0
+    },
+    {
+      "url": "https://github.com/QwenLM/Qwen-Image",
+      "http": "200",
+      "curl_exit": 0
+    }
+  ]
+}
