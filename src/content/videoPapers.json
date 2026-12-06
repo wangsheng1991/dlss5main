@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T01:33:01.076Z",
+  "generatedAt": "2026-12-06T01:30:18.097Z",
   "sourceTemplate": "https://huggingface.co/papers/date/{date}",
   "videoRule": "a paper whose media list contains an mp4, mov or webm file",
   "latest": {
@@ -1149,6 +1149,13 @@
     ]
   },
   "earlier": [
+    {
+      "date": "2026-12-05",
+      "totalPapers": 0,
+      "videoPaperCount": 0,
+      "redirectedTo": "2026-12-04",
+      "archive": []
+    },
     {
       "date": "2026-12-03",
       "totalPapers": 64,
