@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T01:30:18.097Z",
+  "generatedAt": "2026-12-07T01:30:32.864Z",
   "sourceTemplate": "https://huggingface.co/papers/date/{date}",
   "videoRule": "a paper whose media list contains an mp4, mov or webm file",
   "latest": {
@@ -1150,6 +1150,13 @@
   },
   "earlier": [
     {
+      "date": "2026-12-06",
+      "totalPapers": 0,
+      "videoPaperCount": 0,
+      "redirectedTo": "2026-12-04",
+      "archive": []
+    },
+    {
       "date": "2026-12-05",
       "totalPapers": 0,
       "videoPaperCount": 0,
@@ -1567,13 +1574,6 @@
           "paperUrl": "https://huggingface.co/papers/2611.25534"
         }
       ]
-    },
-    {
-      "date": "2026-11-22",
-      "totalPapers": 0,
-      "videoPaperCount": 0,
-      "redirectedTo": "2026-11-20",
-      "archive": []
     }
   ]
 }
