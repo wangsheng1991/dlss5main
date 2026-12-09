@@ -1,768 +1,1222 @@
 {
-  "generatedAt": "2026-12-08T01:32:21.197Z",
+  "generatedAt": "2026-12-09T01:32:34.589Z",
   "sourceTemplate": "https://huggingface.co/papers/date/{date}",
   "videoRule": "a paper whose media list contains an mp4, mov or webm file",
   "latest": {
-    "date": "2026-12-07",
-    "totalPapers": 54,
-    "videoPaperCount": 24,
+    "date": "2026-12-08",
+    "totalPapers": 74,
+    "videoPaperCount": 37,
     "papers": [
       {
-        "id": "2612.04464",
-        "title": "ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments",
-        "summary": "Can an agent carry out a full day of organizational work correctly without supervision? Such work requires an agent to infer obligations, reprioritize ongoing work as conditions change, and coordinate with colleagues under time constraints. Existing agent benchmarks provide limited evidence of whether agents can reliably fulfill organizational responsibilities under these combined demands. We introduce ORGWorld, a benchmark of 56 simulated company…",
+        "id": "2612.05701",
+        "title": "Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots",
+        "summary": "We introduce Levels of Embodied Intelligence (LoEI), a six-level framework that describes how deployed embodied systems acquire and retain capabilities. The levels range from programmed control to improvement of the learning process itself, with task breadth reported alongside learning autonomy. Operating experience can change policies, executable skills, or persistent memory. A retained skill can improve later behavior even when the underlying model…",
         "authors": [
-          "Yingpeng Ma",
-          "Yifei Leng",
-          "Yixin Huang",
-          "Yurun Chen"
+          "Shiyu Huang",
+          "Junjie He",
+          "Lianrui Fan",
+          "Qize Yu"
         ],
-        "authorCount": 14,
-        "org": "SecondAct",
-        "upvotes": 74,
-        "comments": 5,
-        "publishedAt": "2026-12-02",
-        "poster": "/papers/2026-12-07/2612.04464.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.04464.png",
+        "authorCount": 58,
+        "org": "Roban",
+        "upvotes": 144,
+        "comments": 4,
+        "publishedAt": "2026-12-03",
+        "poster": "/papers/2026-12-08/2612.05701.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.05701.png",
         "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/67cbb9e7457db2efeff387a0/0FZiqPXiG07bPFs4CB-AL.mp4"
+          "https://cdn-uploads.huggingface.co/production/uploads/6406db5cd684369027166986/IZGrOcHO2aTGP86b5VeL5.mp4"
         ],
-        "github": "https://github.com/SecondAct-AI/ORGWorld",
-        "project": "https://orgworld.2act.ai/",
-        "keywords": [],
-        "paperUrl": "https://huggingface.co/papers/2612.04464",
-        "arxivUrl": "https://arxiv.org/abs/2612.04464",
+        "github": "https://github.com/Roban-AI/levels-of-embodied-intelligence",
+        "project": "https://roban-ai.github.io/blog/levels-of-embodied-intelligence/",
+        "keywords": [
+          "Levels of Embodied Intelligence",
+          "embodied systems",
+          "learning autonomy",
+          "policies",
+          "executable skills",
+          "persistent memory"
+        ],
+        "paperUrl": "https://huggingface.co/papers/2612.05701",
+        "arxivUrl": "https://arxiv.org/abs/2612.05701",
         "posterWidth": 1200,
         "posterHeight": 676
       },
       {
-        "id": "2612.07890",
-        "title": "CodeV: Taming Video Generation via Agentic Coding",
-        "summary": "Recent advances in video generation are shifting the paradigm from coarse-grained synthesis toward fine-grained directorial control. However, existing models still struggle to satisfy complex, compositional constraints, particularly in achieving fine-grained intent alignment, accurate and expressive motion dynamics, and persistent scene--state consistency across shots and viewpoints. To address these challenges, we propose CodeV, a framework that couples…",
+        "id": "2612.11222",
+        "title": "Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds",
+        "summary": "For world models of real cities, grounding has so far covered only appearance, by conditioning video generation on street-view images. Yet signal changes, traffic flows, and the reactions of drivers to one another never appear in a static street-view image, so these models capture how a city looks but not how its traffic moves. We present Seoul Drive Model, a programmable driving world model that grounds both the streets and the traffic of Seoul by…",
         "authors": [
-          "Longbin Ji",
-          "Wenxue Li",
-          "Kaifei Wang",
-          "Yujia Zhang"
+          "Hyunwook Choi",
+          "Jungho Lee",
+          "Hyunsung Kim",
+          "Dahyun Chung"
+        ],
+        "authorCount": 9,
+        "org": "NAVER AI Lab",
+        "upvotes": 105,
+        "comments": 4,
+        "publishedAt": "2026-12-07",
+        "poster": "/papers/2026-12-08/2612.11222.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.11222.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/66f7a013380c9f89971c078d/Ffn9zb8kQIV-6lldV4vK_.mp4"
+        ],
+        "github": "https://github.com/naver-ai/seoul-drive-model",
+        "project": "https://seoul-drive-model.github.io/",
+        "keywords": [
+          "world models",
+          "video generation",
+          "street-view images",
+          "city-scale traffic simulation",
+          "lane-level road maps",
+          "signal data"
+        ],
+        "paperUrl": "https://huggingface.co/papers/2612.11222",
+        "arxivUrl": "https://arxiv.org/abs/2612.11222",
+        "posterWidth": 1200,
+        "posterHeight": 676
+      },
+      {
+        "id": "2612.10935",
+        "title": "ManyUp: Multi-View Any Feature Upsampling",
+        "summary": "Lifting 2D features from pretrained visual foundation models (VFMs) onto reconstructed 3D geometry is a compelling paradigm for open-world 3D scene understanding, yet it faces two tightly coupled challenges: coarse patch resolution and cross-view inconsistency. Existing approaches address these issues in isolation. We introduce ManyUp (Multi-view Any Feature Upsampling), a feature-agnostic framework that jointly upsamples and aggregates multi-view…",
+        "authors": [
+          "Hyeonseo Yu",
+          "Hyunah Ko",
+          "Mungyeom Kim",
+          "Jaewoo Jung"
         ],
         "authorCount": 10,
-        "org": "Tencent",
-        "upvotes": 39,
-        "comments": 3,
+        "org": "KAIST AI",
+        "upvotes": 46,
+        "comments": 4,
         "publishedAt": "2026-12-04",
-        "poster": "/papers/2026-12-07/2612.07890.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.07890.png",
+        "poster": "/papers/2026-12-08/2612.10935.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.10935.png",
         "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/66ab38b65658ec57497ec069/f_n2RrGnhS7jVkt_yB48l.mp4"
+          "https://cdn-uploads.huggingface.co/production/uploads/668e24b961b6eff5a8ad2d34/lA9NyyTdciSCziUB8B96Y.mp4"
         ],
-        "github": "https://github.com/robingg1/CodeV",
-        "project": "https://codev-project.github.io/",
+        "github": "https://github.com/cvlab-kaist/ManyUp",
+        "project": "https://cvlab-kaist.github.io/ManyUp/",
         "keywords": [],
-        "paperUrl": "https://huggingface.co/papers/2612.07890",
-        "arxivUrl": "https://arxiv.org/abs/2612.07890",
+        "paperUrl": "https://huggingface.co/papers/2612.10935",
+        "arxivUrl": "https://arxiv.org/abs/2612.10935",
         "posterWidth": 1200,
         "posterHeight": 676
       },
       {
-        "id": "2611.35062",
-        "title": "Toward Social World Models: Emergent Stories and Playable Cinematic Worlds",
-        "summary": "We envision social world models that sustain persistent, evolving virtual societies, where autonomous characters accumulate experiences, develop relationships, and create stories that people can watch, enter, and influence. Realizing this vision requires preserving the social causes and consequences that connect events, relationships, and user actions over time. We present Zoooo-WM, a step toward this vision built around three key capabilities…",
+        "id": "2612.07585",
+        "title": "UniGaussianGPT: Unified Autoregressive Understanding and Generation of Composable 3D Gaussian Scenes",
+        "summary": "Recent 3D generative models mostly refine whole scenes through diffusion. Autoregressive models offer a complementary paradigm that builds Gaussian scenes step by step from what already exists. Yet the resulting scenes are neither recognizable nor complete, as they carry no semantics and rendering-driven fitting leaves occluded surfaces hollow. We introduce UniGaussianGPT, a unified autoregressive framework that recognizes content as it builds composable…",
         "authors": [
-          "Zoooo Team",
-          "Zeyu Zhang",
-          "Xianghao Kong",
-          "Songlin Yang"
+          "Yuchen Xie",
+          "Weijie Wang",
+          "Zihui Gao",
+          "Qihang Cao"
         ],
-        "authorCount": 15,
-        "org": "MMLab@HKUST",
-        "upvotes": 31,
-        "comments": 3,
-        "publishedAt": "2026-11-25",
-        "poster": "/papers/2026-12-07/2611.35062.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.35062.png",
-        "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/6539f922eeb6c5f65cc5f486/rW5IqYpyJjAM_wx5uzH-k.mp4"
-        ],
-        "github": null,
-        "project": "https://research.zoooo.ai/Zoooo-WM",
-        "keywords": [],
-        "paperUrl": "https://huggingface.co/papers/2611.35062",
-        "arxivUrl": "https://arxiv.org/abs/2611.35062",
-        "posterWidth": 1200,
-        "posterHeight": 676
-      },
-      {
-        "id": "2612.07628",
-        "title": "PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game",
-        "summary": "Video world models show plausible generation following interactive inputs, yet their outcomes can disagree with distant history. To our knowledge, we are the first to study this gap over hours of play: in Pokémon Emerald, choices made minutes to hours earlier determine what appears on screen or whether a story event should occur. Lacking such a benchmark, we construct PokéLogic from gameplay annotated with program state, testing input effects, persistence…",
-        "authors": [
-          "Minhyuk Hwang",
-          "Joonghyuk Shin",
-          "Jaesik Park"
-        ],
-        "authorCount": 3,
-        "org": "Seoul National University",
-        "upvotes": 29,
+        "authorCount": 7,
+        "org": "Nanyang Technological University",
+        "upvotes": 35,
         "comments": 2,
         "publishedAt": "2026-12-04",
-        "poster": "/papers/2026-12-07/2612.07628.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.07628.png",
+        "poster": "/papers/2026-12-08/2612.07585.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.07585.png",
         "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/650908f1634e02df56a4cc37/vpYVysffabyo0zb4YI8Do.mp4"
+          "https://cdn-uploads.huggingface.co/production/uploads/653862bdbe39573b3b247b44/_2rF8xawgeaxckED7UWoW.mp4"
         ],
-        "github": "https://github.com/SNU-VGILab/pokeworld",
-        "project": "https://sisyphm.com/pokeworld-page/",
+        "github": "https://github.com/AresCheah/UniGaussianGPT",
+        "project": "https://aresxie.top/unigaussiangpt/",
         "keywords": [],
-        "paperUrl": "https://huggingface.co/papers/2612.07628",
-        "arxivUrl": "https://arxiv.org/abs/2612.07628",
+        "paperUrl": "https://huggingface.co/papers/2612.07585",
+        "arxivUrl": "https://arxiv.org/abs/2612.07585",
+        "posterWidth": 1200,
+        "posterHeight": 676
+      },
+      {
+        "id": "2612.11007",
+        "title": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
+        "summary": "Robot datasets continue to grow, yet a new embodiment can still lack training data for tasks already demonstrated on other robots. Differences in mechanics, action interfaces, and camera observations limit the transfer of these recordings, creating a gap between the availability of robot data and its usability across embodiments. We present ReEmbody, a framework for zero-shot cross-embodiment data transfer that converts source demonstrations into…",
+        "authors": [
+          "Yichen Liu",
+          "Guodong Lv",
+          "Yintianrun Zhang",
+          "Quanwei Zhang"
+        ],
+        "authorCount": 12,
+        "org": null,
+        "upvotes": 32,
+        "comments": 2,
+        "publishedAt": "2026-12-07",
+        "poster": "/papers/2026-12-08/2612.11007.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.11007.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/6812f7f3508697fa11f1708b/L9idIo_nDAMVLJmf8urg4.mp4"
+        ],
+        "github": "https://github.com/DAGroup-PKU/ReEmbody",
+        "project": "https://dagroup-pku.github.io/ReEmbody.github.io/",
+        "keywords": [],
+        "paperUrl": "https://huggingface.co/papers/2612.11007",
+        "arxivUrl": "https://arxiv.org/abs/2612.11007",
+        "posterWidth": 1200,
+        "posterHeight": 676
+      },
+      {
+        "id": "2612.02290",
+        "title": "GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots",
+        "summary": "Developing reliable robot controllers for long-horizon manipulation requires iterative debugging, task-specific adaptation, and the reuse of previously acquired capabilities. We introduce GigaEvo-Robotics, an agentic evolutionary framework for the automated development, refinement, and reuse of robot controllers. The framework combines coding agents, rollout-driven program refinement, and quality-diversity search to evolve executable closed-loop…",
+        "authors": [
+          "Egor Cherepanov",
+          "Nikita Kachaev",
+          "Aleksandr Ermakov",
+          "Aleksei Staroverov"
+        ],
+        "authorCount": 17,
+        "org": null,
+        "upvotes": 30,
+        "comments": 2,
+        "publishedAt": "2026-12-07",
+        "poster": "/papers/2026-12-08/2612.02290.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.02290.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/6668687caee0993c95b0eb81/lVCvE0RvEmVixeetTl2cn.mp4"
+        ],
+        "github": "https://github.com/CognitiveAISystems/GigaEvo-Robotics",
+        "project": "https://gigaevo-robotics.com/",
+        "keywords": [],
+        "paperUrl": "https://huggingface.co/papers/2612.02290",
+        "arxivUrl": "https://arxiv.org/abs/2612.02290",
+        "posterWidth": 1200,
+        "posterHeight": 676
+      },
+      {
+        "id": "2612.07983",
+        "title": "ReGIC: Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction",
+        "summary": "Single-image amodal scene reconstruction requires complete object shapes that remain faithful to the observation and compatible with their surroundings. Independently generated shapes can exhibit geometric incompatibilities that pose and scale alignment alone cannot resolve, while monocular estimates can misrepresent the relative structure of partially occluded objects. We introduce ReGIC, a training-free framework that combines complementary priors from…",
+        "authors": [
+          "Jaehyeok Kim",
+          "Dan Xu"
+        ],
+        "authorCount": 2,
+        "org": "HKUST",
+        "upvotes": 21,
+        "comments": 2,
+        "publishedAt": "2026-12-04",
+        "poster": "/papers/2026-12-08/2612.07983.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.07983.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/64ca465b9e30a46f7b6557b7/yha6ejL3GJx9CnYrv5RsN.mp4",
+          "https://cdn-uploads.huggingface.co/production/uploads/64ca465b9e30a46f7b6557b7/MGZeXM7KOddbVFHDWWnnI.mp4",
+          "https://cdn-uploads.huggingface.co/production/uploads/64ca465b9e30a46f7b6557b7/e1nXJXYD3Phb3vBKD7AgE.mp4"
+        ],
+        "github": "https://github.com/stevejaehyeok/ReGIC",
+        "project": "https://stevejaehyeok.github.io/ReGIC_page/",
+        "keywords": [],
+        "paperUrl": "https://huggingface.co/papers/2612.07983",
+        "arxivUrl": "https://arxiv.org/abs/2612.07983",
         "posterWidth": 1200,
         "posterHeight": 800
       },
       {
-        "id": "2612.03822",
-        "title": "Inverse VFX: Recovering Executable Effect Trees from Text and Video",
-        "summary": "Generative models now produce convincing 3D assets and 4D dynamics, yet the real-time visual effects (VFX) used throughout games and film remain challenging. Video generators output pixels that cannot be edited, and large language models (LLMs) that write engine code face a vast interface in which errors often pass silently. To make effect generation executable and learnable, we cast it as an inverse problem: given a text description and, optionally…",
+        "id": "2612.11709",
+        "title": "WorldGround3D: Any-Prompt Monocular 3D Grounding in the Wild",
+        "summary": "Driven by large-scale, multi-domain 3D data, recent monocular 3D detectors generalize across novel categories, scenes, and cameras. However, most only support simple, direct prompts (e.g., category names, points, boxes) to identify targets. Natural requests, by contrast, often specify targets implicitly: they describe objects by appearance and spatial relations, indicate them through intent, or compose multiple constraints that current detectors struggle…",
         "authors": [
-          "Dongge Yu",
-          "Yuran Wang",
-          "Bohan Zeng",
-          "Kaixin Zhu"
-        ],
-        "authorCount": 21,
-        "org": "Peking University",
-        "upvotes": 25,
-        "comments": 2,
-        "publishedAt": "2026-12-02",
-        "poster": "/papers/2026-12-07/2612.03822.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.03822.png",
-        "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/6671214c92412fd4640714eb/xfhJLizIovmgT_n0wDqta.mp4"
-        ],
-        "github": "https://github.com/OpenDCAI/GameFactory-3A",
-        "project": null,
-        "keywords": [],
-        "paperUrl": "https://huggingface.co/papers/2612.03822",
-        "arxivUrl": "https://arxiv.org/abs/2612.03822",
-        "posterWidth": 1200,
-        "posterHeight": 676
-      },
-      {
-        "id": "2612.05783",
-        "title": "The True Teacher Is Data: Matching Diffusion Rollouts to Data Distributions",
-        "summary": "Diffusion post-training typically relies on teacher scores or intermediate predictions, which are inaccessible for black-box generators and constrain the student to the teacher's distribution. Direct fine-tuning supervises forward-noised data, leaving the model's sampling states unsupervised. We propose Data-aligned Rollout Distribution Matching (DaRo), with supervision signals derived solely from target images. DaRo constructs a distribution corridor by…",
-        "authors": [
-          "Zeyu Jiang",
-          "Lai Man Po",
-          "Yuying Hao",
-          "Xinlong Sun"
+          "Shihao Wang",
+          "Zhiyuan Qi",
+          "Xinyu Wei",
+          "Yanjun Guo"
         ],
         "authorCount": 8,
-        "org": "Tencent",
-        "upvotes": 22,
-        "comments": 2,
-        "publishedAt": "2026-12-03",
-        "poster": "/papers/2026-12-07/2612.05783.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.05783.png",
+        "org": "The Hong Kong Polytechnic University",
+        "upvotes": 19,
+        "comments": 1,
+        "publishedAt": "2026-12-07",
+        "poster": "/papers/2026-12-08/2612.11709.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.11709.png",
         "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/672dd1a7a3cac338eab3cae6/MOL2B5OsOJJcgDM9J4FT2.mp4",
-          "https://cdn-uploads.huggingface.co/production/uploads/672dd1a7a3cac338eab3cae6/LPA9i5gojLVGqvijHT4zh.mp4"
+          "https://cdn-uploads.huggingface.co/production/uploads/69db8a673114e93a4dbdec28/zXEw6S0oT9upVqvdQlJ9L.mp4"
         ],
-        "github": "https://github.com/baojudezeze/DaRo",
-        "project": "https://baojudezeze.github.io/DaRo/",
-        "keywords": [
-          "diffusion post-training",
-          "teacher scores",
-          "intermediate predictions",
-          "black-box generators",
-          "student distribution",
-          "direct fine-tuning"
-        ],
-        "paperUrl": "https://huggingface.co/papers/2612.05783",
-        "arxivUrl": "https://arxiv.org/abs/2612.05783",
+        "github": "https://github.com/PolyU-VCLab/WorldGround3D",
+        "project": "https://polyu-vclab.github.io/WorldGround3D-page/",
+        "keywords": [],
+        "paperUrl": "https://huggingface.co/papers/2612.11709",
+        "arxivUrl": "https://arxiv.org/abs/2612.11709",
         "posterWidth": 1200,
         "posterHeight": 676
       },
       {
-        "id": "2612.05000",
-        "title": "EasySwitch: Flexible Reference Switching for Long-Horizon Consistent Streaming Avatars",
-        "summary": "Although existing streaming avatar methods support continuous audio-visual generation, they still face challenges in applications such as e-commerce advertising. These applications require avatars to switch between reference subjects and faithfully reproduce them when revisited, while maintaining avatar and background consistency. However, reference subject information may be lost as temporal context evolves, and its use during generation may…",
+        "id": "2612.10354",
+        "title": "Nanolize Code with Agents",
+        "summary": "Modern open-source libraries accumulate years of optional features, compatibility layers and scattered abstractions, and agent-written code accelerates this growth. This bloat raises cognitive load, leading directly to higher token costs for coding agents to understand, modify and run code. Simply compressing line counts does not remove this structural clutter. We present nanolize, which rewrites software repositories across diverse domains and…",
         "authors": [
-          "Guangyuan Li",
-          "Shuolin Xu",
-          "Xiaoda Yang",
-          "Lei Zhao"
+          "Yukang Chen",
+          "Weian Mao",
+          "Yi Ge",
+          "Tianhe Ren"
         ],
-        "authorCount": 7,
-        "org": null,
+        "authorCount": 14,
+        "org": "NVIDIA",
         "upvotes": 18,
         "comments": 2,
-        "publishedAt": "2026-12-03",
-        "poster": "/papers/2026-12-07/2612.05000.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.05000.png",
+        "publishedAt": "2026-12-07",
+        "poster": "/papers/2026-12-08/2612.10354.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.10354.png",
         "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/647dd8f9a49bffab5d6fe46e/uusoyjJ0SJ0jdE6_IDVAt.mp4"
+          "https://cdn-uploads.huggingface.co/production/uploads/656db3f53dc1d277e5a64410/4RgfpQ9gTbcxYoxtdpMm2.mp4"
+        ],
+        "github": "https://github.com/NVlabs/nanolize",
+        "project": "https://nvlabs.github.io/nanolize/",
+        "keywords": [],
+        "paperUrl": "https://huggingface.co/papers/2612.10354",
+        "arxivUrl": "https://arxiv.org/abs/2612.10354",
+        "posterWidth": 1200,
+        "posterHeight": 676
+      },
+      {
+        "id": "2612.05684",
+        "title": "Punctum: Selective Token Extraction and Evidence Adaptation for AI-Generated Video Detection",
+        "summary": "AI generated video detection aims to distinguish synthetic content from real videos. Dense readout aggregates features from pretrained visual encoders into video level representations. However, processing the full token grid mixes subtle temporal cues with redundant scene content, increasing downstream costs and diluting discriminative evidence. To address these challenges, we introduce Punctum, a framework that integrates with a range of pretrained image…",
+        "authors": [
+          "Haojin He",
+          "Hao Tan",
+          "Zichang Tan",
+          "Ajian Liu"
+        ],
+        "authorCount": 6,
+        "org": "Chinese Academic of Science Institute of Automation",
+        "upvotes": 16,
+        "comments": 3,
+        "publishedAt": "2026-12-03",
+        "poster": "/papers/2026-12-08/2612.05684.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.05684.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/669684d22e10c95e2e381d2c/mq0Mu2GBy7KucGF9t_5aL.mp4"
+        ],
+        "github": "https://github.com/hehaojin/Punctum",
+        "project": "https://hehaojin.github.io/Punctum/",
+        "keywords": [
+          "AI-generated video detection",
+          "dense readout",
+          "pretrained visual encoders",
+          "video-level representations",
+          "token grid",
+          "temporal cues"
+        ],
+        "paperUrl": "https://huggingface.co/papers/2612.05684",
+        "arxivUrl": "https://arxiv.org/abs/2612.05684",
+        "posterWidth": 1200,
+        "posterHeight": 676
+      },
+      {
+        "id": "2611.39809",
+        "title": "Self-Improving Embodied Agents: Making the Leap from Virtual to Real Worlds",
+        "summary": "Embodied intelligence has long posed a formidable challenge and has often been regarded as distinct from the intelligence exhibited by language models. Yet frontier models' growing competence as virtual agents and their emerging ability to interact with physical environments suggest a closer connection between these forms of intelligence. We introduce Embodied Virtual-to-Real Agents (EVA), a conceptual framework for a progressive transition from virtual…",
+        "authors": [
+          "Chang Dong",
+          "Jiatong Xia",
+          "Wenxuan Song",
+          "Lishan Yang"
+        ],
+        "authorCount": 25,
+        "org": "RoboProbe",
+        "upvotes": 14,
+        "comments": 2,
+        "publishedAt": "2026-12-02",
+        "poster": "/papers/2026-12-08/2611.39809.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.39809.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/6316181093ab42acfb050a51/bB0Dd-0RcRx16uB6_u6Xn.mp4"
         ],
         "github": null,
-        "project": "https://guangyuankk.github.io/easyswitch/",
+        "project": null,
         "keywords": [
-          "streaming avatar methods",
-          "audio-visual generation",
-          "persistent reference memory",
-          "reference ID",
-          "video chunks",
-          "content-adaptive reference modulator"
+          "embodied intelligence",
+          "language models",
+          "virtual agents",
+          "embodied agents",
+          "Embodied Virtual-to-Real Agents (EVA)",
+          "recursive self-improvement"
         ],
-        "paperUrl": "https://huggingface.co/papers/2612.05000",
-        "arxivUrl": "https://arxiv.org/abs/2612.05000",
+        "paperUrl": "https://huggingface.co/papers/2611.39809",
+        "arxivUrl": "https://arxiv.org/abs/2611.39809",
         "posterWidth": 1200,
         "posterHeight": 676
       },
       {
-        "id": "2612.04855",
-        "title": "BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation",
-        "summary": "Generating 3D assets from text, images, or multiple views requires reconciling semantic understanding with geometric precision. Yet existing 3D generators largely specialize in individual input modalities, and it remains unclear how to unify them without sacrificing generation quality. We introduce BLIP-3D, a unified model for text-to-3D, image-to-3D, and multi-view-to-3D generation. BLIP-3D conditions a shared native 3D generator on complementary…",
+        "id": "2612.05662",
+        "title": "CoReSplat: Coverage-Aware Scaffold Refinement for Feed-Forward 3D Gaussian Splatting",
+        "summary": "Query-based feed-forward 3D Gaussian reconstruction enables flexible primitive placement with a fixed query budget. Its effectiveness depends on allocating these queries to cover image observations and aggregating multi-view evidence through appropriate geometric relationships. We present CoReSplat, a Coverage-Aware Scaffold Refinement framework with two complementary designs. Angular Coverage Sampling (ACS) constructs a depth-derived scaffold by…",
         "authors": [
-          "Weikai Huang",
-          "An Yan",
-          "Luyu Yang",
-          "Jieyu Zhang"
+          "Haoren Zheng",
+          "Ruisi Zhao",
+          "Zechuan Zhang",
+          "Zongxin Yang"
         ],
-        "authorCount": 17,
-        "org": "Salesforce AI Research",
-        "upvotes": 16,
+        "authorCount": 5,
+        "org": "Zhejiang University",
+        "upvotes": 14,
         "comments": 2,
         "publishedAt": "2026-12-03",
-        "poster": "/papers/2026-12-07/2612.04855.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.04855.png",
+        "poster": "/papers/2026-12-08/2612.05662.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.05662.png",
         "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/65cb0dcc4913057ac82a7a31/_3newu3oKPKh4s2zoD30B.mp4"
+          "https://cdn-uploads.huggingface.co/production/uploads/64173f238f689506e71091c4/lYh5rwu0LQv4Y2EDPpRz9.mp4"
         ],
-        "github": "https://github.com/SalesforceAIResearch/BLIP-3D",
-        "project": "https://weikaih04.github.io/blip3d/",
+        "github": "https://github.com/Zhroyn/coresplat",
+        "project": "https://zhroyn.github.io/coresplat_page",
         "keywords": [
-          "BLIP-3D",
-          "text-to-3D",
-          "image-to-3D",
-          "multi-view-to-3D generation",
-          "native 3D generator",
-          "vision-language representations"
+          "primitive placement",
+          "query budget",
+          "Angular Coverage Sampling",
+          "depth-derived scaffold",
+          "angular gaps",
+          "image-space coverage"
         ],
-        "paperUrl": "https://huggingface.co/papers/2612.04855",
-        "arxivUrl": "https://arxiv.org/abs/2612.04855",
+        "paperUrl": "https://huggingface.co/papers/2612.05662",
+        "arxivUrl": "https://arxiv.org/abs/2612.05662",
+        "posterWidth": 1200,
+        "posterHeight": 720
+      },
+      {
+        "id": "2611.34397",
+        "title": "Strong Starts, Simple Recipes: Unified Multi-Teacher On-Policy Distillation from Multimodal Specialists",
+        "summary": "Multi-teacher on-policy distillation (MOPD) integrates separately trained domain specialists into a single unified model. Existing methods focus on refining the distillation procedure while initializing the student from a base model or a multi-domain SFT checkpoint, which leaves capability integration largely to distillation itself. Instead, we treat the starting point as a design variable and propose Unified MOPD (Uni-MOPD), which pairs a strong start…",
+        "authors": [
+          "Wenzheng Chang",
+          "Taiqiang Wu",
+          "Yuqi Xu",
+          "Yongfu Zhu"
+        ],
+        "authorCount": 17,
+        "org": null,
+        "upvotes": 13,
+        "comments": 2,
+        "publishedAt": "2026-11-25",
+        "poster": "/papers/2026-12-08/2611.34397.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.34397.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/67a5b0fe5a8652514e67c38c/VELpNfPEOQKxUPOpvzMPQ.mp4"
+        ],
+        "github": null,
+        "project": null,
+        "keywords": [
+          "multi-teacher on-policy distillation",
+          "MOPD",
+          "domain specialists",
+          "unified model",
+          "student initialization",
+          "multi-domain SFT checkpoint"
+        ],
+        "paperUrl": "https://huggingface.co/papers/2611.34397",
+        "arxivUrl": "https://arxiv.org/abs/2611.34397",
         "posterWidth": 1200,
         "posterHeight": 676
       },
       {
-        "id": "2612.05284",
-        "title": "Robots Should Not Start Over",
-        "summary": "A new task episode is not always a new problem. Past attempts may already hold the key to the robot's next success. Successes offer strategies to build on; failures, lessons to carry forward. Carrying these experiences into similar tasks lets the robot build on what came before, instead of starting over. We present SnowBall, a framework that turns past robot executions into reusable experience for a frozen vision-language model (VLM). A memory agent first…",
+        "id": "2612.11702",
+        "title": "WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling",
+        "summary": "Recent advances in LLM-based 3D modeling have made it possible to pair agent-built coarse proxies with video diffusion renderers, enabling a hybrid generation paradigm for interactive video world models. Scaling this paradigm requires models to handle diverse proxy types and varying levels of detail while maintaining consistent appearance across long trajectories and repeated visits. However, existing datasets are limited in scale and cover a narrow range…",
         "authors": [
-          "Zeyu Lou",
-          "Yanhong Zeng",
-          "Shaohan Yu",
-          "Yong Wang"
+          "Chaofan Luo",
+          "Zihao Yang",
+          "Wangbo Yu",
+          "Wenbo Hu"
         ],
         "authorCount": 10,
         "org": null,
-        "upvotes": 16,
-        "comments": 3,
-        "publishedAt": "2026-12-03",
-        "poster": "/papers/2026-12-07/2612.05284.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.05284.png",
-        "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/63a07c3ab5515dccd40fdb71/Y4lLqSqxUmgC5chTpWwAl.mp4"
-        ],
-        "github": "https://github.com/robbyant-research/Agentic-SnowBall",
-        "project": "https://robbyant-research.github.io/Agentic-SnowBall/",
-        "keywords": [],
-        "paperUrl": "https://huggingface.co/papers/2612.05284",
-        "arxivUrl": "https://arxiv.org/abs/2612.05284",
-        "posterWidth": 1200,
-        "posterHeight": 676
-      },
-      {
-        "id": "2612.07941",
-        "title": "Denoising Predictive Coding: End-to-End Generative World Models",
-        "summary": "World models predict how an environment evolves from past observations and actions, a basis for policy learning and planning. Real-world observations are partial and bury high-level structure in perceptual detail, calling for a stochastic world model whose representation is learned end to end with the dynamics. However, existing stochastic world models predict in pixels or in reconstruction-oriented VAE features fixed before the dynamics are learned. To…",
-        "authors": [
-          "Dongwon Kim",
-          "Yeho Gwon",
-          "Gawon Seo",
-          "Ying Wang"
-        ],
-        "authorCount": 7,
-        "org": "KAIST AI",
-        "upvotes": 14,
-        "comments": 2,
-        "publishedAt": "2026-12-04",
-        "poster": "/papers/2026-12-07/2612.07941.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.07941.png",
-        "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/64dc5208c38427829de81b16/pWBWgKikOMSFy9JqumaGS.mp4"
-        ],
-        "github": "https://github.com/kdwonn/DPC",
-        "project": "https://kdwonn.github.io/dpc/",
-        "keywords": [],
-        "paperUrl": "https://huggingface.co/papers/2612.07941",
-        "arxivUrl": "https://arxiv.org/abs/2612.07941",
-        "posterWidth": 1200,
-        "posterHeight": 676
-      },
-      {
-        "id": "2611.38708",
-        "title": "Projective Steering of In Situ-Identified Attention Heads Improves Directional Relation Prediction in Vision-Language Models",
-        "summary": "Despite their strong general capabilities, vision-language models (VLMs) struggle to accurately predict directional relations such as left of, right of, above, below, in front of, and behind. Steering offers a lightweight way to improve model behavior at inference time without expensive weight optimization by shifting internal activations of selected model components (e.g., attention heads). Its effectiveness depends on finding suitable components that…",
-        "authors": [
-          "Patricia Stöhr",
-          "Hannah Kniesel",
-          "Timo Ropinski"
-        ],
-        "authorCount": 3,
-        "org": "Visual Computing Group University Ulm",
         "upvotes": 10,
-        "comments": 2,
-        "publishedAt": "2026-11-28",
-        "poster": "/papers/2026-12-07/2611.38708.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.38708.png",
+        "comments": 1,
+        "publishedAt": "2026-12-07",
+        "poster": "/papers/2026-12-08/2612.11702.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.11702.png",
         "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/6a006e9b5408a27490c5fdec/C_t8hRHNy-QXFPOSvRSMe.mp4"
+          "https://cdn-uploads.huggingface.co/production/uploads/63f095be6309c84d5f48848a/OH2fmUuEkFcT6znwWvzMv.mp4"
         ],
-        "github": null,
-        "project": "https://stoehr-pa.github.io/projects/projective-steering/",
-        "keywords": [
-          "vision-language models",
-          "activation patching",
-          "attention heads",
-          "projective steering",
-          "internal activations",
-          "probing"
-        ],
-        "paperUrl": "https://huggingface.co/papers/2611.38708",
-        "arxivUrl": "https://arxiv.org/abs/2611.38708",
-        "posterWidth": 1200,
-        "posterHeight": 676
-      },
-      {
-        "id": "2612.05610",
-        "title": "Generate, Track, Match (GTM): Zero-Shot 3D Shape Correspondence via Video Generation",
-        "summary": "Dense correspondence between non-rigid 3D shapes remains challenging under large changes in pose and geometry, irregular sampling, and topological noise. In this work, we show that the spatiotemporal prior of a pretrained video model can be repurposed for this task. Our key insight is that a plausible visual transition must preserve the identity of parts as one shape morphs into the other, allowing correspondence to be treated as a by-product of temporal…",
-        "authors": [
-          "Roy Velich",
-          "Gal Yona",
-          "Noam Rotstein",
-          "Daniel Cremers"
-        ],
-        "authorCount": 7,
-        "org": "Technion Israel institute of technology",
-        "upvotes": 8,
-        "comments": 2,
-        "publishedAt": "2026-12-03",
-        "poster": "/papers/2026-12-07/2612.05610.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.05610.png",
-        "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/63ecaf7460ff4b318ad03ebb/SvI4gCThN7mjZQNSMTjUN.mp4",
-          "https://cdn-uploads.huggingface.co/production/uploads/63ecaf7460ff4b318ad03ebb/SG1DpeXJd3_xHGEBDF8G5.mp4",
-          "https://cdn-uploads.huggingface.co/production/uploads/63ecaf7460ff4b318ad03ebb/Bh5TugBxKVtq8_LQGdgpi.mp4",
-          "https://cdn-uploads.huggingface.co/production/uploads/63ecaf7460ff4b318ad03ebb/wuI82wphAf0AnmfJPLOQJ.mp4",
-          "https://cdn-uploads.huggingface.co/production/uploads/63ecaf7460ff4b318ad03ebb/F34smObnVsPycI8065U4K.mp4"
-        ],
-        "github": "https://github.com/royvelich/gtm",
-        "project": "https://generate-track-match.github.io/",
+        "github": "https://github.com/TencentARC/WorldRender",
+        "project": "https://luocfprime.github.io/WorldRender/",
         "keywords": [],
-        "paperUrl": "https://huggingface.co/papers/2612.05610",
-        "arxivUrl": "https://arxiv.org/abs/2612.05610",
-        "posterWidth": 1200,
-        "posterHeight": 550
-      },
-      {
-        "id": "2611.36923",
-        "title": "Learning Decomposed Visibility for Efficient Active Exploration of Cluttered Scenes",
-        "summary": "Active exploration in cluttered environments is essential for reconstructing occluded 3D scenes, requiring both observation and physical interaction. Existing methods rely on belief maps that indicate where the scene is unresolved but not how each region can be resolved, estimating the gains of viewing and pushing only through costly lookahead or hand-tuned heuristics. We propose DiVE (Decomposed Visibility Estimator), a learned model that predicts two…",
-        "authors": [
-          "Suyun Lee",
-          "Minsoo Choi",
-          "Jihwan Gong",
-          "Unghui Nam"
-        ],
-        "authorCount": 6,
-        "org": "Seoul National University",
-        "upvotes": 6,
-        "comments": 2,
-        "publishedAt": "2026-11-27",
-        "poster": "/papers/2026-12-07/2611.36923.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.36923.png",
-        "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/6811c9d9e74b2853f4caea30/bjf7XScnXMk0nZ6cLOQDl.mp4"
-        ],
-        "github": "https://github.com/lee-su-yun/DiVE",
-        "project": "https://lee-su-yun.github.io/DiVE/",
-        "keywords": [],
-        "paperUrl": "https://huggingface.co/papers/2611.36923",
-        "arxivUrl": "https://arxiv.org/abs/2611.36923",
+        "paperUrl": "https://huggingface.co/papers/2612.11702",
+        "arxivUrl": "https://arxiv.org/abs/2612.11702",
         "posterWidth": 1200,
         "posterHeight": 676
       },
       {
-        "id": "2612.03336",
-        "title": "ProgramGen: Scalable Environment Construction for Long-Horizon Coding Agents",
-        "summary": "Coding agents are moving from issue-level fixes to long-horizon development, but training environments with real-project complexity, clear goals, runnable workspaces, and reliable evaluation remain scarce. We introduce ProgramGen, a scalable and efficient pipeline that turns real repositories into such environments, where coding agents learn forward and reverse engineering. In forward mode, the agent implements a repository from a specification, and the…",
+        "id": "2612.11034",
+        "title": "VibeShaping: Visual-Physical 3D Scene Reconstruction from a Single Image",
+        "summary": "Compositional 3D scene reconstruction from a single-view image faces a fundamental dilemma: prioritizing visual alignment induces severe physical interpenetration and instability, while enforcing physical constraints in isolation distorts appearance. To resolve this, we present VibeShaping, a new framework that achieves both visual fidelity and physical plausibility through in-scene geometric shaping. Our pipeline comprises four synergistic modules: a…",
         "authors": [
-          "Conghao Xiong",
-          "Chaofan Tao",
-          "Jierun Chen",
-          "Yuxin Jiang"
-        ],
-        "authorCount": 12,
-        "org": "LegoX",
-        "upvotes": 6,
-        "comments": 2,
-        "publishedAt": "2026-12-02",
-        "poster": "/papers/2026-12-07/2612.03336.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.03336.png",
-        "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/64578384900b28f7841191d0/Mp1k4KwwD2REho2MLt_kB.mp4"
-        ],
-        "github": "https://github.com/LegoX/ProgramGen",
-        "project": "https://programgen-public-docs.pages.dev",
-        "keywords": [
-          "coding agents",
-          "long-horizon development",
-          "training environments",
-          "forward engineering",
-          "reverse engineering",
-          "trajectories"
-        ],
-        "paperUrl": "https://huggingface.co/papers/2612.03336",
-        "arxivUrl": "https://arxiv.org/abs/2612.03336",
-        "posterWidth": 1200,
-        "posterHeight": 676
-      },
-      {
-        "id": "2612.06330",
-        "title": "Level of Detail Attention: Allocating Resolution Instead of Sparsity",
-        "summary": "Most sparse attention methods attend to a subset of keys, ignoring the rest and thereby amplifying any mistakes while entirely removing the ignored set from softmax normalization. We introduce Level of Detail (LoD) Attention, a training-free approximation to dense softmax attention that represents less important keys and values at reduced resolution instead of discarding them. For language inference, LoD requires no changes to pretrained model weights and…",
-        "authors": [
-          "Daniel Goldstein",
-          "Masahiro Shimose",
-          "Eugene Cheah"
-        ],
-        "authorCount": 3,
-        "org": "Featherless AI",
-        "upvotes": 5,
-        "comments": 2,
-        "publishedAt": "2026-11-04",
-        "poster": "/papers/2026-12-07/2612.06330.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.06330.png",
-        "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/647f4bac45baf21ad709fcd0/DNA6Cy22pNpPBWgLpENUg.mp4"
-        ],
-        "github": "https://github.com/featherless-ai/LoD-paper",
-        "project": null,
-        "keywords": [
-          "sparse attention",
-          "dense softmax attention",
-          "Level of Detail (LoD) Attention",
-          "training-free approximation",
-          "softmax normalization",
-          "keys and values"
-        ],
-        "paperUrl": "https://huggingface.co/papers/2612.06330",
-        "arxivUrl": "https://arxiv.org/abs/2612.06330",
-        "posterWidth": 1200,
-        "posterHeight": 676
-      },
-      {
-        "id": "2612.06252",
-        "title": "Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates",
-        "summary": "Many imitation learning robot policies are trained in simulation on demonstrations from a teacher, privileged code that reads ground-truth object states and contacts. However, these policies can perform poorly and substantially underperform the privileged code that generated their data. We call the gap between the success of privileged code and that of the policies trained on its data the teacher-student performance gap. To address this gap, we introduce…",
-        "authors": [
-          "Xinyue Zhu",
-          "Shuangyu Xie",
-          "Kaiyuan Chen",
-          "Uksang Yoo"
+          "Tianyi Zhang",
+          "Jinxi Li",
+          "Jianing Chen",
+          "Yafei Yang"
         ],
         "authorCount": 8,
-        "org": "UC Berkeley",
-        "upvotes": 3,
-        "comments": 3,
-        "publishedAt": "2026-12-03",
-        "poster": "/papers/2026-12-07/2612.06252.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.06252.png",
+        "org": "The Hong Kong Polytechnic University",
+        "upvotes": 9,
+        "comments": 2,
+        "publishedAt": "2026-12-07",
+        "poster": "/papers/2026-12-08/2612.11034.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.11034.png",
         "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/65446d78a3ab16953ba029ca/CeKYz6VB8tC04dZxiTUPQ.mp4"
+          "https://cdn-uploads.huggingface.co/production/uploads/6543bb6541540cfc6b9bde66/HzQAqU5kGvWvuhpmYYKwi.qt"
         ],
         "github": null,
-        "project": null,
-        "keywords": [],
-        "paperUrl": "https://huggingface.co/papers/2612.06252",
-        "arxivUrl": "https://arxiv.org/abs/2612.06252",
-        "posterWidth": 1200,
-        "posterHeight": 676
-      },
-      {
-        "id": "2612.07837",
-        "title": "Beyond Pixels: Grounding Video World Models with State-Centric Information",
-        "summary": "Video world models are trained to predict future video frames from a stream of input actions, with the hope of unlocking fast, interactive and physics-accurate simulation environments from video data only. Many state-of-the-art world models rely on off-the-shelf VAE encoders of text-to-video generative models, thus inheriting from their ad-hoc latent space, which is also hard to interpret or control, and is not built with the task of world modeling in…",
-        "authors": [
-          "Alyx Liao",
-          "Vaclav Volhejn",
-          "Amelie Royer"
-        ],
-        "authorCount": 3,
-        "org": "Kyutai",
-        "upvotes": 2,
-        "comments": 2,
-        "publishedAt": "2026-12-04",
-        "poster": "/papers/2026-12-07/2612.07837.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.07837.png",
-        "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/66b1ded53ddfb745eddfd072/hbKlInolPCCCwVw8xPjzo.mp4"
-        ],
-        "github": "https://github.com/kyutai-labs/beyondpixels",
-        "project": "https://kyutai.org/beyondpixels",
+        "project": "https://vlar-group.github.io/VibeShaping.html",
         "keywords": [
-          "video world models",
-          "VAE encoders",
-          "text-to-video generative models",
-          "latent space",
-          "world modeling",
-          "modular training recipe"
+          "single-view image",
+          "3D scene reconstruction",
+          "visual alignment",
+          "physical interpenetration",
+          "physical constraints",
+          "visual fidelity"
         ],
-        "paperUrl": "https://huggingface.co/papers/2612.07837",
-        "arxivUrl": "https://arxiv.org/abs/2612.07837",
+        "paperUrl": "https://huggingface.co/papers/2612.11034",
+        "arxivUrl": "https://arxiv.org/abs/2612.11034",
         "posterWidth": 1200,
-        "posterHeight": 386
+        "posterHeight": 392
       },
       {
-        "id": "2612.04585",
-        "title": "Probing Pretrained Image Generators for Universal Vision Tasks",
-        "summary": "Modern image generators are trained to follow text instructions, yet text alone struggles on vision tasks that demand exact pixel layouts and output formats. We hypothesize that such large-scale pretraining already gives these models broad visual knowledge, and that all we need is a better method to bring it out. In this research, we find that a good probing method can be as simple as modulating layer feature outputs while keeping all pretrained weights…",
+        "id": "2612.00957",
+        "title": "RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction?",
+        "summary": "Simulation is a proving ground for robot learning and evaluation, yet building high-fidelity simulated worlds still demands costly manual effort. Despite rapid gains in coding agents, it remains unclear whether they can turn real observations into physically valid environments where robots can reliably act. To address this gap, we introduce RoboSimReady, a benchmark for Simulation-Ready Real2Sim, spanning three tracks in two simulation engines: Scene…",
         "authors": [
-          "Tiange Xiang",
-          "Kristine Lu",
-          "Ehsan Adeli",
-          "Li Fei-Fei"
+          "Bingxuan Li",
+          "Siqi Song",
+          "Rui Yang",
+          "Jiarui Yao"
         ],
-        "authorCount": 4,
-        "org": "Stanford Vision Lab",
-        "upvotes": 2,
-        "comments": 2,
-        "publishedAt": "2026-12-02",
-        "poster": "/papers/2026-12-07/2612.04585.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.04585.png",
-        "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/6736c1df9142b9188a056c65/-ZReXzq4WVXM9uJ1fbukM.mp4"
-        ],
-        "github": "https://github.com/tiangexiang/vgi_code",
-        "project": "https://tiangexiang.github.io/vgi/",
-        "keywords": [],
-        "paperUrl": "https://huggingface.co/papers/2612.04585",
-        "arxivUrl": "https://arxiv.org/abs/2612.04585",
-        "posterWidth": 1200,
-        "posterHeight": 846
-      },
-      {
-        "id": "2612.06456",
-        "title": "Evidential Graph Reasoning for LLM Factuality: A Belief-Function Fusion of Retrieved Triples",
-        "summary": "In claim verification, retrieval-augmented generation (RAG) reduces hallucination by supplying external context, but the retrieved evidence is combined inside the model's generation, so each fact's influence on the verdict is not represented, and a verdict is returned even when the evidence is weak or conflicting. We study whether structuring that evidence as a knowledge graph (KG) of atomic facts and explicitly modeling each fact's contribution can…",
-        "authors": [
-          "Afshin Sadeghi",
-          "Sebastian Schmidt",
-          "Sujan Sai Gannamaneni",
-          "Michael Mock"
-        ],
-        "authorCount": 4,
-        "org": "Fraunhofer Institute for Intelligent Analysis and Information Systems",
-        "upvotes": 2,
-        "comments": 2,
-        "publishedAt": "2026-12-03",
-        "poster": "/papers/2026-12-07/2612.06456.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.06456.png",
-        "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/655ce1466a37ab8e1c3de260/EkL3TFj-imcV7yyfrLc43.qt"
-        ],
-        "github": "https://github.com/afshinsadeghi/gbf-evidential-graph-reasoning",
-        "project": "https://www.afshn.com/research/evidential-graph-reasoning/",
-        "keywords": [
-          "retrieval-augmented generation",
-          "RAG",
-          "hallucination",
-          "large language models",
-          "LLMs",
-          "knowledge graph"
-        ],
-        "paperUrl": "https://huggingface.co/papers/2612.06456",
-        "arxivUrl": "https://arxiv.org/abs/2612.06456",
-        "posterWidth": 1200,
-        "posterHeight": 654
-      },
-      {
-        "id": "2612.02063",
-        "title": "Synthetic Triangulation Matting for Translucent Color-Key Assets",
-        "summary": "Translucent structures such as veils, glassware, and thin fabrics cannot be uniquely separated from a single uniform screen because three RGB channels must specify both foreground color and alpha. Classical triangulation resolves this ambiguity by photographing the subject against two known backgrounds, yet pre-generated illustration assets exist on one screen and cannot be reshot. We propose Synthetic Triangulation Matting (STM), a multi-observation…",
-        "authors": [
-          "Muting Wang",
-          "Yicheng Xu",
-          "Jiayin Chen"
-        ],
-        "authorCount": 3,
-        "org": "Miyang Technology (Shanghai) Co., Ltd.",
-        "upvotes": 2,
+        "authorCount": 14,
+        "org": null,
+        "upvotes": 9,
         "comments": 2,
         "publishedAt": "2026-12-01",
-        "poster": "/papers/2026-12-07/2612.02063.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.02063.png",
+        "poster": "/papers/2026-12-08/2612.00957.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.00957.png",
         "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/6a1ecd3fdc5908e8dd1d2fba/RwufC0vHHpR0K9BatkF0K.mp4"
+          "https://cdn-uploads.huggingface.co/production/uploads/6621abac1ee354927a8e0f79/wmWLWlI22gF5nCm0MinYD.mp4"
         ],
-        "github": "https://github.com/miyang-ai/synthetic-triangulation-matting",
-        "project": "https://miyang-ai.github.io/synthetic-triangulation-matting/",
-        "keywords": [
-          "instruction-guided image editing model"
-        ],
-        "paperUrl": "https://huggingface.co/papers/2612.02063",
-        "arxivUrl": "https://arxiv.org/abs/2612.02063",
+        "github": "https://github.com/RoboSimReady/code",
+        "project": "https://robosimready.github.io",
+        "keywords": [],
+        "paperUrl": "https://huggingface.co/papers/2612.00957",
+        "arxivUrl": "https://arxiv.org/abs/2612.00957",
         "posterWidth": 1200,
         "posterHeight": 676
       },
       {
-        "id": "2612.04896",
-        "title": "PAT: A Local Physical Agent That Teaches Its Own VLA",
-        "summary": "Vision-language-action (VLA) models follow language commands across many scenes, yet struggle with vague or knowledge-intensive instructions, multi-step tasks and recovery. A vision-language orchestrator that hands a VLA one subgoal at a time can follow such instructions, but the VLA is trained without it, and naively fine-tuning the VLA often lowers overall system success. We present PAT, a local physical agent that trains its VLA inside this hierarchy…",
+        "id": "2612.11686",
+        "title": "WorldBind: Explicit Correspondence Makes 4D Composition Easy",
+        "summary": "4D composition places subjects from image and video references in a shared scene and controls their motion and the camera. Existing methods address these tasks with separate models. We observe that a pretrained video model renders reference appearance well but often struggles to match each region of a guidance video to the correct reference. Building on this observation, we introduce WorldBind, a single model for 4D composition that makes this…",
         "authors": [
-          "Juyi Lin",
-          "Siyuan Ma",
-          "Yu Qi",
-          "Jingwu Luo"
-        ],
-        "authorCount": 9,
-        "org": null,
-        "upvotes": 1,
-        "comments": 2,
-        "publishedAt": "2026-12-03",
-        "poster": "/papers/2026-12-07/2612.04896.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.04896.png",
-        "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/62c7d60937b9200d052489bd/Xjjwt9qej7-d9fAJPiFig.mp4"
-        ],
-        "github": null,
-        "project": "https://lukelin-web.github.io/pat-website/",
-        "keywords": [
-          "vision-language-action (VLA) models",
-          "vision-language orchestrator",
-          "VLA",
-          "subgoal",
-          "fine-tuning",
-          "executor self-bootstrapping"
-        ],
-        "paperUrl": "https://huggingface.co/papers/2612.04896",
-        "arxivUrl": "https://arxiv.org/abs/2612.04896",
-        "posterWidth": 1200,
-        "posterHeight": 676
-      },
-      {
-        "id": "2612.05419",
-        "title": "InterPlay: Bridging Physical Simulation and Flexible Video Generation",
-        "summary": "Image-to-video (I2V) models generate visually convincing videos, yet the physical interactions they produce often violate basic physics. Grounding generation in a physics simulator is a promising remedy, but existing simulation-grounded pipelines are rigid: they are tailored to specific scenarios, often require privileged inputs such as forces or material parameters, and can only depict phenomena that the simulator itself models. We present InterPlay, a…",
-        "authors": [
-          "León Begiristain",
-          "Adam Kortylewski"
-        ],
-        "authorCount": 2,
-        "org": "Generative Intelligence Lab",
-        "upvotes": 1,
-        "comments": 2,
-        "publishedAt": "2026-12-03",
-        "poster": "/papers/2026-12-07/2612.05419.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.05419.png",
-        "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/692432f01f66351978f150b3/eoxBQas57S5nnRPaEBvqE.mp4",
-          "https://cdn-uploads.huggingface.co/production/uploads/692432f01f66351978f150b3/g9y_WS8YnDRLJkclwBaGK.mp4",
-          "https://cdn-uploads.huggingface.co/production/uploads/692432f01f66351978f150b3/265Mv5NpW4y49LjwV3P3-.mp4",
-          "https://cdn-uploads.huggingface.co/production/uploads/692432f01f66351978f150b3/oABtICUIIaYk5o_R82d44.mp4",
-          "https://cdn-uploads.huggingface.co/production/uploads/692432f01f66351978f150b3/gekQUBZi_LY0A_6yrfNfN.mp4",
-          "https://cdn-uploads.huggingface.co/production/uploads/692432f01f66351978f150b3/Itmjf7uGVhZIOpByPzupE.mp4"
-        ],
-        "github": null,
-        "project": "https://genintel.github.io/InterPlay/",
-        "keywords": [
-          "image-to-video (I2V) models",
-          "video model",
-          "vision-language model (VLM)",
-          "training-free framework",
-          "simulation-grounded pipelines",
-          "two-phase conditioning"
-        ],
-        "paperUrl": "https://huggingface.co/papers/2612.05419",
-        "arxivUrl": "https://arxiv.org/abs/2612.05419",
-        "posterWidth": 1200,
-        "posterHeight": 404
-      },
-      {
-        "id": "2612.00794",
-        "title": "ProxyCam: Extreme-View Video Reshooting with Proxy Representation",
-        "summary": "We propose ProxyCam, a proxy-conditioned framework for video reshooting under extreme viewpoint changes. This requires accurately inferring how scene content appears from a new viewpoint and synthesizing previously unseen regions while preserving consistency with the source video. Existing camera-conditioned methods struggle to infer target-view structure from ambiguous geometric cues, while reconstruction-based methods provide insufficient guidance in…",
-        "authors": [
-          "Seonggwan Ko",
-          "Cunjian Chen",
-          "Tien-Tsin Wong"
-        ],
-        "authorCount": 3,
-        "org": null,
-        "upvotes": 1,
-        "comments": 2,
-        "publishedAt": "2026-12-01",
-        "poster": "/papers/2026-12-07/2612.00794.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.00794.png",
-        "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/6aa614814064d6fed75adb96/M1uWByGtV7EY5ATynFAf9.mp4"
-        ],
-        "github": "https://github.com/SeonggwanKo/ProxyCam",
-        "project": "https://seonggwanko.github.io/projects/proxycam/",
-        "keywords": [
-          "ProxyCam",
-          "proxy-conditioned framework",
-          "video reshooting",
-          "extreme viewpoint changes",
-          "camera-conditioned methods",
-          "reconstruction-based methods"
-        ],
-        "paperUrl": "https://huggingface.co/papers/2612.00794",
-        "arxivUrl": "https://arxiv.org/abs/2612.00794",
-        "posterWidth": 1200,
-        "posterHeight": 676
-      },
-      {
-        "id": "2612.07080",
-        "title": "BennuFork: Scaling Agent Forks at Development Time for LLM-Free Robot Policies",
-        "summary": "The strongest entries on robot manipulation benchmarks spend their compute at inference, calling a large model at every step. We spend it at development time instead: coding agents write the robot controllers, and we scale per-task effort by forking parallel agent sessions. Under our protocol, Sprout-and-Graft, each task is owned by a long-running trunk session; when it stalls, fresh agents (sprouts) are forked from its frozen code with distinct briefs…",
-        "authors": [
-          "Zheng Sun",
-          "Ge Wang",
-          "Mingkai Jia",
-          "Ziyue Zhu"
+          "Jiahan Zhang",
+          "Shaoteng Liu",
+          "Tianyu Wang",
+          "Chongjian Ge"
         ],
         "authorCount": 11,
         "org": null,
-        "upvotes": 0,
+        "upvotes": 8,
+        "comments": 1,
+        "publishedAt": "2026-12-07",
+        "poster": "/papers/2026-12-08/2612.11686.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.11686.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/641d211e353524fe41f16387/vNTjkh_uceqOFNCiVz27-.mp4"
+        ],
+        "github": null,
+        "project": "https://worldbind.github.io/",
+        "keywords": [
+          "4D composition",
+          "pretrained video model",
+          "RGB and XYZ inputs",
+          "shared world coordinates",
+          "monocular videos",
+          "cross-time reprojection"
+        ],
+        "paperUrl": "https://huggingface.co/papers/2612.11686",
+        "arxivUrl": "https://arxiv.org/abs/2612.11686",
+        "posterWidth": 1200,
+        "posterHeight": 676
+      },
+      {
+        "id": "2612.07385",
+        "title": "Scaling Enables Generalist Brain MRI Foundation Models",
+        "summary": "Foundation models have emerged as generalists in vision and language, yet brain MRI foundation models typically excel at either classification or segmentation, but not both. Here we show that scale overcomes this trade-off. We introduce BIG-FOMO, a family of 3D vision transformers with up to 1B parameters, pretrained on 2.8M scans from 981 public sources at native resolution. Across 30 tasks, BIG-FOMO outperforms 15 existing methods in overall rank and…",
+        "authors": [
+          "Asbjørn Munk",
+          "Stefano Cerri",
+          "Jakob Ambsdorf",
+          "Daniel Penchev"
+        ],
+        "authorCount": 9,
+        "org": "UCPH DIKU Foundation Models for Brain MRI",
+        "upvotes": 7,
         "comments": 2,
         "publishedAt": "2026-12-04",
-        "poster": "/papers/2026-12-07/2612.07080.jpg",
-        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.07080.png",
+        "poster": "/papers/2026-12-08/2612.07385.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.07385.png",
         "videos": [
-          "https://cdn-uploads.huggingface.co/production/uploads/6659da5b9d4d203a068c06d2/WDK6TS8k0eVJA-Z4zn6R6.mp4"
+          "https://cdn-uploads.huggingface.co/production/uploads/67fe896341c831de7c499f73/LNYzsVgCrZrHQ71ZwC8Ce.mp4"
         ],
-        "github": "https://github.com/Embodion/BennuFork",
-        "project": "https://embodion.github.io/BennuFork/",
+        "github": "https://github.com/Sllambias/asparagus",
+        "project": "https://big-fomo.github.io/",
+        "keywords": [
+          "foundation models",
+          "brain MRI foundation models",
+          "3D vision transformers",
+          "pretrained models",
+          "classification",
+          "segmentation"
+        ],
+        "paperUrl": "https://huggingface.co/papers/2612.07385",
+        "arxivUrl": "https://arxiv.org/abs/2612.07385",
+        "posterWidth": 1200,
+        "posterHeight": 1200
+      },
+      {
+        "id": "2612.10398",
+        "title": "VSurf: Feed-forward Visual Surface Learning with Structured Scene States",
+        "summary": "Recovering coherent 3D surfaces from multi-view images is a fundamental task in computer vision. Existing visual geometry transformers produce redundant and potentially inconsistent per-view pointmaps, while methods based on spatially unstructured global states struggle to preserve fine-grained geometric details. In this work, we introduce VSurf, a feed-forward framework that reconstructs coherent 3D surfaces from unposed multi-view images. VSurf…",
+        "authors": [
+          "Zipeng Wang",
+          "Zehao Wu",
+          "Dan Xu"
+        ],
+        "authorCount": 3,
+        "org": "The Hong Kong University of Science and Technology",
+        "upvotes": 6,
+        "comments": 3,
+        "publishedAt": "2026-12-07",
+        "poster": "/papers/2026-12-08/2612.10398.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.10398.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/65d31df8e3667040af7bc945/H-tq983rJ3-a_mh9Csx75.mp4"
+        ],
+        "github": "https://github.com/wzpscott/VSurf",
+        "project": "https://v-surf.github.io/",
+        "keywords": [
+          "visual geometry transformers",
+          "per-view pointmaps",
+          "feed-forward framework",
+          "Structured Scene States",
+          "contractive voxelization",
+          "voxel transformer"
+        ],
+        "paperUrl": "https://huggingface.co/papers/2612.10398",
+        "arxivUrl": "https://arxiv.org/abs/2612.10398",
+        "posterWidth": 1200,
+        "posterHeight": 512
+      },
+      {
+        "id": "2612.10365",
+        "title": "Omni-H3-AV: Scaling Universal Audio-Video Restoration to Infinite Horizons",
+        "summary": "Unified audio-video restoration faces conflicting failure modes: modern multi-degradation footage suffers blurred typography and over-warmed whites, whereas century-old archival cinema suffers chunk-boundary color flashes and speech enhancers that erase musical accompaniment. Naive unification breaks because text classifier-free guidance drifts chromatically, long bidirectional attention exhausts accelerator memory, and unconstrained acoustic denoising…",
+        "authors": [
+          "Zihao He",
+          "Songhua Liu"
+        ],
+        "authorCount": 2,
+        "org": "Shanghai Jiao Tong University SAI",
+        "upvotes": 6,
+        "comments": 2,
+        "publishedAt": "2026-12-07",
+        "poster": "/papers/2026-12-08/2612.10365.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.10365.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/64b929308b53fb5dbd059ce3/Heq3TiOcYQd1MGQ7DEGI8.mp4"
+        ],
+        "github": "https://github.com/RedRoman/Omni-H3-AV",
+        "project": "https://redroman.github.io/Omni-H3-AV/",
         "keywords": [],
-        "paperUrl": "https://huggingface.co/papers/2612.07080",
-        "arxivUrl": "https://arxiv.org/abs/2612.07080",
+        "paperUrl": "https://huggingface.co/papers/2612.10365",
+        "arxivUrl": "https://arxiv.org/abs/2612.10365",
+        "posterWidth": 1200,
+        "posterHeight": 900
+      },
+      {
+        "id": "2612.11602",
+        "title": "MIRAGE: Unlocking Proactive Video Understanding from Image Streams",
+        "summary": "A streaming video assistant must decide when to speak proactively, and remember what it has seen in the past in a memory-efficient manner. Learning when to speak or remain silent requires dense and fine-grained temporal annotation. To this end, we propose two complementary synthetic data generation pipelines which enable proactive behaviour when used as pre-finetuning: MIRAPIX turns existing image-text datasets into synthetic image streams whose answers…",
+        "authors": [
+          "Moritz Böhle",
+          "Hedi Ben Younes",
+          "Hala Chafik",
+          "Amélie Royer"
+        ],
+        "authorCount": 4,
+        "org": "Kyutai",
+        "upvotes": 5,
+        "comments": 1,
+        "publishedAt": "2026-12-07",
+        "poster": "/papers/2026-12-08/2612.11602.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.11602.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/66b1ded53ddfb745eddfd072/PKPcZRFHQPw0wnKz9iafn.mp4",
+          "https://cdn-uploads.huggingface.co/production/uploads/66b1ded53ddfb745eddfd072/e0wQEQs7-6ZvzTl6S7Z3f.mp4",
+          "https://cdn-uploads.huggingface.co/production/uploads/66b1ded53ddfb745eddfd072/H_9uo2W0oTJHKBY9tyYLN.mp4"
+        ],
+        "github": null,
+        "project": "https://kyutai.org/mirage",
+        "keywords": [],
+        "paperUrl": "https://huggingface.co/papers/2612.11602",
+        "arxivUrl": "https://arxiv.org/abs/2612.11602",
+        "posterWidth": 1200,
+        "posterHeight": 2134
+      },
+      {
+        "id": "2611.40377",
+        "title": "StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models",
+        "summary": "Chain-of-thought (CoT) reasons one token at a time, and latent methods that skip the tokens think in a fixed number of slots, so neither can simply think longer when a problem is deeper than anything seen in training. We introduce StepJEPA, which makes one logical step the unit of latent reasoning. A single causal transformer trained with a Joint-Embedding Predictive Architecture (JEPA) objective predicts the next step in representation space, adds one…",
+        "authors": [
+          "Ahmed Elshabrawy",
+          "Masao Utiyama",
+          "Alham Fikri Aji"
+        ],
+        "authorCount": 3,
+        "org": "Mohamed Bin Zayed University of Artificial Intelligence",
+        "upvotes": 5,
+        "comments": 2,
+        "publishedAt": "2026-12-07",
+        "poster": "/papers/2026-12-08/2611.40377.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.40377.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/6561ae165b395bcbf175758d/9DWituENT5smdwWfnI8iQ.mp4"
+        ],
+        "github": "https://github.com/afz225/stepjepa",
+        "project": "https://afz225.github.io/stepjepa/",
+        "keywords": [
+          "Chain-of-thought (CoT)",
+          "token-by-token generation",
+          "latent-reasoning paradigms",
+          "indirect language-modeling supervision",
+          "single-anchor distillation",
+          "recurrent-depth looping"
+        ],
+        "paperUrl": "https://huggingface.co/papers/2611.40377",
+        "arxivUrl": "https://arxiv.org/abs/2611.40377",
+        "posterWidth": 1200,
+        "posterHeight": 676
+      },
+      {
+        "id": "2611.37676",
+        "title": "Structuring Robotic Harnesses Through Adversarial and Collaborative Play",
+        "summary": "Robotic harnesses let foundation models solve physical tasks through generated code policies. However, these policies still struggle to remain robust to variations in objects and their locations, camera views, or backgrounds, and to generalize across tasks. In this paper, we argue that refining a code policy only on the given task and scenes leaves failures in new scenes or tasks undetected until deployment. Inspired by how coaches rally with players to…",
+        "authors": [
+          "Hanjun Yoo",
+          "Kelvin Li",
+          "Kian Hosseinkhani",
+          "Kaito Suzuki"
+        ],
+        "authorCount": 8,
+        "org": "University of California, Berkeley",
+        "upvotes": 5,
+        "comments": 2,
+        "publishedAt": "2026-11-27",
+        "poster": "/papers/2026-12-08/2611.37676.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.37676.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/65adff01a8f716b32e0d6231/PfVLWkiLqPR2YnU3VGItc.mp4"
+        ],
+        "github": "https://github.com/rally-robot/rally",
+        "project": "https://rally-robot.github.io/",
+        "keywords": [],
+        "paperUrl": "https://huggingface.co/papers/2611.37676",
+        "arxivUrl": "https://arxiv.org/abs/2611.37676",
+        "posterWidth": 1200,
+        "posterHeight": 676
+      },
+      {
+        "id": "2612.10944",
+        "title": "JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control",
+        "summary": "World action models (WAMs) provide temporal supervision for robot control by predicting how observations evolve in demonstrations. Existing approaches, however, commonly predict targets in a fixed visual representation space, or rely on costly sampling-based planning over visual goals rather than direct language-guided control. We introduce JAM, a Joint-Embedding Predictive Action Model for multi-view, language-guided robot control that encodes each…",
+        "authors": [
+          "Yanxu Meng",
+          "Yibin Yan",
+          "Ya Zhang",
+          "Weidi Xie"
+        ],
+        "authorCount": 4,
+        "org": null,
+        "upvotes": 4,
+        "comments": 3,
+        "publishedAt": "2026-12-04",
+        "poster": "/papers/2026-12-08/2612.10944.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.10944.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/62dab78c4be126e22e8ed1c8/Y7ThBbkCMFdtjJK50C30r.mp4"
+        ],
+        "github": "https://github.com/Mengmouxu/JAM",
+        "project": "https://mengmouxu.github.io/Jam/",
+        "keywords": [
+          "world action models",
+          "joint-embedding predictive action model",
+          "multi-view language-guided robot control",
+          "state token",
+          "causal modeling",
+          "transition and action losses"
+        ],
+        "paperUrl": "https://huggingface.co/papers/2612.10944",
+        "arxivUrl": "https://arxiv.org/abs/2612.10944",
+        "posterWidth": 1200,
+        "posterHeight": 448
+      },
+      {
+        "id": "2612.06486",
+        "title": "MemCWM: Memory for Revisits in Code World Models",
+        "summary": "A code world model keeps its world as code and renders it with a video model through a proxy of depth and semantic classes. Structure persists in the code, but appearance exists only in the frames the renderer generated, and the renderer sees only a few seconds of them: when the camera returns to a facade, the proxy says where it is, but not what it looked like. A code world model needs no estimated geometry to remember: the proxy gives depth for every…",
+        "authors": [
+          "Duy Le Dinh Anh",
+          "Tingting Liao",
+          "Dequan Yang",
+          "Xuezhi Liang"
+        ],
+        "authorCount": 5,
+        "org": "MBZUAI-IFM",
+        "upvotes": 3,
+        "comments": 2,
+        "publishedAt": "2026-12-03",
+        "poster": "/papers/2026-12-08/2612.06486.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.06486.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/68b144bc53b2c9be17126ddc/rj-ax7TncdZpZoTfBAXc6.mp4"
+        ],
+        "github": "https://github.com/leduy99/MemCWM",
+        "project": "https://leduy99.github.io/MemCWM/",
+        "keywords": [],
+        "paperUrl": "https://huggingface.co/papers/2612.06486",
+        "arxivUrl": "https://arxiv.org/abs/2612.06486",
+        "posterWidth": 1200,
+        "posterHeight": 676
+      },
+      {
+        "id": "2612.10066",
+        "title": "MoTIF: Motion, Trajectory, and Identity Factorization for Multi-Subject Video Generation",
+        "summary": "Controllable video generation methods typically specify motion through references aligned to the output video, coupling articulation to the placement, scale and viewpoint of the reference. This complicates reusing a performance for different characters or composing independently sourced motions in one scene. To address this, we present MoTIF, a multi-subject video generation framework that decouples identity, trajectory and motion, allowing each to be…",
+        "authors": [
+          "Agneet Chatterjee",
+          "Chitta Baral",
+          "Yezhou Yang",
+          "Radomír Měch"
+        ],
+        "authorCount": 7,
+        "org": "Adobe Research",
+        "upvotes": 3,
+        "comments": 2,
+        "publishedAt": "2026-12-06",
+        "poster": "/papers/2026-12-08/2612.10066.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.10066.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/6320c537a023aad6a7680c8b/cLnnxei0OEJUcHmUhno0i.mp4"
+        ],
+        "github": null,
+        "project": "https://motif-video.github.io/",
+        "keywords": [
+          "controllable video generation",
+          "multi-subject video generation",
+          "identity-trajectory-motion decoupling",
+          "factorized controls",
+          "disentangled representations",
+          "pose keyframes"
+        ],
+        "paperUrl": "https://huggingface.co/papers/2612.10066",
+        "arxivUrl": "https://arxiv.org/abs/2612.10066",
+        "posterWidth": 1200,
+        "posterHeight": 676
+      },
+      {
+        "id": "2612.08887",
+        "title": "DemoShift-Bench: Are In-Context Learning Robot Policies Ready Beyond Curated Demonstrations?",
+        "summary": "In-context learning (ICL) enables robot policies to perform unseen tasks from a human demonstration video without task-specific training. Existing evaluations rely on curated videos closely matched to the robot's workspace. We ask whether these policies can follow casual everyday recordings and adapt to changed execution conditions. To this end, we introduce DemoShift-Bench, which pairs real human recordings with manipulation tasks and applies controlled…",
+        "authors": [
+          "Minyoung Lee",
+          "Zhanpeng Luo",
+          "Jaehyeon Son",
+          "Crimson Stambaugh"
+        ],
+        "authorCount": 10,
+        "org": "Johns Hopkins University",
+        "upvotes": 2,
+        "comments": 2,
+        "publishedAt": "2026-12-05",
+        "poster": "/papers/2026-12-08/2612.08887.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.08887.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/5ffe32d8942cf3533d364449/VOaieSKLD0mNx9xVonVf6.mp4"
+        ],
+        "github": "https://github.com/MYMY-young/DemoShift-Bench",
+        "project": "https://demoshift.github.io/",
+        "keywords": [
+          "in-context learning (ICL)",
+          "agentic vision-language model (VLM) policies",
+          "cross-modal conflicts",
+          "cross-modal overrides",
+          "DemoShift-Bench"
+        ],
+        "paperUrl": "https://huggingface.co/papers/2612.08887",
+        "arxivUrl": "https://arxiv.org/abs/2612.08887",
+        "posterWidth": 1200,
+        "posterHeight": 676
+      },
+      {
+        "id": "2612.04778",
+        "title": "Chain-of-Multimodal-Thought: Interleaved Textual and Latent Visual Reasoning",
+        "summary": "Textual chain-of-thought (CoT) helps language models solve complex problems through intermediate reasoning steps expressed in words, but visual details such as depth and object boundaries are difficult to describe precisely in text. Latent visual CoT can encode these details in continuous visual tokens, though gains in perception can come at the cost of analytical reasoning. We introduce Chain-of-Multimodal-Thought (CoMT), which interleaves free-form text…",
+        "authors": [
+          "Bomin Wei",
+          "Junwei Yu",
+          "Yiming Qin",
+          "Konstantinos Kallidromitis"
+        ],
+        "authorCount": 7,
+        "org": "UC Berkeley",
+        "upvotes": 1,
+        "comments": 2,
+        "publishedAt": "2026-12-03",
+        "poster": "/papers/2026-12-08/2612.04778.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.04778.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/66faef14520864fefc7524bd/B5vWekn0CUvkA_NkDcnAb.mp4"
+        ],
+        "github": "https://github.com/David-BominWei/CoMT",
+        "project": "https://david-bominwei.github.io/CoMT-Project-Page/",
+        "keywords": [
+          "chain-of-thought (CoT)",
+          "latent visual CoT",
+          "continuous visual tokens",
+          "Chain-of-Multimodal-Thought (CoMT)",
+          "continuous visual thoughts",
+          "object-level visual latents"
+        ],
+        "paperUrl": "https://huggingface.co/papers/2612.04778",
+        "arxivUrl": "https://arxiv.org/abs/2612.04778",
+        "posterWidth": 1200,
+        "posterHeight": 676
+      },
+      {
+        "id": "2612.08354",
+        "title": "What Do Converging Representations Share? A Channel-Theoretic Content Decomposition of Cross-Modal Alignment",
+        "summary": "The Platonic Representation Hypothesis holds that the representations of models trained on different modalities converge, as scale grows, toward a shared model of reality. The debate has focused on how similar two representations are, leaving open which content the similarity comes from. This study formalizes that question with the channel theory of Barwise and Seligman. Models are defined as components connected by infomorphisms to a common core that…",
+        "authors": [
+          "Fatih Kutlu"
+        ],
+        "authorCount": 1,
+        "org": null,
+        "upvotes": 1,
+        "comments": 2,
+        "publishedAt": "2026-12-04",
+        "poster": "/papers/2026-12-08/2612.08354.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.08354.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/6b0d3e97251602ffdcd6e1c5/MJOXkaA3iesNurvP67glm.mp4"
+        ],
+        "github": "https://github.com/fatihkutlu/converging-representations",
+        "project": "https://zenodo.org/records/24846979",
+        "keywords": [],
+        "paperUrl": "https://huggingface.co/papers/2612.08354",
+        "arxivUrl": "https://arxiv.org/abs/2612.08354",
+        "posterWidth": 1200,
+        "posterHeight": 676
+      },
+      {
+        "id": "2611.35389",
+        "title": "CarryQ: Temporal Error Compensation for Robot Action Tokenization",
+        "summary": "Accurately reconstructing individual robot actions does not necessarily preserve the motion commanded by their sequence. In fine manipulation, small quantization errors can reinforce across successive movements, producing substantial cumulative discrepancies that pointwise accuracy fails to capture. We investigate this temporal error structure in robot action tokenization and introduce CarryQ, a residual-feedback encoder that enables later token choices…",
+        "authors": [
+          "Shuaijun Liu",
+          "Feiyang You",
+          "Chenglong Zhang",
+          "Shuyang Hao"
+        ],
+        "authorCount": 6,
+        "org": null,
+        "upvotes": 1,
+        "comments": 2,
+        "publishedAt": "2026-11-26",
+        "poster": "/papers/2026-12-08/2611.35389.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.35389.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/660a1a9e42025e0a8b83d2d1/QJ_LfSKGCIvR1nl3O3Z1S.mp4"
+        ],
+        "github": "https://github.com/NEBULIS-Lab/CarryQ",
+        "project": "https://nebulis-lab.com/CarryQ",
+        "keywords": [
+          "robot action tokenization",
+          "residual-feedback encoder",
+          "codebook",
+          "decoder",
+          "token budget",
+          "temporal error structure"
+        ],
+        "paperUrl": "https://huggingface.co/papers/2611.35389",
+        "arxivUrl": "https://arxiv.org/abs/2611.35389",
+        "posterWidth": 1200,
+        "posterHeight": 528
+      },
+      {
+        "id": "2612.09015",
+        "title": "JELLO: Learning to Loop Diffusion Transformers for Reward Alignment",
+        "summary": "Diffusion transformers (DiTs) generate images and videos by spending test-time compute on iterative denoising, yet execute each transformer block only once per denoising step. Recent work loops DiT blocks to increase effective depth without adding parameters, but relies on hand-crafted loop schedules at inference or requires training from scratch with fixed loops. Learning to loop a pretrained DiT poses a joint optimization problem: deciding which blocks…",
+        "authors": [
+          "Leo Zhu",
+          "Abhinav Shrivastava",
+          "Anirud Aggarwal"
+        ],
+        "authorCount": 3,
+        "org": "JELLO: Learning to Loop Diffusion Transformers for Reward Alignment",
+        "upvotes": 1,
+        "comments": 2,
+        "publishedAt": "2026-12-05",
+        "poster": "/papers/2026-12-08/2612.09015.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.09015.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/67d5e12a49b082fa5174cc9e/F259KklZ8rWaLZYc-FMOM.mp4"
+        ],
+        "github": "https://github.com/leo-lj-zhu/jello-code",
+        "project": "https://jello-diffusion.github.io/",
+        "keywords": [
+          "Diffusion transformers (DiTs)",
+          "iterative denoising",
+          "test-time compute",
+          "transformer block",
+          "denoising step",
+          "looped DiT blocks"
+        ],
+        "paperUrl": "https://huggingface.co/papers/2612.09015",
+        "arxivUrl": "https://arxiv.org/abs/2612.09015",
+        "posterWidth": 1200,
+        "posterHeight": 1200
+      },
+      {
+        "id": "2612.11715",
+        "title": "LoopViM: Looped Visual Memory Transformer",
+        "summary": "Looped transformers reuse parameters for iterative reasoning, but full attention incurs costs linear in recurrent depth and quadratic in input token count. We introduce LoopViM, a looped visual memory transformer that supports recurrent visual reasoning through a compact working memory while retaining dense features for fine-grained prediction. Initialized from sampled input features, the memory persists across recurrent iterations and is updated jointly…",
+        "authors": [
+          "Xingyu Chen",
+          "Yue Chen",
+          "Huachen Gao",
+          "Baorui Ma"
+        ],
+        "authorCount": 6,
+        "org": null,
+        "upvotes": 0,
+        "comments": 1,
+        "publishedAt": "2026-12-07",
+        "poster": "/papers/2026-12-08/2612.11715.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.11715.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/66606a13fc6c0816442bd161/QglJKdFAEehF2OW_TZdrC.mp4"
+        ],
+        "github": "https://github.com/Inception3D/LoopViM",
+        "project": "https://rover-xingyu.github.io/LoopViM/",
+        "keywords": [],
+        "paperUrl": "https://huggingface.co/papers/2612.11715",
+        "arxivUrl": "https://arxiv.org/abs/2612.11715",
+        "posterWidth": 1200,
+        "posterHeight": 676
+      },
+      {
+        "id": "2611.35512",
+        "title": "Wizmos: Parameterized Word Gizmos for Multimodal Image Attribute Control",
+        "summary": "Input prompts to text-to-image models leave many visual choices unspecified, with few ways to explore them. We introduce wizmos (word gizmos): reusable, parameterized controls attached to prompt words, mapping meaningful attribute parameters to corresponding visual changes. Each wizmo exposes a continuous attribute-specific domain, such as a colour wheel or a two-dimensional spatial region, through which users can explore different values of the…",
+        "authors": [
+          "Qingcheng Zhao",
+          "Karran Pandey",
+          "Or Patashnik",
+          "Karan Singh"
+        ],
+        "authorCount": 4,
+        "org": null,
+        "upvotes": 0,
+        "comments": 2,
+        "publishedAt": "2026-11-26",
+        "poster": "/papers/2026-12-08/2611.35512.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.35512.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/64076bbc2e309e654523f0a0/3SlIeEaawT4l6UVvcRUZZ.mp4"
+        ],
+        "github": null,
+        "project": "https://www.cs.toronto.edu/~zhaoqi/wizmos/",
+        "keywords": [],
+        "paperUrl": "https://huggingface.co/papers/2611.35512",
+        "arxivUrl": "https://arxiv.org/abs/2611.35512",
+        "posterWidth": 1200,
+        "posterHeight": 676
+      },
+      {
+        "id": "2612.11656",
+        "title": "UniWAVE: Unifying World as Video for Embodied Intelligence",
+        "summary": "World Action Models (WAMs) have emerged as a promising paradigm for embodied intelligence by leveraging video models to capture physical dynamics and guide robot behavior. However, the representation gap between video and robot actions often requires additional inverse dynamics models (IDMs) or action experts to translate generated videos into executable actions, leaving visual prediction and robot control loosely coupled. Recent approaches seek to bridge…",
+        "authors": [
+          "Yikun Miao",
+          "Hongrui Yin",
+          "Zhiming Liu",
+          "Teng Xi"
+        ],
+        "authorCount": 12,
+        "org": "KlingAI Research",
+        "upvotes": 0,
+        "comments": 1,
+        "publishedAt": "2026-12-07",
+        "poster": "/papers/2026-12-08/2612.11656.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.11656.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/6768862eca4d48a3b8dba5c9/XShB97RHC-T0aC8a6dO9u.mp4"
+        ],
+        "github": "https://github.com/joshmiao/UniWAVE",
+        "project": "https://joshmiao.github.io/UniWAVE/",
+        "keywords": [
+          "World Action Models (WAMs)",
+          "embodied intelligence",
+          "video models",
+          "inverse dynamics models (IDMs)",
+          "action experts",
+          "pixel space"
+        ],
+        "paperUrl": "https://huggingface.co/papers/2612.11656",
+        "arxivUrl": "https://arxiv.org/abs/2612.11656",
+        "posterWidth": 1200,
+        "posterHeight": 676
+      },
+      {
+        "id": "2612.10113",
+        "title": "SynOphsis: Unified Ophthalmic Image and Volume Generation Across Modalities and Dimensions",
+        "summary": "An ophthalmic examination records several 2D modalities, an OCT volume and the en-face image registered to it. Clinicians often read several of these images together. However, existing generative models handle one modality or dimensionality at a time, and none generates a volume together with its en-face image. We present SynOphsis, a unified ophthalmic generative model built on a joint token space for 2D images and 3D volumes. Shape-specific patch…",
+        "authors": [
+          "Yuekai Xu",
+          "Zixuan Liu",
+          "Aaron Honjaya",
+          "Yue Wu"
+        ],
+        "authorCount": 12,
+        "org": "University of Washington",
+        "upvotes": 0,
+        "comments": 2,
+        "publishedAt": "2026-12-06",
+        "poster": "/papers/2026-12-08/2612.10113.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.10113.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/64f800f08a4c5c401d77735e/eL833O2Uu68y1yFmCx7oy.mp4"
+        ],
+        "github": "https://github.com/ZucksLiu/SynOphsis",
+        "project": "https://zucksliu.github.io/SynOphsis-page/",
+        "keywords": [],
+        "paperUrl": "https://huggingface.co/papers/2612.10113",
+        "arxivUrl": "https://arxiv.org/abs/2612.10113",
+        "posterWidth": 1200,
+        "posterHeight": 676
+      },
+      {
+        "id": "2611.40749",
+        "title": "Code2RSI: Towards Recursive Self-Improvement for Real-to-Sim Code World Models",
+        "summary": "Generative models have shown promise in constructing interactive world. However, these worlds can appear visually plausible and exhibit desired outcomes without faithfully modeling the underlying physical interactions that produce them. This gap between visual plausibility and satisfaction of task requirements remains a challenge for reliable Real-to-Sim. We present Code2RSI, an agentic framework that structures world construction around task-specific…",
+        "authors": [
+          "Jingyu Hu",
+          "Haoxuan Cao",
+          "Zeyu Zhang",
+          "Mingju Gao"
+        ],
+        "authorCount": 5,
+        "org": null,
+        "upvotes": 0,
+        "comments": 2,
+        "publishedAt": "2026-11-30",
+        "poster": "/papers/2026-12-08/2611.40749.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2611.40749.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/67490ce454c3fac96231c3a8/yvbJ4xEmTzDvUapb0fSbT.mp4"
+        ],
+        "github": "https://github.com/AIGeeksGroup/Code2RSI",
+        "project": "https://aigeeksgroup.github.io/Code2RSI/",
+        "keywords": [
+          "generative models",
+          "Real-to-Sim",
+          "Code2RSI",
+          "agentic framework",
+          "task-specific agent harnesses",
+          "world programs"
+        ],
+        "paperUrl": "https://huggingface.co/papers/2611.40749",
+        "arxivUrl": "https://arxiv.org/abs/2611.40749",
+        "posterWidth": 1200,
+        "posterHeight": 766
+      },
+      {
+        "id": "2612.08803",
+        "title": "Fault Limits of Key-Bound Masked Publication for ML-DSA-44: Cross-ISA Counterexamples, Key Recovery, and a Hardened Release Decision",
+        "summary": "ML-DSA-44 implementations can write a candidate signature to a caller-visible buffer before local verification finishes. We compare direct publication, private staging and key-bound masked publication on emulated RV32IMC and Cortex-M3 binaries. A signature can pass public verification while its response is inconsistent with the signer's mask. Under predictable-seed faults in hedged signing, full recovery of the secret vector s_1 occurred in 800/800 trials…",
+        "authors": [
+          "Georgios Feretzakis",
+          "Alexandros Papaspyridis"
+        ],
+        "authorCount": 2,
+        "org": "securagen.ai P.C.",
+        "upvotes": 0,
+        "comments": 2,
+        "publishedAt": "2026-12-05",
+        "poster": "/papers/2026-12-08/2612.08803.jpg",
+        "fallbackPoster": "https://cdn-thumbnails.huggingface.co/social-thumbnails/papers/2612.08803.png",
+        "videos": [
+          "https://cdn-uploads.huggingface.co/production/uploads/6ae057f8e1ace3a999e98fa6/kdIopA64j5Tqi0JknJa31.mp4"
+        ],
+        "github": "https://github.com/securagenai/mldsa44-fault-limits-lean",
+        "project": "https://doi.org/10.5281/zenodo.24782398",
+        "keywords": [],
+        "paperUrl": "https://huggingface.co/papers/2612.08803",
+        "arxivUrl": "https://arxiv.org/abs/2612.08803",
         "posterWidth": 1200,
         "posterHeight": 676
       }
     ]
   },
   "earlier": [
+    {
+      "date": "2026-12-07",
+      "totalPapers": 54,
+      "videoPaperCount": 24,
+      "archive": [
+        {
+          "id": "2612.04464",
+          "title": "ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments",
+          "paperUrl": "https://huggingface.co/papers/2612.04464"
+        },
+        {
+          "id": "2612.07890",
+          "title": "CodeV: Taming Video Generation via Agentic Coding",
+          "paperUrl": "https://huggingface.co/papers/2612.07890"
+        },
+        {
+          "id": "2611.35062",
+          "title": "Toward Social World Models: Emergent Stories and Playable Cinematic Worlds",
+          "paperUrl": "https://huggingface.co/papers/2611.35062"
+        },
+        {
+          "id": "2612.07628",
+          "title": "PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game",
+          "paperUrl": "https://huggingface.co/papers/2612.07628"
+        },
+        {
+          "id": "2612.03822",
+          "title": "Inverse VFX: Recovering Executable Effect Trees from Text and Video",
+          "paperUrl": "https://huggingface.co/papers/2612.03822"
+        },
+        {
+          "id": "2612.05783",
+          "title": "The True Teacher Is Data: Matching Diffusion Rollouts to Data Distributions",
+          "paperUrl": "https://huggingface.co/papers/2612.05783"
+        },
+        {
+          "id": "2612.05000",
+          "title": "EasySwitch: Flexible Reference Switching for Long-Horizon Consistent Streaming Avatars",
+          "paperUrl": "https://huggingface.co/papers/2612.05000"
+        },
+        {
+          "id": "2612.04855",
+          "title": "BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation",
+          "paperUrl": "https://huggingface.co/papers/2612.04855"
+        }
+      ]
+    },
     {
       "date": "2026-12-06",
       "totalPapers": 0,
@@ -1149,53 +1603,6 @@
           "id": "2611.31184",
           "title": "On-Policy Codec Distillation for Efficient All-in-One Video Generation",
           "paperUrl": "https://huggingface.co/papers/2611.31184"
-        }
-      ]
-    },
-    {
-      "date": "2026-11-24",
-      "totalPapers": 73,
-      "videoPaperCount": 22,
-      "archive": [
-        {
-          "id": "2611.29897",
-          "title": "Motion Mamba 2.0: Autoregressive Diffusion Mamba for Long-Horizon Humanoid Control",
-          "paperUrl": "https://huggingface.co/papers/2611.29897"
-        },
-        {
-          "id": "2611.31201",
-          "title": "Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness",
-          "paperUrl": "https://huggingface.co/papers/2611.31201"
-        },
-        {
-          "id": "2611.30989",
-          "title": "WorldLeague: Benchmarking Physical Agency",
-          "paperUrl": "https://huggingface.co/papers/2611.30989"
-        },
-        {
-          "id": "2611.30013",
-          "title": "3AGameFactory-Motion: Agentic Rigging and Reliable Complex Motion Generation for Diverse 3D Assets",
-          "paperUrl": "https://huggingface.co/papers/2611.30013"
-        },
-        {
-          "id": "2611.30254",
-          "title": "Innata-0: A Native Embodied World System with Model-Agent Co-Design",
-          "paperUrl": "https://huggingface.co/papers/2611.30254"
-        },
-        {
-          "id": "2611.26389",
-          "title": "ViDecide: Teaching Video Diffusion Models to Reason and Plan Step by Step",
-          "paperUrl": "https://huggingface.co/papers/2611.26389"
-        },
-        {
-          "id": "2611.28202",
-          "title": "AutoPILOT: A Visual Agent Harness for Real-Time Gameplay",
-          "paperUrl": "https://huggingface.co/papers/2611.28202"
-        },
-        {
-          "id": "2611.30898",
-          "title": "World Models as Native Latent Action Models",
-          "paperUrl": "https://huggingface.co/papers/2611.30898"
         }
       ]
     }
