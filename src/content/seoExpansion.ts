@@ -1,4 +1,4 @@
-import { GAME_EVIDENCE, GAME_SOURCES } from './gamesStatusEvidence';
+import { GAME_TRACKER_EVIDENCE, GAME_SOURCES } from './gamesStatusEvidence';
 import { LOCAL_SOFTWARE } from './dlssChecker';
 import { w2Page } from './w2Expansion';
 
@@ -439,7 +439,7 @@ export function expansionPage(kind: ExpansionKind, locale: ExpansionLocale): Exp
     ] : [
       ['Is it true that DLSS 5 looks horrible?', 'There is no universal verdict: “looks horrible” is a visual judgment about a particular result. NVIDIA documents developer choices of model, structure, tone and where the effect is applied, plus an on/off toggle for players; those controls do not prove you will like the result. Compare the character and scene with the feature on and off; our independent style-conversion samples are not evidence of official runtime image quality. Source: NVIDIA DLSS 5 launch article below, “DLSS 5’s Artistic Controls For Game Developers”; checked 2026-10-26.'],
     ]) : [])],
-    ...(kind === 'games' ? { itemList: GAME_EVIDENCE.filter(row => row.state !== 'unconfirmed').map(row => ({ name: `${row.game} — ${row.state}`, url: GAME_SOURCES[row.sources[0]] })) } : {}),
+    ...(kind === 'games' ? { itemList: GAME_TRACKER_EVIDENCE.filter(row => row.state !== 'unconfirmed').map(row => ({ name: `${row.game} — ${row.state}`, url: GAME_SOURCES[row.sources[0]] })) } : {}),
     links: expansionLinks(kind, locale),
     sourceLinks: sourceLinks(kind),
   } as ExpansionPage;

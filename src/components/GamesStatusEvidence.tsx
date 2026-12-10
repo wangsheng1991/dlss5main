@@ -1,5 +1,5 @@
 import React from 'react';
-import { GAME_EVIDENCE, GAME_SOURCES, GAMES_CHECKED, GAME_RELEASES_REVIEWED, RELEASE_TIMELINE } from '../content/gamesStatusEvidence';
+import { GAME_EVIDENCE, GAME_TRACKER_EVIDENCE, GAME_SOURCES, GAMES_CHECKED, GAME_RELEASES_REVIEWED, RELEASE_TIMELINE } from '../content/gamesStatusEvidence';
 
 type Props = { kind: string; locale: 'en' | 'zh' };
 /** Game detail pages that exist in Chinese too; every other title is English-only. */
@@ -16,7 +16,7 @@ export default function GamesStatusEvidence({ kind, locale }: Props) {
     <div className="mt-5 overflow-x-auto">
       {kind === 'games' ? <table className="w-full min-w-[760px] text-left" data-games-tracker>
         <thead><tr>{(zh ? ['游戏', '状态', '来源日期', '条件与证据边界', '来源', '核对日'] : ['Game', 'Status', 'Evidence date', 'Conditions and evidence limits', 'Sources', 'Checked']).map(h => <th key={h} className="p-3 text-primary">{h}</th>)}</tr></thead>
-        <tbody>{GAME_EVIDENCE.map(row => <tr key={row.game} className="border-t border-outline-variant/20" data-game-state={row.state}>
+        <tbody>{(kind === 'games' ? GAME_TRACKER_EVIDENCE : GAME_EVIDENCE).map(row => <tr key={row.game} className="border-t border-outline-variant/20" data-game-state={row.state}>
           <th scope="row" className="p-3 text-white">{row.path ? <a className="text-primary underline" href={gameHref(row.path)}>{row.game}</a> : row.game}</th>
           <td className="p-3">{labels[row.state]}</td><td className="p-3">{row.evidenceDate}</td><td className="p-3">{row.detail[locale]}</td>
           <td className="p-3">{row.sources.map(key => <div key={key}>{sourceLink(key)}</div>)}</td><td className="p-3">{row.checked || GAMES_CHECKED}</td>
