@@ -1,6 +1,7 @@
 export const GAMES_CHECKED = '2026-10-31';
 export const GAME_RELEASES_REVIEWED = '2026-11-21';
 export const GAME_SOURCES = {
+  november23: 'https://www.nvidia.com/en-in/geforce/news/warhammer-40000-dawn-of-war-4-geforce-rtx-spark-game-ready-driver/',
   november5: 'https://www.nvidia.com/en-us/geforce/news/hogwarts-legacy-war-thunder-dlss-5-3d-guided-neural-rendering/',
   november12: 'https://www.nvidia.com/en-us/geforce/news/war-thunder-dlss-5-3d-guided-neural-rendering-out-now/',
   october: 'https://www.nvidia.com/en-us/geforce/news/dlss-5-faster-ai-model-hogwarts-legacy-rtx-spark-laptops/',
@@ -30,9 +31,9 @@ export const GAME_EVIDENCE: EvidenceRow[] = [
     en: 'NVIDIA’s November 12 article states that the Eagle’s Shadow update has gone live with DLSS 5 for GeForce RTX 50 Series and RTX Spark systems. The game update is required; no universal installer or support on other local GPUs is implied.',
     zh: 'NVIDIA 11 月 12 日正文确认 Eagle’s Shadow 更新已上线，并为 GeForce RTX 50 系列与 RTX Spark 系统加入 DLSS 5。需要相应游戏更新，不代表存在通用安装器或支持其他本地显卡。',
   } },
-  { game: 'Where Winds Meet', state: 'announced', evidenceDate: '2026-11-12', checked: GAME_RELEASES_REVIEWED, path: '/games/where-winds-meet', sources: ['november12', 'november5'], detail: {
-    en: 'NVIDIA’s November 12 article schedules DLSS 5 for November 23. As of this November 21 review, this remains a future announced date, not a verified release. The shared article scope names GeForce RTX 50 Series and RTX Spark systems; game-specific settings must be checked after the update.',
-    zh: 'NVIDIA 11 月 12 日正文将 DLSS 5 更新安排在 11 月 23 日。此次 11 月 21 日核对时仍是未来计划，不写成已上线。该文共同范围点名 GeForce RTX 50 系列与 RTX Spark 系统；游戏具体设置需在更新后再核对。',
+  { game: 'Where Winds Meet', state: 'launched', evidenceDate: '2026-11-23', checked: '2026-12-10', path: '/games/where-winds-meet', sources: ['november23', 'november12'], detail: {
+    en: 'NVIDIA’s November 23 driver article states that DLSS 5 with 3D-Guided Neural Rendering has been introduced in Where Winds Meet for GeForce RTX 50 Series and RTX Spark systems. This supersedes the earlier scheduled date; it is vendor release evidence, not our hardware test.',
+    zh: 'NVIDIA 11 月 23 日驱动文章确认 Where Winds Meet 已加入带 3D 引导神经渲染的 DLSS 5，点名 GeForce RTX 50 系列与 RTX Spark 系统。这取代此前的计划日期；属于厂商发布证据，不是本站硬件实测。',
   } },
   ...['AION 2', 'Assassin’s Creed Shadows', 'Black State', 'CINDER CITY', 'Delta Force', 'Justice', 'NARAKA: BLADEPOINT', 'NTE: Neverness to Everness', 'Phantom Blade Zero', 'Resident Evil Requiem', 'Sea of Remnants', 'Starfield', 'The Elder Scrolls IV: Oblivion Remastered'].map(game => ({game, state: 'announced' as const, evidenceDate: '2026-03-16', detail: announced, sources: ['march', 'october'] as (keyof typeof GAME_SOURCES)[]})),
   ...['Honkai: Star Rail', 'Marvel Rivals'].map(game => ({game, state: 'unconfirmed' as const, evidenceDate: '2026-10-13', sources: ['october'] as (keyof typeof GAME_SOURCES)[], detail: {

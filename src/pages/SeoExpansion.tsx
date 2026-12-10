@@ -1,4 +1,5 @@
-import { GAME_RELEASES_REVIEWED } from '../content/gamesStatusEvidence';
+import AiGamesDirectory from '../components/AiGamesDirectory';
+import { AI_GAMES_REVIEWED, aiGamesSchema } from '../content/aiGamesDirectory';
 import PhoneStyleExample from '../components/PhoneStyleExample';
 import GamesStatusEvidence from '../components/GamesStatusEvidence';
 import { CheckedComparison, isCheckedComparison } from '../components/SearchEvidence';
@@ -15,6 +16,7 @@ export default function SeoExpansion({ kind, locale = 'en' }: Props) {
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
+      ...(kind === 'games' ? aiGamesSchema(locale) : []),
       {
         '@type': 'WebPage',
         '@id': `https://www.dlss5nvidia.com${page.path}#webpage`,
@@ -36,7 +38,7 @@ export default function SeoExpansion({ kind, locale = 'en' }: Props) {
         '@id': `https://www.dlss5nvidia.com${page.path}#article`,
         headline: page.heading,
         description: page.description,
-        dateModified: kind === 'games' ? GAME_RELEASES_REVIEWED : kind === 'status' ? '2026-10-26' : isCheckedComparison(page.path) ? '2026-10-23' : '2026-10-11',
+        dateModified: kind === 'games' ? AI_GAMES_REVIEWED : kind === 'status' ? '2026-10-26' : isCheckedComparison(page.path) ? '2026-10-23' : '2026-10-11',
         inLanguage: isZh ? 'zh-CN' : 'en-US',
         mainEntityOfPage: `https://www.dlss5nvidia.com${page.path}`,
         author: { '@type': 'Organization', name: 'DLSS5NVIDIA' },
@@ -81,7 +83,9 @@ export default function SeoExpansion({ kind, locale = 'en' }: Props) {
       </header>
       {kind === 'dlss-5-apk' && <PhoneStyleExample chinese={isZh} surface="apk_phone_example" />}
       <CheckedComparison path={page.path} existingFaq={page.faq} />
+      {kind === 'games' && <nav className="mt-6 flex flex-wrap gap-5 text-primary" aria-label={isZh ? '游戏页分区' : 'Games page sections'}><a href="#games-status-evidence-heading" className="underline">{isZh ? 'DLSS 5 支持追踪' : 'DLSS 5 support tracker'}</a><a href="#ai-games" className="underline">{isZh ? 'AI 可交互游戏与工具 · 新增' : 'AI playable worlds & tools · new'}</a></nav>}
       <GamesStatusEvidence kind={kind} locale={locale} />
+      {kind === 'games' && <AiGamesDirectory locale={locale} />}
 
       <section className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4" aria-label={isZh ? '关键事实' : 'Key facts'}>
         {page.facts.map(([label, value]) => (
