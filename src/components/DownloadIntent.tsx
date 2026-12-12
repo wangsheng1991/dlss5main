@@ -10,11 +10,9 @@ const officialDownloads = [
   {url: app, name: 'DLSS 4.5 Super Resolution', en: 'Official release notes for that update.', zh: '该更新的官方发布说明。'},
   {url: developer, name: 'NVIDIA Developer — DLSS', en: 'Developer integration resources, not a consumer installer.', zh: '开发者集成资源，不是消费端安装包。'},
 ];
-const communityDownloads = [
-  {url: 'https://github.com/Merserk/dlss5-visual-enhancer', name: 'dlss5-visual-enhancer', en: 'A third-party GitHub repository.', zh: '第三方 GitHub 仓库。'},
-  {url: 'https://sourceforge.net/projects/dlss-5-swapper.mirror/', name: 'SourceForge — dlss-5-swapper', en: 'A third-party mirror page on SourceForge.', zh: 'SourceForge 上的第三方镜像页。'},
-  {url: 'https://dlss-5-swapper.en.uptodown.com/windows', name: 'uptodown — DLSS 5 Swapper', en: 'A third-party distribution page on uptodown.', zh: 'uptodown 上的第三方分发页。'},
-  {url: 'https://www.nexusmods.com/site/mods/2228', name: 'Nexus Modding Tools', en: 'A third-party modding-tool page on Nexus Mods.', zh: 'Nexus Mods 上的第三方模组工具页面。'},
+const communityNotes = [
+  { name: 'Third-party DLSS swapper mirrors (SourceForge / uptodown)', zhName: '第三方 DLSS 替换工具镜像页（SourceForge / uptodown 等）', en: 'Unverified third-party mirrors and installers exist on external download sites. We have not tested or audited them and do not link to them.', zh: '外部下载站存在未经本站测试或审计的第三方替换工具与镜像页，本站不提供其下载链接。' },
+  { name: 'Third-party GitHub / Nexus Mods projects', zhName: '第三方 GitHub / Nexus Mods 模组与管理器', en: 'Community-maintained managers and modding tools are independent projects; inspect source code, hashes and game anti-cheat rules directly before running any executable.', zh: '社区维护的管理器与模组属于独立第三方项目；运行任何外部可执行文件前，请自行核对源码、校验值与游戏反作弊规则。' },
 ];
 const dlss5Release = 'https://www.nvidia.com/en-us/geforce/news/nba-2k27-dlss-5-3d-guided-neural-rendering-geforce-game-ready-driver/';
 const questions = ['Can I download DLSS 5?', 'How do I install DLSS 5?', 'Is DLSS 5 available?'];
@@ -69,17 +67,17 @@ export default function DownloadIntent({ chinese = false }: { chinese?: boolean 
       <ul className="mt-4 space-y-4">{officialDownloads.map(item => <li key={item.url}><a className="text-primary underline" href={item.url} target="_blank" rel="noopener noreferrer">{item.name}</a><p className="text-sm break-all">{item.url}</p><p>{chinese ? item.zh : item.en}</p></li>)}</ul>
     </section>
     <section data-community-directory aria-labelledby="community-downloads-heading">
-      <h2 id="community-downloads-heading" className="text-2xl font-bold text-white">{chinese ? '社区工具在哪下' : 'Where to find community tools'}</h2>
-      <ul className="mt-4 space-y-4">{communityDownloads.map(item => <li key={item.url}><a className="text-primary underline" href={item.url} target="_blank" rel="noopener noreferrer nofollow">{item.name}</a><p>{chinese ? item.zh : item.en}</p><p>{chinese ? '第三方 / 非本站提供 / 未经验证：我们没测过该工具。' : 'Third-party / not provided by us / unverified: we have not tested this tool.'}</p></li>)}</ul>
+      <h2 id="community-downloads-heading" className="text-2xl font-bold text-white">{chinese ? '关于第三方替换工具与镜像页' : 'About third-party swappers and mirror sites'}</h2>
+      <ul className="mt-4 space-y-4">{communityNotes.map(item => <li key={item.name}><p className="font-semibold text-white">{chinese ? item.zhName : item.name}</p><p className="mt-1">{chinese ? item.zh : item.en}</p></li>)}</ul>
       <p className="mt-4">{chinese ? '通用风险提示：第三方下载可能含捆绑内容或触发游戏反作弊，请自行判断。' : 'General risk notice: third-party downloads may include bundled content or trigger game anti-cheat systems; use your own judgment.'}</p>
-      <p className="mt-3">{chinese ? '出于许可与安全原因，本站只提供目录外链，不托管、不镜像、不重新分发任何第三方二进制或 NVIDIA DLL，也不对工具可用性、安全性背书。' : 'For licensing and safety reasons, this directory only links out: we do not host, mirror or redistribute any third-party binaries or NVIDIA DLLs, or endorse their functionality or safety.'}</p>
+      <p className="mt-3">{chinese ? '出于许可与安全原因，本站不托管、不镜像、不重新分发也不外链任何未经核验的第三方二进制或 NVIDIA DLL。本站只直接提供自研开源的 DLSS5 Enhance 预览版（见上方校验信息）以及 NVIDIA 官方说明链接。' : 'For licensing and safety reasons, we do not host, mirror, redistribute or link out to unverified third-party binaries or NVIDIA DLLs. This page only links to our own open-source DLSS5 Enhance preview (with SHA-256 hashes above) and official NVIDIA documentation.'}</p>
     </section>
     <section aria-labelledby="download-facts-heading">
       <h2 id="download-facts-heading" className="text-2xl font-bold text-white">{chinese ? '人们实际在下什么' : 'What people are actually downloading'}</h2>
       <div className="mt-4 overflow-x-auto"><table className="w-full text-left"><thead><tr><th>{chinese ? '项目' : 'Item'}</th><th>{chinese ? '事实与边界' : 'Facts and limits'}</th></tr></thead><tbody>
         <tr><th>NVIDIA App</th><td>{chinese ? 'NVIDIA 官方应用；已核对的发布说明提供 DLSS 4.5 Super Resolution 更新途径。' : 'NVIDIA’s official app; the checked release documents the DLSS 4.5 Super Resolution update path.'} <a href={app} className="text-primary underline">{chinese ? '官方来源' : 'Official source'}</a></td></tr>
         <tr><th>{chinese ? '游戏内 DLSS 更新' : 'In-game DLSS updates'}</th><td>{chinese ? '支持与更新可随游戏补丁提供，具体版本以该游戏更新说明为准；不是通用安装程序。' : 'Support and updates can arrive through game patches; consult that game’s release notes for the version, rather than treating them as a universal installer.'} <a href={app} className="text-primary underline">{chinese ? 'NVIDIA 游戏更新实例' : 'NVIDIA game-update example'}</a></td></tr>
-        <tr><th>{chinese ? '第三方 dlss-5-swapper 镜像' : 'Third-party dlss-5-swapper mirrors'}</th><td>{chinese ? 'SourceForge 与 uptodown 存在这类镜像页面。本站不提供、不验证这类第三方注入工具；不推荐、不背书，不提供二进制文件或安装步骤；目录外链见上方。' : 'Such mirror pages exist on SourceForge and uptodown. We do not provide or verify these third-party injection tools; we do not recommend or endorse them, or provide binaries or installation steps; directory links appear above.'}</td></tr>
+        <tr><th>{chinese ? '第三方 dlss-5-swapper 镜像' : 'Third-party dlss-5-swapper mirrors'}</th><td>{chinese ? '外部下载站存在这类镜像页面。本站不提供、不验证也不外链这类第三方注入工具；不推荐、不背书，不提供二进制文件或安装步骤。' : 'Such mirror pages exist on external download sites. We do not provide, verify or link to these third-party injection tools; we do not recommend or endorse them, or provide binaries or installation steps.'}</td></tr>
       </tbody></table></div>
       <p className="mt-3 text-sm">Last checked: <time dateTime="2026-10-23">2026-10-23</time>{chinese ? '（最后核对）' : ''}</p>
     </section>

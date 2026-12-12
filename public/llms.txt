@@ -27,8 +27,6 @@ DLSS 5 NVIDIA is an independent browser-based DLSS 5-style effect converter. Use
 - Enterprise: https://www.dlss5nvidia.com/enterprise
 - AI image tools compared (runnable samples, 20 source-linked reference pairs, four review checks and a measured workflow snapshot): https://www.dlss5nvidia.com/comparisons
 - Before-and-after evidence (independent image pairs, dimensions, run records, limits and two six-second reference videos): https://www.dlss5nvidia.com/before-after
-- Reddit comparison gallery (20 official reference pairs plus independent tests): https://www.dlss5nvidia.com/marketing/reddit/dlss5-reddit-comparisons.html
-- DLSS5 Studio measured Reddit kit (nine cases, sources and licensing): https://www.dlss5nvidia.com/marketing/reddit/dlss5-studio-kit.html
 - DLSS5 Studio 下载指南（中文）：https://www.dlss5nvidia.com/zh/download
 
 ## Game character style references
@@ -86,7 +84,6 @@ AI tools for upscaling, restoration, portraits, virtual try-on, interior renders
 - Virtual Try-On: https://www.dlss5nvidia.com/virtual-try-on
 - Try-on references (person photo, pose, garment) and the free MIT pose/outfit library they come from: https://www.dlss5nvidia.com/ai-try-on-reference-library
 - Every example picture on the site, grouped and linked to its tool: https://www.dlss5nvidia.com/gallery
-- Papers with a demo video, rebuilt from Hugging Face's daily list every day: https://www.dlss5nvidia.com/ai-papers-with-video
 - Interior Design Render: https://www.dlss5nvidia.com/interior-design
 - Portrait Retouch: https://www.dlss5nvidia.com/portrait-retouch
 - Virtual Makeup: https://www.dlss5nvidia.com/virtual-makeup

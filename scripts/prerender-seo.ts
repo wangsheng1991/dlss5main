@@ -1645,6 +1645,7 @@ function renderVideoPapers(locale: 'en' | 'zh'): string {
     title: copy.title,
     description: copy.description,
     canonicalPath: videoPapersPath(locale),
+    noindex: true,
     language: copy.language,
     keywords: [...copy.keywords],
     structuredData: videoPapersSchema(locale, BASE_URL),

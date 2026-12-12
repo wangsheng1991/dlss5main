@@ -28,3 +28,18 @@
    - Moved `<DownloadClientEntry>` ahead of `<DownloadApkAnswer>` on both `/download` and `/zh/download` so desktop visitors and crawlers reach the real installer and install guide before Android APK disclaimers.
 4. **`src/content/studioPage.ts`**
    - Sharpened `/download` and `/zh/download` `meta.title` and `meta.desc` truthfully to match desktop download/install intent without altering `H1`, `canonical`, `hreflang`, or `req.*` strings tested by `dlss-checker.test.ts`.
+
+
+## Spam Update Site-Quality Remediation (Added 2026-12-12)
+
+Following the 2026-12-08–2026-12-09 Google Spam Update and 2026-12-09 Google organic drop (`-53.0%` in GA4 while `cn.bing.com` rose `+16.6%`), removed three concrete sitewide spam/trust risks without breaking any URL (all routes continue returning HTTP 200):
+
+1. **De-indexed automated daily scraped Hugging Face paper digests (`/ai-papers-with-video`, `/zh/ai-papers-with-video`)**:
+   - Added `robots="noindex,nofollow"` in `src/pages/VideoPapers.tsx` and `noindex: true` in `scripts/prerender-seo.ts` (`renderVideoPapers`).
+   - Removed both URLs from `public/sitemap.xml` and `public/llms.txt`.
+   - Removed the sitewide Footer link in `src/components/Footer.tsx` and internal cross-links in `src/content/galleryPage.ts` and `src/content/tryOnReferences.ts`.
+   - Operational follow-up: pause any external daily automation that runs `scripts/fetch-hf-video-papers.mjs` + `indexnow.mjs --url` so it stops pushing scraped paper digests daily.
+2. **De-indexed internal Reddit posting-kit HTML files (`/marketing/reddit/dlss5-reddit-comparisons.html`, `/marketing/reddit/dlss5-studio-kit.html`)**:
+   - Changed `<meta name="robots">` from `index,follow` to `noindex,nofollow` in both files and removed both from `public/sitemap.xml` and `public/llms.txt`.
+3. **Removed clickable outbound links to unverified third-party swapper/mirror downloads on `/download` & `/zh/download`**:
+   - Replaced clickable links to `sourceforge.net/projects/dlss-5-swapper.mirror/`, `dlss-5-swapper.en.uptodown.com/windows`, `nexusmods.com/site/mods/2228`, and `github.com/Merserk/dlss5-visual-enhancer` in `src/components/DownloadIntent.tsx` with plain-text factual safety notices, retaining official NVIDIA links and our own open-source `DLSS5 Enhance` preview.

@@ -17,6 +17,7 @@ export default function VideoPapers({ locale }: { locale: VideoPapersLocale }) {
         description={copy.description}
         keywords={[...copy.keywords]}
         canonical={videoPapersPath(locale)}
+        robots="noindex,nofollow"
         language={copy.language}
         alternates={[
           { hrefLang: 'en', href: `${SITE_URL}${VIDEO_PAPERS_PAGE.path}` },
