@@ -1213,7 +1213,7 @@ for (const locale of ['en', 'zh'] as const) {
 for (const page of GAME_COVERAGE_PAGES) {
   if (checkerSitemap.split(`<loc>${DEFAULT_SITE_URL}${page.path}</loc>`).length !== 2) throw new Error(`Game coverage sitemap entry missing or duplicated: ${page.path}`);
   writeRoute(page.path, withRoot(withHead(TEMPLATE, {
-    title: page.title, description: GAME_DETAIL_EVIDENCE[page.slug].detail.en, canonicalPath: page.path,
+    title: page.title, description: page.description ?? GAME_DETAIL_EVIDENCE[page.slug].detail.en, canonicalPath: page.path,
     language: 'en-US', keywords: [page.keyword], structuredData: gameCoverageSchema(page),
   }), renderToStaticMarkup(createElement(GameCoverageContent, {page}))));
 }
@@ -1221,7 +1221,7 @@ for (const page of GAME_COVERAGE_PAGES) {
 for (const page of CHECKER_PAGES) {
   if (checkerSitemap.split(`<loc>${DEFAULT_SITE_URL}${page.path}</loc>`).length !== 2) throw new Error(`Checker sitemap entry missing or duplicated: ${page.path}`);
   writeRoute(page.path, withRoot(withHead(TEMPLATE, {
-    title: `${page.heading} | DLSS5NVIDIA`, description: page.intro, canonicalPath: page.path,
+    title: page.title, description: page.description, canonicalPath: page.path,
     language: 'en-US', keywords: [page.keyword], structuredData: checkerSchema(page),
   }), renderToStaticMarkup(createElement(DlssCheckerContent, {page}))));
 }

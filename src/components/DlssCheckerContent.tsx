@@ -29,6 +29,25 @@ export function DlssCheckerContent({page}: {page: CheckerPage}) {
     <p className="mt-4 text-zinc-300 max-w-3xl">{page.intro}</p>
     <p className="mt-3 text-sm text-zinc-400">Last checked: {GPU_CHECKED}. Desktop model rows; a laptop, Ti, SUPER or other unlisted variant is not silently matched to a base desktop card.</p>
     <p className="mt-3 text-sm text-zinc-400">Machine-readable version of this table, one official source and checked date per row: <a className={link} href="https://github.com/wangsheng1991/dlss5-compatibility-data" rel="noopener noreferrer">DLSS 5 GPU compatibility dataset</a> (JSON/CSV, CC BY 4.0). Unknown stays unknown there too.</p>
+
+    <section data-checker-quick-verdict className="mt-7 grid gap-4 md:grid-cols-2 rounded-2xl border border-primary/30 bg-primary/[0.05] p-5" aria-label="Quick compatibility verdict">
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-widest text-primary">In-game NVIDIA DLSS 5</p>
+        <p className="mt-2 text-sm leading-relaxed text-zinc-200">{page.quickVerdict.inGame}</p>
+        <p className="mt-3 text-xs text-zinc-400">
+          <a className={link} href="/games">See all 4 confirmed launched games →</a>
+        </p>
+      </div>
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-widest text-nvidia-green">Independent style conversion &amp; Studio</p>
+        <p className="mt-2 text-sm leading-relaxed text-zinc-200">{page.quickVerdict.ours}</p>
+        <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-xs">
+          <a className={link} href="/dashboard?tool=game-character-style&sample=characterStyle">Try online character style conversion →</a>
+          <a className={link} href="#detect-heading">Jump to browser GPU detector ↓</a>
+        </p>
+      </div>
+    </section>
+
     <nav aria-label="GPU evidence pages" className="mt-5 flex flex-wrap gap-4">{CHECKER_PAGES.filter(p=>p.path!==page.path).map(p=><a key={p.path} className={link} href={p.path}>{p.heading}</a>)}</nav>
     <section className="mt-10" aria-labelledby="gpu-table-heading">
       <h2 id="gpu-table-heading" className="text-2xl font-bold text-white">Model × feature: official game technology</h2>

@@ -5,5 +5,5 @@ import { CHECKER_PAGES, checkerSchema } from '../content/dlssChecker';
 
 export default function DlssChecker({slug=''}: {slug?:string}) {
   const page=CHECKER_PAGES.find(p=>p.slug===slug)!;
-  return <><SEO title={`${page.heading} | DLSS5NVIDIA`} description={page.intro} canonical={page.path} keywords={[page.keyword]} language="en-US" structuredData={checkerSchema(page)} /><DlssCheckerContent page={page}/></>;
+  return <><SEO title={page.title} description={page.description} canonical={page.path} keywords={[page.keyword]} language="en-US" structuredData={checkerSchema(page)} /><DlssCheckerContent page={page}/></>;
 }

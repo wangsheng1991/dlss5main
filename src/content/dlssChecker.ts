@@ -74,14 +74,17 @@ export type GpuEntry = {
 
 export type GpuFeature = 'neural' | 'superResolution' | 'frameGeneration' | 'multiFrameGeneration';
 export type FeatureEvidence = { status: GpuStatus; note: string; sources: SourceRef[]; lastVerified: string };
-export const GPU_CHECKED = '2026-10-26';
+export const GPU_CHECKED = '2026-12-12';
 export const GPU_FEATURE_LABELS: Record<GpuFeature, string> = { neural: 'DLSS 5 neural rendering', superResolution: 'Super Resolution', frameGeneration: 'Frame Generation', multiFrameGeneration: 'Multi Frame Generation' };
 export const GPU_SOURCES = {
-  hardware: {label: 'NVIDIA supported hardware table', url: 'https://www.nvidia.com/en-us/geforce/technologies/dlss/', checkedAt: GPU_CHECKED},
-  faq: {label: 'NVIDIA staff FAQ: RTX 40 future plan', url: 'https://www.nvidia.com/en-us/geforce/forums/nvidia-app/129/583738/dlss-5-faq-932026/', checkedAt: GPU_CHECKED},
-  october: {label: 'NVIDIA October announcement: RTX Spark laptop scope', url: 'https://www.nvidia.com/en-us/geforce/news/dlss-5-faster-ai-model-hogwarts-legacy-rtx-spark-laptops/', checkedAt: GPU_CHECKED},
-  launch: {label: 'NVIDIA launch scope: NBA 2K27', url: 'https://www.nvidia.com/en-us/geforce/news/dlss-5-3d-guided-neural-rendering/', checkedAt: GPU_CHECKED},
-  cloud: {label: 'NVIDIA GeForce NOW system requirements', url: 'https://www.nvidia.com/en-us/geforce-now/system-reqs/', checkedAt: GPU_CHECKED},
+  hardware: {label: 'NVIDIA supported hardware table', url: 'https://www.nvidia.com/en-us/geforce/technologies/dlss/', checkedAt: '2026-10-26'},
+  faq: {label: 'NVIDIA staff FAQ: RTX 40 future plan', url: 'https://www.nvidia.com/en-us/geforce/forums/nvidia-app/129/583738/dlss-5-faq-932026/', checkedAt: '2026-10-26'},
+  october: {label: 'NVIDIA October announcement: RTX Spark laptop scope', url: 'https://www.nvidia.com/en-us/geforce/news/dlss-5-faster-ai-model-hogwarts-legacy-rtx-spark-laptops/', checkedAt: '2026-10-26'},
+  launch: {label: 'NVIDIA launch scope: NBA 2K27', url: 'https://www.nvidia.com/en-us/geforce/news/dlss-5-3d-guided-neural-rendering/', checkedAt: '2026-10-26'},
+  hogwarts: {label: 'NVIDIA Nov 5 update: Hogwarts Legacy DLSS 5', url: 'https://www.nvidia.com/en-us/geforce/news/hogwarts-legacy-war-thunder-dlss-5-3d-guided-neural-rendering/', checkedAt: '2026-11-21'},
+  warThunder: {label: 'NVIDIA Nov 12 update: War Thunder DLSS 5', url: 'https://www.nvidia.com/en-us/geforce/news/war-thunder-dlss-5-3d-guided-neural-rendering-out-now/', checkedAt: '2026-11-21'},
+  whereWindsMeet: {label: 'NVIDIA Nov 23 driver post: Where Winds Meet DLSS 5', url: 'https://www.nvidia.com/en-in/geforce/news/warhammer-40000-dawn-of-war-4-geforce-rtx-spark-game-ready-driver/', checkedAt: '2026-12-10'},
+  cloud: {label: 'NVIDIA GeForce NOW system requirements', url: 'https://www.nvidia.com/en-us/geforce-now/system-reqs/', checkedAt: '2026-10-26'},
 } satisfies Record<string, SourceRef>;
 
 export type GameEntry = {
@@ -153,9 +156,9 @@ const outside = 'Not in the current published hardware range. This is not a clai
 const unknownFeature = () => feature('unknown', 'The reviewed NVIDIA table does not establish model-level support here; no unsupported verdict is inferred from omission.');
 function nvidiaCard(model: string, series: '50' | '40' | '30' | '20'): GpuEntry {
   const neural = series === '50'
-    ? feature('confirmed', 'NVIDIA names all RTX 50 Series GPUs; the checked launch game is NBA 2K27. A compatible GPU alone does not enable every game.', [GPU_SOURCES.hardware, GPU_SOURCES.launch])
+    ? feature('confirmed', 'NVIDIA names all RTX 50 Series GPUs across four vendor-confirmed games (NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet). A compatible GPU alone does not enable every game.', [GPU_SOURCES.hardware, GPU_SOURCES.launch, GPU_SOURCES.hogwarts, GPU_SOURCES.warThunder, GPU_SOURCES.whereWindsMeet])
     : series === '40'
-      ? feature('planned', 'NVIDIA staff plan to work on RTX 40 support after RTX 50 tuning. No release date is promised; the current hardware table still shows a dash.', [GPU_SOURCES.faq, GPU_SOURCES.hardware])
+      ? feature('planned', 'NVIDIA staff plan to work on RTX 40 support after RTX 50 tuning. No release date is promised; the reviewed hardware table still shows a dash for neural rendering.', [GPU_SOURCES.faq, GPU_SOURCES.hardware])
       : feature('unsupported', outside);
   return {
     slug: `rtx-${model.toLowerCase().replaceAll(' ', '-')}`, vendor: 'nvidia', name: `GeForce RTX ${model}`,
@@ -250,13 +253,79 @@ export function gpuEntryBySlug(slug: string): GpuEntry | undefined {
   return GPU_ENTRIES.find((entry) => entry.slug === slug);
 }
 
-export type CheckerPage = { slug: string; path: string; keyword: string; heading: string; intro: string; cards: GpuEntry[]; faqs: {question: string; answer: string}[] };
+export type CheckerPage = {
+  slug: string;
+  path: string;
+  keyword: string;
+  title: string;
+  description: string;
+  heading: string;
+  intro: string;
+  quickVerdict: { inGame: string; ours: string };
+  cards: GpuEntry[];
+  faqs: { question: string; answer: string }[];
+};
 const familySpecs = [
-  ['rtx-50', 'dlss 5 rtx 50 series', 'DLSS 5 on RTX 50 Series', 'RTX 50 is in NVIDIA’s published neural-rendering range. Check the game separately; Studio eligibility below is an independent product question.'],
-  ['rtx-40', 'dlss 5 rtx 40 series', 'DLSS 5 on RTX 40 Series', 'RTX 40 neural rendering is a future plan, not current support. Super Resolution and Frame Generation have their own published hardware scope.'],
-  ['rtx-30', 'will DLSS 5 work on older GPUs RTX 30', 'Will DLSS 5 work on older GPUs? RTX 30', 'RTX 30 is outside the current neural-rendering hardware table, while Super Resolution is listed. Our Studio minimum is a separate requirement.'],
-  ['rtx-20', 'will DLSS 5 work on older GPUs RTX 20', 'Will DLSS 5 work on older GPUs? RTX 20', 'RTX 20 is outside the current neural-rendering hardware table. Super Resolution support does not imply neural rendering, Frame Generation or MFG support.'],
-  ['amd', 'dlss 5 on AMD', 'DLSS 5 on AMD: local, cloud and demos', 'The reviewed NVIDIA sources do not confirm native DLSS 5 on these AMD models. Cloud streaming and third-party demonstrations do not establish local GPU support.'],
+  [
+    'rtx-50',
+    'dlss 5 rtx 50 series',
+    'DLSS 5 on RTX 50 Series (5090–5060): Supported Games & Features',
+    'GeForce RTX 50 Series (5090, 5080, 5070 Ti, 5070, 5060) is NVIDIA’s confirmed DLSS 5 neural rendering range across 4 launched games. Check features and sources.',
+    'DLSS 5 on RTX 50 Series',
+    'RTX 50 is in NVIDIA’s published neural-rendering range across four confirmed titles (NBA 2K27, Hogwarts Legacy, War Thunder and Where Winds Meet). Check each game separately; Studio eligibility below is an independent product question.',
+    {
+      inGame: 'Confirmed by NVIDIA for RTX 5090, 5080, 5070 Ti, 5070 and 5060 in games that integrate DLSS 5 (NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet).',
+      ours: 'Qualifies for our independent DLSS5 Studio local Windows workflow (inferred from our RTX 20+ minimum) plus the online game-character style converter.',
+    },
+  ],
+  [
+    'rtx-40',
+    'dlss 5 rtx 40 series',
+    'Does DLSS 5 Work on RTX 40 Series? (4090/4080/4070/4060 Status)',
+    'RTX 40 Series (4090/4080/4070/4060) DLSS 5 status: planned by NVIDIA with no release date yet. Check dated sources, Frame Gen support, and Studio alternatives.',
+    'Does DLSS 5 work on RTX 40 Series?',
+    'In games, NVIDIA’s DLSS 5 neural rendering is a future plan for RTX 40 Series (4090, 4080, 4070, 4060) with no promised release date yet — while DLSS Super Resolution and Frame Generation remain in NVIDIA’s supported range. Our independent DLSS5 Studio workflow has a measured RTX 4090 record below.',
+    {
+      inGame: 'Not yet live for RTX 40 Series. NVIDIA staff state they plan to work on RTX 40 support after RTX 50 tuning, with no release date; DLSS Super Resolution and Frame Generation remain listed.',
+      ours: 'RTX 4090 has a real measured Studio batch run on file (720p → 1440p in 87.4 s); RTX 4080/4070/4060 meet our RTX 20+ minimum, and online game-character style conversion works in any browser today.',
+    },
+  ],
+  [
+    'rtx-30',
+    'will DLSS 5 work on older GPUs RTX 30',
+    'Does DLSS 5 Work on RTX 30 Series (3090/3080/3070/3060)?',
+    'RTX 30 Series is outside NVIDIA’s current DLSS 5 neural rendering table while supporting DLSS Super Resolution. Check dated sources and online/Studio options.',
+    'Will DLSS 5 work on older GPUs? RTX 30 Series',
+    'RTX 30 Series (3090, 3080, 3070, 3060) is outside NVIDIA’s current neural-rendering hardware table, while DLSS Super Resolution is listed. Our independent browser style converter and Studio minimum are separate paths.',
+    {
+      inGame: 'Outside NVIDIA’s current published DLSS 5 neural-rendering range; DLSS Super Resolution remains supported where games implement it.',
+      ours: 'Meets our published RTX 20-series-or-newer GPU minimum for local DLSS5 Studio requests, and works with our cloud/browser workflows today.',
+    },
+  ],
+  [
+    'rtx-20',
+    'will DLSS 5 work on older GPUs RTX 20',
+    'Does DLSS 5 Work on RTX 20 Series (2080/2060)? Status & Options',
+    'RTX 20 Series supports DLSS Super Resolution but is outside NVIDIA’s published DLSS 5 neural rendering range. Read dated sources and independent options.',
+    'Will DLSS 5 work on older GPUs? RTX 20 Series',
+    'RTX 20 Series (2080, 2060) is outside NVIDIA’s current neural-rendering hardware table. Super Resolution support does not imply neural rendering, Frame Generation or MFG support.',
+    {
+      inGame: 'Outside NVIDIA’s current published DLSS 5 neural-rendering, Frame Generation and Multi Frame Generation ranges; Super Resolution remains listed.',
+      ours: 'At the published RTX 20-series floor for local DLSS5 Studio requests; online browser style conversion needs no local GPU.',
+    },
+  ],
+  [
+    'amd',
+    'dlss 5 on AMD',
+    'DLSS 5 on AMD Radeon: Native Support, Cloud & Mod Boundaries',
+    'Can AMD Radeon GPUs run NVIDIA DLSS 5 natively? No native AMD support is confirmed in NVIDIA sources; see GeForce NOW cloud and independent browser paths.',
+    'DLSS 5 on AMD: local, cloud and demos',
+    'The reviewed NVIDIA sources do not confirm native DLSS 5 on AMD Radeon GPUs. Cloud streaming (GeForce NOW) and third-party demonstrations do not establish native local GPU support.',
+    {
+      inGame: 'No native AMD Radeon support is confirmed in NVIDIA’s reviewed documentation; GeForce NOW streams from NVIDIA’s remote servers rather than your local GPU.',
+      ours: 'Not eligible for the local NVIDIA RTX Studio build — use our independent browser game-character style converter or cloud DLSS5 Enhance client instead.',
+    },
+  ],
 ] as const;
 export const AMD_PATHS = [
   {name: 'Native game runtime', detail: 'Unconfirmed for the listed AMD models in our reviewed NVIDIA sources.', source: GPU_SOURCES.hardware},
@@ -265,25 +334,70 @@ export const AMD_PATHS = [
 ];
 const commonFaqs = [
   ...CHECKER_COPY.faqs,
-  {question: 'Does a hardware check prove support in every game?', answer: 'No. The hardware table describes feature eligibility. A game must integrate the relevant feature; the checked DLSS 5 launch source names NBA 2K27.'},
+  {question: 'Which games have confirmed NVIDIA DLSS 5 support?', answer: 'NVIDIA’s dated release posts confirm four launched titles on RTX 50 Series hardware: NBA 2K27 (2026-09-03), Hogwarts Legacy (2026-11-05), War Thunder (2026-11-12) and Where Winds Meet (2026-11-23). A compatible GPU alone does not enable DLSS 5 in unlisted games.'},
+  {question: 'Can I use DLSS 5 style conversion without an RTX 50 GPU?', answer: 'For in-game NVIDIA DLSS 5, no — RTX 50 Series is the only confirmed local hardware family so far. For our independent game-character style conversion and neural-render redraw workflow, you can run the browser example on any GPU or phone today without installing anything.'},
   {question: 'What does the Studio tier mean?', answer: 'The local axis concerns our independent game-character style conversion / neural-render redraw workflow. Except for the labelled historical RTX 4090 record, tiers are inferences from our published minimum, not speed measurements or NVIDIA feature claims.'},
 ];
-function checkerPage(slug: string, keyword: string, heading: string, intro: string, cards: GpuEntry[]): CheckerPage {
-  return {slug, path: `/dlss-checker${slug ? `/${slug}` : ''}`, keyword, heading, intro, cards, faqs: [
-    ...(slug === 'rtx-40' || slug === 'rtx-4090' ? [{question: 'Will the RTX 40 series get DLSS 5?', answer: 'NVIDIA staff say they plan to work on RTX 40 support after RTX 50 performance tuning. That is a plan without a promised date; the current supported-hardware table still marks neural rendering unavailable for RTX 40.'}] : []),
-    ...(slug === 'rtx-50' ? [{question: 'Does this table cover laptops and RTX Spark?', answer: 'NVIDIA’s launch source includes RTX 50 Series GPUs and laptops. Our rows and Studio measurements are desktop-specific. The October article separately announced an RTX Spark laptop rollout; it does not make Spark a desktop model or prove laptop performance from a desktop test. Check the dated NVIDIA sources below for the exact scope.'}] : []),
+function checkerPage(
+  slug: string,
+  keyword: string,
+  title: string,
+  description: string,
+  heading: string,
+  intro: string,
+  quickVerdict: { inGame: string; ours: string },
+  cards: GpuEntry[],
+): CheckerPage {
+  return {slug, path: `/dlss-checker${slug ? `/${slug}` : ''}`, keyword, title, description, heading, intro, quickVerdict, cards, faqs: [
+    ...(slug === '' || slug === 'rtx-40' || slug === 'rtx-4090' ? [{question: 'Does DLSS 5 work on RTX 40 Series (4090, 4080, 4070, 4060)?', answer: 'Not in games yet. NVIDIA staff state they plan to work on RTX 40 Series support after RTX 50 performance tuning, without promising a release date; NVIDIA’s hardware table still leaves neural rendering unavailable for RTX 40, while Super Resolution and Frame Generation remain listed.'}] : []),
+    ...(slug === 'rtx-4090' ? [{question: 'What has been measured on an RTX 4090 on this site?', answer: 'In-game NVIDIA DLSS 5 neural rendering is still planned, not live, on RTX 4090. Separately, our independent local DLSS5 Studio workflow recorded a single Windows 11 Pro batch run on an RTX 4090 24 GB (driver 591.86): 720p → 2560×1440 H.264 MP4 in 87.4 s (2.43 s/frame). That is a batch-workflow record, not game FPS.'}] : []),
+    ...(slug === 'rtx-50' ? [{question: 'Does this table cover laptops and RTX Spark?', answer: 'NVIDIA’s launch and November updates include RTX 50 Series GPUs and laptops, plus RTX Spark systems on named titles. Our rows and Studio measurements are desktop-specific; check the dated NVIDIA sources below for exact laptop scope.'}] : []),
     ...commonFaqs,
   ]};
 }
 export const CHECKER_PAGES: CheckerPage[] = [
-  checkerPage('', 'dlss 5 supported cards', 'DLSS 5 supported cards', 'RTX 50 neural rendering is confirmed for the checked launch scope; RTX 40 has a future plan. Read each feature separately, then check whether our independent Studio workflow fits your card.', GPU_ENTRIES),
-  ...familySpecs.map(([slug, keyword, heading, intro]) => checkerPage(slug, keyword, heading, intro, GPU_ENTRIES.filter(card => slug === 'amd' ? card.vendor === 'amd' : card.slug.startsWith(slug)))),
+  checkerPage(
+    '',
+    'dlss 5 supported cards',
+    'DLSS 5 Supported Cards (RTX 50 vs 40/30/20 & AMD) — GPU Checker',
+    'Check DLSS 5 supported GPUs (Dec 2026): RTX 50 confirmed across 4 launched games, RTX 40 planned, RTX 30/20/AMD status, plus instant browser GPU detection.',
+    'DLSS 5 supported cards & GPU checker',
+    'NVIDIA confirms DLSS 5 neural rendering on GeForce RTX 50 Series across four launched games (NBA 2K27, Hogwarts Legacy, War Thunder, Where Winds Meet), while RTX 40 remains a future plan with no date. Inspect each GPU family below or run the instant browser detector.',
+    {
+      inGame: 'RTX 50 Series confirmed (4 launched titles); RTX 40 Series planned with no date; RTX 30/20 outside current neural rendering table; AMD/Intel unconfirmed.',
+      ours: 'No RTX 50 card? Run our independent game-character style conversion online in any browser, or check DLSS5 Enhance / local Studio options on /download.',
+    },
+    GPU_ENTRIES,
+  ),
+  ...familySpecs.map(([slug, keyword, title, description, heading, intro, quickVerdict]) =>
+    checkerPage(slug, keyword, title, description, heading, intro, quickVerdict, GPU_ENTRIES.filter(card => slug === 'amd' ? card.vendor === 'amd' : card.slug.startsWith(slug))),
+  ),
   // A model page requires a distinct deliverable, not a copy of its family row.
-  ...GPU_ENTRIES.filter(card => card.status !== 'unknown' && card.localSoftware?.fit === 'measured' && card.localSoftware.evidence).map(card => checkerPage(card.slug, `will DLSS 5 run on a ${card.slug.slice(4)}`, `Will DLSS 5 run on a ${card.slug.slice(4)}?`, 'RTX 4090 game-side neural rendering remains planned, not currently supported. Our separate local Studio workflow has a historical run record on this card; it is not a game FPS benchmark.', [card])),
+  ...GPU_ENTRIES.filter(card => card.status !== 'unknown' && card.localSoftware?.fit === 'measured' && card.localSoftware.evidence).map(card =>
+    checkerPage(
+      card.slug,
+      `will DLSS 5 run on a ${card.slug.slice(4)}`,
+      'DLSS 5 on RTX 4090: Support Status, NVIDIA Plan & Studio Record',
+      'Does DLSS 5 run on an RTX 4090? In-game neural rendering remains planned by NVIDIA (no date); see dated official sources plus our measured RTX 4090 Studio run.',
+      `Does DLSS 5 work on an RTX ${card.slug.slice(4)}?`,
+      'In-game NVIDIA DLSS 5 neural rendering remains a future plan for the GeForce RTX 4090 (no release date yet), while DLSS Super Resolution and Frame Generation are supported. Our separate local Studio workflow has a single historical run record on this card; it is not a game FPS benchmark.',
+      {
+        inGame: 'Planned by NVIDIA with no release date yet. RTX 4090 supports DLSS Super Resolution and Frame Generation, not native DLSS 5 neural rendering yet.',
+        ours: 'Measured locally on RTX 4090 24 GB (driver 591.86) for DLSS5 Studio batch video (87.4 s for 36 frames at 1440p), plus instant online browser style conversion.',
+      },
+      [card],
+    ),
+  ),
 ];
 export function checkerSchema(page: CheckerPage) {
+  const breadcrumbs = [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+    { '@type': 'ListItem', position: 2, name: 'DLSS 5 GPU Checker', item: `${SITE_URL}/dlss-checker` },
+    ...(page.slug ? [{ '@type': 'ListItem', position: 3, name: page.heading, item: `${SITE_URL}${page.path}` }] : []),
+  ];
   return {'@context': 'https://schema.org', '@graph': [
-    {'@type': 'WebPage', '@id': `${SITE_URL}${page.path}#webpage`, url: `${SITE_URL}${page.path}`, name: page.heading, description: page.intro, dateModified: GPU_CHECKED, inLanguage: 'en-US'},
+    {'@type': 'WebPage', '@id': `${SITE_URL}${page.path}#webpage`, url: `${SITE_URL}${page.path}`, name: page.title, description: page.description, dateModified: GPU_CHECKED, inLanguage: 'en-US'},
+    {'@type': 'BreadcrumbList', '@id': `${SITE_URL}${page.path}#breadcrumb`, itemListElement: breadcrumbs},
     {'@type': 'FAQPage', '@id': `${SITE_URL}${page.path}#faq`, mainEntity: page.faqs.map(faq => ({'@type': 'Question', name: faq.question, acceptedAnswer: {'@type': 'Answer', text: faq.answer}}))},
   ]};
 }

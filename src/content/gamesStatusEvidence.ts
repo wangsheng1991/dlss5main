@@ -59,7 +59,13 @@ export const RELEASE_TIMELINE = [
 /** Detail-only evidence: keep the existing tracker and timeline unchanged. */
 export const GAME_DETAIL_EVIDENCE: Record<string, EvidenceRow> = {
   'hogwarts-legacy': GAME_EVIDENCE.find(row => row.game === 'Hogwarts Legacy')!,
-  'where-winds-meet': GAME_EVIDENCE.find(row => row.game === 'Where Winds Meet')!,
+  'where-winds-meet': {
+    game: 'Where Winds Meet', state: 'launched', evidenceDate: '2026-11-23', checked: '2026-12-12', path: '/games/where-winds-meet', sources: ['november23', 'november12'],
+    detail: {
+      en: 'NVIDIA’s November 23 driver article states that DLSS 5 with 3D-Guided Neural Rendering has been introduced in Where Winds Meet for GeForce RTX 50 Series and RTX Spark systems. This supersedes the earlier scheduled date; it is vendor release evidence, not our hardware test.',
+      zh: 'NVIDIA 11 月 23 日驱动文章确认 Where Winds Meet 已加入带 3D 引导神经渲染的 DLSS 5，点名 GeForce RTX 50 系列与 RTX Spark 系统。这取代此前的计划日期；属于厂商发布证据，不是本站硬件实测。',
+    },
+  },
   'phantom-blade-zero': {
     game: 'Phantom Blade Zero', state: 'announced', evidenceDate: '2026-11-02', sources: ['march', 'october28', 'driver1020'],
     detail: {

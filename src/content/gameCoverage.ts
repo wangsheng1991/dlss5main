@@ -26,29 +26,69 @@ export type GameCoveragePage = {
   slug: string; path: string; keyword: string; title: string;
   official: string; steps?: string[]; outside: string; faq: { question: string; answer: string }[];
   /** Overrides the shared check date when this page was re-checked later than the tracker. */
-  checked?: string; intro?: string;
+  checked?: string; description?: string; intro?: string;
   blocks?: GameBlock[];
   resourcesHeading?: string; resourcesIntro?: string; resources?: GameResource[];
 };
 export const GAME_COVERAGE_PAGES: GameCoveragePage[] = [
   {
     slug: 'hogwarts-legacy', path: '/games/hogwarts-legacy', keyword: 'dlss 5 hogwarts legacy',
-    title: 'DLSS 5 Hogwarts Legacy: announced date and your options',
-    official: 'Wait for the announced game update rather than treating existing DLSS features as this release. NVIDIA names November 5, GeForce RTX 50 Series, GeForce NOW and RTX Spark. The reviewed section provides neither a driver version nor a game-menu enablement procedure; none is supplied here.',
-    outside: 'As of the check date, Hogwarts Legacy is announced, not confirmed live. Existing Multi Frame Generation and Ray Reconstruction do not establish DLSS 5 availability. A community replacement method is not evidence that the announced integration has shipped.',
+    title: 'DLSS 5 in Hogwarts Legacy: Confirmed Launch, Supported GPUs & Setup',
+    checked: '2026-12-12',
+    description: 'Hogwarts Legacy DLSS 5 is confirmed live (NVIDIA Nov 5, 2026) on GeForce RTX 50 Series, RTX Spark PCs and GeForce NOW Ultimate. See setup steps and GPU scope.',
+    intro: 'NVIDIA’s November 5, 2026 release post confirms that DLSS 5 with 3D-Guided Neural Rendering is live in Hogwarts Legacy on GeForce RTX 50 Series GPUs and laptops, RTX Spark PCs, and GeForce NOW Ultimate. This page keeps NVIDIA’s documented requirements separate from community mods and our independent screenshot style-conversion workflow.',
+    official: 'NVIDIA’s November 5 article confirms the Hogwarts Legacy DLSS 5 update for GeForce RTX 50 Series desktop GPUs and laptops, RTX Spark PCs, and GeForce NOW Ultimate. Update the game through your store client, keep your GeForce Game Ready driver current via the NVIDIA App, and enable Neural Rendering in Hogwarts Legacy’s in-game graphics options. These are vendor statements, not our own hardware test.',
+    steps: [
+      'Confirm your hardware is in NVIDIA’s published scope (GeForce RTX 50 Series desktop/laptop, RTX Spark PC, or GeForce NOW Ultimate).',
+      'Install the latest Hogwarts Legacy game patch and a current GeForce Game Ready driver through the NVIDIA App.',
+      'Open Hogwarts Legacy’s in-game graphics options and enable Neural Rendering.',
+    ],
+    outside: 'RTX 40 Series, RTX 30/20 Series and non-NVIDIA GPUs are outside NVIDIA’s confirmed local scope for this launch. Existing DLSS Super Resolution, Frame Generation or Ray Reconstruction toggles on older RTX cards are separate features and do not enable DLSS 5 neural rendering. Community DLL-replacement packages are unverified here.',
+    blocks: [
+      {
+        type: 'facts',
+        heading: 'Hogwarts Legacy DLSS 5 at a glance',
+        rows: [
+          { label: 'Vendor status', value: 'Launched (confirmed by NVIDIA on 2026-11-05)', note: 'Supersedes the earlier October announcement; vendor release evidence, not our local FPS test.' },
+          { label: 'Confirmed hardware', value: 'GeForce RTX 50 Series GPUs & laptops, RTX Spark PCs, and GeForce NOW Ultimate', note: 'RTX 40 Series local support remains a future NVIDIA plan with no promised date.' },
+          { label: 'How to enable', value: 'Update the game and enable Neural Rendering in the in-game options', note: 'No standalone third-party DLL download is required or recommended.' },
+        ],
+      },
+    ],
     faq: [
-      { question: 'Is DLSS 5 available?', answer: 'Not confirmed live for Hogwarts Legacy in the reviewed evidence. NVIDIA announces November 5; existing DLSS features are separate from this upcoming integration.' },
-      { question: 'Can DLSS 5 run on any game?', answer: 'No blanket support is established. For Hogwarts Legacy, the announcement names a specific update and RTX 50 Series, GeForce NOW and RTX Spark; that scope cannot be extended to every game or GPU.' },
+      { question: 'Is DLSS 5 live in Hogwarts Legacy?', answer: 'Yes — NVIDIA’s November 5, 2026 article confirms the Hogwarts Legacy DLSS 5 update on GeForce RTX 50 Series GPUs and laptops, RTX Spark PCs, and GeForce NOW Ultimate.' },
+      { question: 'Does Hogwarts Legacy DLSS 5 work on RTX 40 Series?', answer: 'Not locally yet. NVIDIA’s confirmed local scope names GeForce RTX 50 Series and RTX Spark; RTX 40 Series neural rendering remains a future NVIDIA plan without a release date. GeForce NOW Ultimate is a separate cloud path.' },
+      { question: 'Can I preview a DLSS 5-style redraw of a Hogwarts Legacy screenshot without an RTX 50 card?', answer: 'Yes. You can run a screenshot you are entitled to process through our independent browser style-conversion workflow — it creates a visual reference outside the game and does not enable NVIDIA DLSS 5 inside Hogwarts Legacy.' },
     ],
   },
   {
     slug: 'where-winds-meet', path: '/games/where-winds-meet', keyword: 'dlss 5 where winds meet',
-    title: 'DLSS 5 Where Winds Meet: late-November announcement',
-    official: 'No DLSS 5 installation procedure is published in the reviewed game section. NVIDIA announces late November without naming a driver, GPU range or laptop condition there. Check a title-specific release update; do not copy Hogwarts Legacy or NBA 2K27 requirements onto this game.',
-    outside: 'As of the check date, Where Winds Meet remains announced. Its existing Super Resolution and Multi Frame Generation are not proof that the announced DLSS 5 upgrade is available. Neither an exact day in November nor unlisted hardware requirements are confirmed here.',
+    title: 'DLSS 5 in Where Winds Meet: Confirmed Launch & RTX 50 Scope',
+    checked: '2026-12-12',
+    description: 'Where Winds Meet DLSS 5 is confirmed live (NVIDIA Nov 23, 2026) on GeForce RTX 50 Series and RTX Spark systems. Check GPU requirements and update steps.',
+    intro: 'NVIDIA’s November 23, 2026 Game Ready Driver article confirms that DLSS 5 with 3D-Guided Neural Rendering has been introduced in Where Winds Meet for GeForce RTX 50 Series and RTX Spark systems. This replaces the earlier late-November preview schedule; we record vendor release facts separately from unverified community mods.',
+    official: 'NVIDIA’s November 23 driver article confirms that DLSS 5 with 3D-Guided Neural Rendering is live in Where Winds Meet for GeForce RTX 50 Series and RTX Spark systems. Install the latest game update and current GeForce Game Ready driver through the NVIDIA App, then check the in-game graphics menu for the Neural Rendering option. These are NVIDIA’s published statements, not our hardware benchmark.',
+    steps: [
+      'Verify you are on NVIDIA’s named hardware scope (GeForce RTX 50 Series or RTX Spark system).',
+      'Update Where Winds Meet to the build carrying the November 23 integration and install the corresponding GeForce Game Ready driver via the NVIDIA App.',
+      'Check the in-game graphics settings to enable DLSS Neural Rendering rather than confusing it with existing Super Resolution or Multi Frame Generation toggles.',
+    ],
+    outside: 'RTX 40 Series, RTX 30/20 Series and non-NVIDIA GPUs are not included in NVIDIA’s published local DLSS 5 scope for Where Winds Meet. Existing DLSS Super Resolution or Multi Frame Generation options do not establish DLSS 5 neural rendering on unlisted hardware. We do not host or test third-party DLL swappers.',
+    blocks: [
+      {
+        type: 'facts',
+        heading: 'Where Winds Meet DLSS 5 at a glance',
+        rows: [
+          { label: 'Vendor status', value: 'Launched (confirmed by NVIDIA on 2026-11-23)', note: 'Confirmed in NVIDIA’s November 23 Game Ready Driver article; replaces the earlier November 12 schedule.' },
+          { label: 'Confirmed hardware', value: 'GeForce RTX 50 Series and RTX Spark systems', note: 'No blanket support is implied for RTX 40/30/20 or non-NVIDIA GPUs.' },
+          { label: 'Official update path', value: 'Game update + GeForce Game Ready driver via the NVIDIA App', note: 'Do not use unverified third-party DLL replacement packs.' },
+        ],
+      },
+    ],
     faq: [
-      { question: 'Is DLSS 5 available?', answer: 'Not confirmed live for Where Winds Meet. The reviewed NVIDIA article announces late November and does not give an exact day.' },
-      { question: 'What devices will support DLSS 5?', answer: 'The Where Winds Meet section does not specify its GPU or laptop requirements. Requirements for another game cannot fill that gap; wait for title-specific official conditions.' },
+      { question: 'Is DLSS 5 live in Where Winds Meet?', answer: 'Yes — NVIDIA’s November 23, 2026 Game Ready Driver article states that DLSS 5 with 3D-Guided Neural Rendering has been introduced in Where Winds Meet for GeForce RTX 50 Series and RTX Spark systems.' },
+      { question: 'Which GPUs are confirmed for DLSS 5 in Where Winds Meet?', answer: 'NVIDIA’s November 23 post names GeForce RTX 50 Series and RTX Spark systems. RTX 40 Series remains a future NVIDIA plan without a confirmed release date.' },
+      { question: 'Can I style-convert a Where Winds Meet character screenshot without an RTX 50 GPU?', answer: 'Yes. Our independent browser game-character style converter processes screenshots you are entitled to edit into lighting and material references outside the game; it does not modify or inject into Where Winds Meet.' },
     ],
   },
   {
@@ -215,7 +255,7 @@ export function gameCoverageSchema(page: GameCoveragePage) {
   const checked = page.checked ?? GAMES_CHECKED;
   const isGuide = page.path.startsWith('/guides/');
   return [
-    {'@context':'https://schema.org','@type':'WebPage',name:page.title,url:`${SITE_URL}${page.path}`,dateModified:checked,description:GAME_DETAIL_EVIDENCE[page.slug].detail.en,citation:GAME_DETAIL_EVIDENCE[page.slug].sources.map(k=>GAME_SOURCES[k])},
+    {'@context':'https://schema.org','@type':'WebPage',name:page.title,url:`${SITE_URL}${page.path}`,dateModified:checked,description:page.description ?? GAME_DETAIL_EVIDENCE[page.slug].detail.en,citation:GAME_DETAIL_EVIDENCE[page.slug].sources.map(k=>GAME_SOURCES[k])},
     {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
       {'@type':'ListItem',position:1,name:'Home',item:SITE_URL},
       {'@type':'ListItem',position:2,name:isGuide ? 'DLSS 5 guides' : 'DLSS 5 game support tracker',item:`${SITE_URL}${isGuide ? '/guides' : '/games'}`},

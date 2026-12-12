@@ -6,5 +6,5 @@ import { GAME_DETAIL_EVIDENCE } from '../content/gamesStatusEvidence';
 
 export default function GameCoverage({slug}: {slug:string}) {
   const page=GAME_COVERAGE_PAGES.find(p=>p.slug===slug)!;
-  return <><SEO title={page.title} description={GAME_DETAIL_EVIDENCE[slug].detail.en} canonical={page.path} keywords={[page.keyword]} language="en-US" structuredData={gameCoverageSchema(page)}/><GameCoverageContent page={page}/></>;
+  return <><SEO title={page.title} description={page.description ?? GAME_DETAIL_EVIDENCE[slug].detail.en} canonical={page.path} keywords={[page.keyword]} language="en-US" structuredData={gameCoverageSchema(page)}/><GameCoverageContent page={page}/></>;
 }

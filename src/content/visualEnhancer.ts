@@ -6,7 +6,7 @@ export const VISUAL_ENHANCER_COPY = {
   en: {
     path: '/visual-enhancer',
     title: 'DLSS 5 Visual Enhancer Online — Free Example, No Login Required',
-    description: 'DLSS 5 visual enhancer: longest edge 1536 pixels, target factors 2/4. Try a free browser example; sign in for your image. Independent, not NVIDIA DLSS.',
+    description: 'Try our free DLSS 5 visual enhancer online with no login: compare before/after lighting and detail (up to 1536 px) or download the desktop batch preview.',
     eyebrow: 'Free browser visual enhancer',
     heading: 'DLSS 5 Visual Enhancer Online',
     lead: 'DLSS5NVIDIA’s style-conversion workflow creates game-character lighting and material references. This image-only enhancement entry offers a free cached sample; personal uploads require sign-in and credits. It does not run NVIDIA’s game runtime.',
