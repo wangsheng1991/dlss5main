@@ -22,6 +22,9 @@ export default function DownloadActionPanel({ chinese }: { chinese: boolean }) {
         <a data-action="desktop" href={DESKTOP_RELEASE.url} className={`${button} mt-2 border border-nvidia-green/50 text-nvidia-green hover:bg-nvidia-green/10`} onClick={() => trackEvent('download_click', { file: DESKTOP_RELEASE.fileName, surface: 'download_hero' })}>
           <Download className="h-4 w-4 shrink-0" aria-hidden="true" /><span>{t('hero.action.desktop')}</span>
         </a>
+        <a href="#install-steps" className="mt-2.5 text-center text-xs text-zinc-300 underline underline-offset-4 hover:text-white">
+          {chinese ? '安装步骤、SHA-256 校验与积分说明 ↓' : 'Install steps, SHA-256 & credit rules ↓'}
+        </a>
       </article>
       <article className="rounded-xl border border-outline-variant/30 bg-surface-low p-4 flex flex-col">
         <p className="text-xs text-zinc-400">{t('hero.action.browser.status')}</p>

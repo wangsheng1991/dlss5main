@@ -30,8 +30,8 @@ export const STUDIO_COPY = {
     'hero.action.studio': "Apply for the Windows beta",
     'hero.action.note': "These are independent tools, not NVIDIA drivers or a game runtime. No Android APK is provided here.",
 
-    'meta.title': 'DLSS 5 Download — Windows & macOS Apps, Online Trial',
-    'meta.desc': 'Download the DLSS5 Enhance Windows x64 or macOS Intel preview directly, try game-character style conversion in a mobile or desktop browser, or apply for the separate Windows RTX Studio beta.',
+    'meta.title': 'DLSS 5 Download — Windows & macOS Install Guide, Online Trial',
+    'meta.desc': 'Download DLSS5 Enhance v0.1.1 (Windows .exe) or v0.1.0 (macOS .dmg) with install steps & SHA-256, try mobile style conversion online, or check NVIDIA’s path.',
     'nav.which': 'Which DLSS?',
     'nav.features': 'Features',
     'nav.live': 'Live',
@@ -206,8 +206,8 @@ export const STUDIO_COPY = {
     'hero.action.studio': "申请 Windows 内测",
     'hero.action.note': "这些是独立工具，不是 NVIDIA 驱动或游戏运行时。本站不提供 Android APK。",
 
-    'meta.title': 'DLSS 5 下载 — Windows / macOS 预览版、在线试用与 Windows 内测',
-    'meta.desc': '直接下载 DLSS5 Enhance Windows x64 或 macOS Intel 预览版，在线试用游戏人物风格转换，或申请另一个 Windows RTX Studio 内测。',
+    'meta.title': 'DLSS 5 下载与安装指南 — Windows / macOS 预览版与在线试用',
+    'meta.desc': '直接下载 DLSS5 Enhance v0.1.1（Windows .exe）或 v0.1.0（macOS .dmg），含安装步骤、SHA-256 校验与积分说明，或在线试用游戏人物风格转换。',
     'nav.which': '哪个 DLSS',
     'nav.features': '功能',
     'nav.live': 'Live',

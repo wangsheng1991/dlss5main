@@ -158,8 +158,8 @@ export default function Download({ forceLocale }: { forceLocale?: 'en-US' | 'zh-
         </figure>
       </section>
 
-      <DownloadApkAnswer chinese={isZh} />
       <DownloadClientEntry chinese={isZh} />
+      <DownloadApkAnswer chinese={isZh} />
       <DownloadIntent chinese={isZh} />
       <DownloadUsageGuide chinese={isZh} />
       {!isZh && <DownloadEvidence />}
