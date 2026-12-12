@@ -83,6 +83,25 @@ export function VideoPreviewContent({ page, locale, application }: Props) {
         )}
       </header>}
 
+      {hub && (
+        <section data-video-studio-status className="mt-10 grid gap-4 md:grid-cols-3" aria-label={zh ? '当前可用与内测范围' : 'Available now vs. video beta'}>
+          <article className="rounded-xl border border-primary/30 bg-primary/[0.05] p-5">
+            <p className="text-xs font-semibold uppercase tracking-widest text-primary">{zh ? '现在就能用 · 浏览器本地' : 'Available now · Browser local'}</p>
+            <h2 className="mt-2 text-lg font-bold text-white">{zh ? '10 个免上传视频复核工具' : '10 browser video review tools'}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-300">{zh ? '抽帧、缩略图总览、前后并排对比、慢放逐帧、切镜检测与精彩选段直接在浏览器完成，挑出的静帧可直接送去角色风格转换。' : 'Extract key frames, compare clips side by side, inspect slow motion, detect scene cuts and export contact sheets locally, then style-convert selected stills online.'}</p>
+          </article>
+          <article className="rounded-xl border border-outline-variant/25 bg-surface-low p-5">
+            <p className="text-xs font-semibold uppercase tracking-widest text-zinc-400">{zh ? '视频内测 · 按需申请' : 'Studio Video Beta · By request'}</p>
+            <h2 className="mt-2 text-lg font-bold text-white">{zh ? '视频超分、插帧与图生视频' : 'Video upscaling, interpolation & try-on'}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-300">{zh ? '云端视频超分、插帧、图生视频与实时视频试衣处于内测/预告阶段；在线高光剪辑可登录后试用。' : 'Cloud video upscaling, frame interpolation, image-to-video and live video try-on are in beta/preview; AI Video Highlights is open for signed-in trials.'}</p>
+          </article>
+          <article className="rounded-xl border border-outline-variant/25 bg-surface-low p-5">
+            <p className="text-xs font-semibold uppercase tracking-widest text-zinc-400">{zh ? '本地 RTX 批处理实测' : 'Local RTX batch record'}</p>
+            <h2 className="mt-2 text-lg font-bold text-white">{zh ? 'Windows RTX Studio 批处理' : 'Windows RTX Studio batch path'}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-300">{zh ? '我们公开记录的 RTX 4090 本地批处理样本：3 秒 720p 片段转 1440p 用时 87.4 秒（2.43 秒/帧），非实时渲染。' : 'Our published RTX 4090 local batch record: a 3-second 720p clip to 1440p in 87.4 s (2.43 s/frame), not real-time video.'}{' '}<Link to={zh ? '/zh/download#showcase' : '/download#showcase'} className="text-primary underline">{zh ? '查看实测与下载路径 →' : 'See record & download paths →'}</Link></p>
+          </article>
+        </section>
+      )}
       {hub && <LocalVideoEntry chinese={zh} />}
       {hub && <LiveTryOnTeaser zh={zh} />}
       {hub && <VideoToolDirectory locale={locale} />}

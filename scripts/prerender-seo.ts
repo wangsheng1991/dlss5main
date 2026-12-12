@@ -53,6 +53,7 @@ import { GAME_STYLE_LANDING, GAME_STYLE_LONG_FORM, gameStyleLandingSchema } from
 import { VIDEO_LANDING, VIDEO_LONG_FORM, videoLandingSchema } from '../src/content/videoLanding';
 import { VideoPreviewContent, VideoStudioNotice } from '../src/components/VideoPreviewContent';
 import LiveTryOnPreview, { LiveTryOnTeaser, liveTryOnCopy, liveTryOnPath, liveTryOnAlternates, liveTryOnSchema } from '../src/components/LiveTryOnPreview';
+import SynthesisSafetyNotice from '../src/components/SynthesisSafetyNotice';
 import { VideoUpscaleLabContent, VideoUpscaleLabLink } from '../src/components/VideoUpscaleLab';
 import { VIDEO_UPSCALE_MEDIA, videoUpscaleLabAlternates, videoUpscaleLabCopy, videoUpscaleLabPath, videoUpscaleLabSchema } from '../src/content/videoUpscaleLab';
 import { VIDEO_TOOLS, videoToolAlternates, videoToolPath, videoToolSchema, videoToolTitle } from '../src/content/videoTools';
@@ -917,7 +918,7 @@ function renderToolLanding(tool: ToolLanding): string {
     keywords: tool.keywords,
     structuredData: schema,
     alternates: toolAlternates(tool),
-  }), tool.path === '/virtual-try-on' ? root.replace('</main>', renderToStaticMarkup(createElement(LiveTryOnTeaser)) + '</main>') : root);
+  }), tool.path === '/virtual-try-on' ? root.replace('</main>', renderToStaticMarkup(createElement(SynthesisSafetyNotice)) + renderToStaticMarkup(createElement(LiveTryOnTeaser)) + '</main>') : root);
 }
 
 function renderUseCaseLanding(item: UseCase): string {

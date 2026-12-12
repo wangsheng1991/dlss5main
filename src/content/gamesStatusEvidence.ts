@@ -59,6 +59,13 @@ export const RELEASE_TIMELINE = [
 /** Detail-only evidence: keep the existing tracker and timeline unchanged. */
 export const GAME_DETAIL_EVIDENCE: Record<string, EvidenceRow> = {
   'hogwarts-legacy': GAME_EVIDENCE.find(row => row.game === 'Hogwarts Legacy')!,
+  'war-thunder': {
+    game: 'War Thunder', state: 'launched', evidenceDate: '2026-11-12', checked: '2026-12-12', path: '/games/war-thunder', sources: ['november12', 'november5'],
+    detail: {
+      en: 'NVIDIA’s November 12 article confirms that War Thunder’s Eagle’s Shadow update has gone live with DLSS 5 (3D-Guided Neural Rendering) for GeForce RTX 50 Series and RTX Spark systems. The game update is required; no universal installer or local support on older RTX GPUs is implied.',
+      zh: 'NVIDIA 11 月 12 日正文确认《战争雷霆》Eagle’s Shadow 更新已上线，并为 GeForce RTX 50 系列与 RTX Spark 系统加入 DLSS 5（3D 引导神经渲染）。需要相应游戏更新，不代表存在通用安装器或支持更早的本地显卡。',
+    },
+  },
   'where-winds-meet': {
     game: 'Where Winds Meet', state: 'launched', evidenceDate: '2026-11-23', checked: '2026-12-12', path: '/games/where-winds-meet', sources: ['november23', 'november12'],
     detail: {
@@ -97,7 +104,11 @@ export const GAME_DETAIL_EVIDENCE: Record<string, EvidenceRow> = {
 };
 
 /** Games-directory refresh only: other pages keep their dated historical release-note snapshot. */
-export const GAME_TRACKER_EVIDENCE: EvidenceRow[] = GAME_EVIDENCE.map((row): EvidenceRow => row.game === 'Where Winds Meet' ? { game: 'Where Winds Meet', state: 'launched', evidenceDate: '2026-11-23', checked: '2026-12-10', path: '/games/where-winds-meet', sources: ['november23', 'november12'], detail: {
+export const GAME_TRACKER_EVIDENCE: EvidenceRow[] = GAME_EVIDENCE.map((row): EvidenceRow => {
+  if (row.game === 'War Thunder') return { ...row, path: '/games/war-thunder', checked: '2026-12-12' };
+  if (row.game === 'Where Winds Meet') return { game: 'Where Winds Meet', state: 'launched', evidenceDate: '2026-11-23', checked: '2026-12-10', path: '/games/where-winds-meet', sources: ['november23', 'november12'], detail: {
     en: 'NVIDIA’s November 23 driver article states that DLSS 5 with 3D-Guided Neural Rendering has been introduced in Where Winds Meet for GeForce RTX 50 Series and RTX Spark systems. This supersedes the earlier scheduled date; it is vendor release evidence, not our hardware test.',
     zh: 'NVIDIA 11 月 23 日驱动文章确认 Where Winds Meet 已加入带 3D 引导神经渲染的 DLSS 5，点名 GeForce RTX 50 系列与 RTX Spark 系统。这取代此前的计划日期；属于厂商发布证据，不是本站硬件实测。',
-  } } : row);
+  } };
+  return row;
+});

@@ -1,5 +1,6 @@
 import { ToolEvidence } from './LocalizedEvidence';
 import { LiveTryOnTeaser } from './LiveTryOnPreview';
+import SynthesisSafetyNotice from './SynthesisSafetyNotice';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, UploadCloud } from 'lucide-react';
@@ -163,7 +164,7 @@ export default function ToolLandingView({ tool, workspace }: { tool: ToolLanding
         {profileHas('blog') && <a className="inline-block mt-6 text-sm text-primary" href="/blog/dlss-5-online-image-upscaler-guide">{es ? 'Guía sobre mejora de imágenes (en inglés) →' : 'Read the online image enhancement guide →'}</a>}
         <p className="mt-6"><a className="text-sm text-primary" href="https://www.dlss5.app/en/supported-cards">{evidenceLabel}</a></p>
       </section>
-      {tool.path === '/virtual-try-on' && <LiveTryOnTeaser />}
+      {tool.path === '/virtual-try-on' && <><SynthesisSafetyNotice /><LiveTryOnTeaser /></>}
     </main>
   </>;
 }

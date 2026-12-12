@@ -11,8 +11,8 @@ export const VIDEO_PREVIEW_COPY: Record<VideoPreviewLocale, Record<VideoPreviewP
   en: {
     '/video-studio': {
       heading: 'DLSS 5 Video Studio',
-      lead: 'Review a clip, pick frames for style conversion, compare shots and plan an edit. Use the browser tools now, and apply to try Studio video processing.',
-      details: 'Open the included sample or bring your own video. Review the source before sharing a still or sending the shot on for processing.',
+      lead: 'Use 10 local browser video tools today — extract key frames for DLSS 5-style conversion, compare before/after clips side by side, build contact sheets, or apply for the video upscaler & interpolation beta.',
+      details: 'Open the included sample or bring your own clip directly in the browser with no upload required for local review. Send selected stills to our online converter, or check our RTX 4090 Studio batch video record.',
     },
     '/video-understanding': {
       heading: 'AI Video Understanding',
@@ -88,7 +88,7 @@ export const videoPreviewAlternates = (path: VideoPreviewPath, baseUrl = SITE_UR
 
 export const videoPreviewTitle = (path: VideoPreviewPath, locale: VideoPreviewLocale) => {
   const heading = VIDEO_PREVIEW_COPY[locale][path].heading;
-  if (path === '/video-studio') return locale === 'zh' ? `${heading}｜在线抽帧、对比与视频内测` : `${heading} — Browser Video Tools & Beta`;
+  if (path === '/video-studio') return locale === 'zh' ? `${heading}｜在线抽帧、对比与视频内测` : 'DLSS 5 Video Enhancer & Studio — Browser Video Tools & Beta';
   if (path === '/video-highlights') return locale === 'zh' ? 'AI 视频高光剪辑在线试用｜DLSS 5 Studio' : 'AI Video Highlights Online | DLSS 5 Studio';
   return locale === 'zh' ? `${heading}即将上线｜DLSS 5 Studio` : `${heading} Coming Soon | DLSS 5 Studio`;
 };

@@ -62,6 +62,36 @@ export const GAME_COVERAGE_PAGES: GameCoveragePage[] = [
     ],
   },
   {
+    slug: 'war-thunder', path: '/games/war-thunder', keyword: 'dlss 5 war thunder',
+    title: 'DLSS 5 in War Thunder: Eagle’s Shadow Launch, GPUs & Setup',
+    checked: '2026-12-12',
+    description: 'War Thunder DLSS 5 is confirmed live in the Eagle’s Shadow update (NVIDIA Nov 12, 2026) for GeForce RTX 50 Series and RTX Spark systems. See GPU scope and setup.',
+    intro: 'NVIDIA’s November 12, 2026 article confirms that War Thunder’s Eagle’s Shadow update has gone live with DLSS 5 (3D-Guided Neural Rendering) on GeForce RTX 50 Series and RTX Spark systems. Because War Thunder is an online multiplayer game with anti-cheat, stick strictly to official game patches and NVIDIA drivers rather than community DLL swaps.',
+    official: 'NVIDIA’s November 12 article confirms that War Thunder’s Eagle’s Shadow update adds DLSS 5 for GeForce RTX 50 Series and RTX Spark systems. Update War Thunder through its official launcher or Steam, install a current GeForce Game Ready driver via the NVIDIA App, and check the in-game graphics menu for the DLSS Neural Rendering setting. These are vendor statements, not our hardware benchmark.',
+    steps: [
+      'Confirm your PC is in NVIDIA’s published hardware scope (GeForce RTX 50 Series or RTX Spark system).',
+      'Install War Thunder’s Eagle’s Shadow update through the official launcher or Steam and update your GeForce Game Ready driver via the NVIDIA App.',
+      'Open War Thunder’s graphics settings to enable the DLSS Neural Rendering option rather than confusing it with existing Super Resolution toggles.',
+    ],
+    outside: 'RTX 40 Series, RTX 30/20 Series and non-NVIDIA GPUs are outside NVIDIA’s confirmed local scope for War Thunder’s DLSS 5 update. Do not replace DLLs or inject community mods into an online multiplayer client: doing so can break integrity checks or trigger anti-cheat.',
+    blocks: [
+      {
+        type: 'facts',
+        heading: 'War Thunder DLSS 5 at a glance',
+        rows: [
+          { label: 'Vendor status', value: 'Launched in Eagle’s Shadow update (confirmed by NVIDIA on 2026-11-12)', note: 'Vendor release documentation; not our local hardware test.' },
+          { label: 'Confirmed hardware', value: 'GeForce RTX 50 Series and RTX Spark systems', note: 'RTX 40 Series local support remains a future NVIDIA plan without a promised date.' },
+          { label: 'Multiplayer & anti-cheat note', value: 'Use only official War Thunder updates and NVIDIA drivers', note: 'Avoid unverified third-party DLL swappers or wrappers in multiplayer titles.' },
+        ],
+      },
+    ],
+    faq: [
+      { question: 'Is DLSS 5 live in War Thunder?', answer: 'Yes — NVIDIA’s November 12, 2026 article confirms that War Thunder’s Eagle’s Shadow update launched with DLSS 5 for GeForce RTX 50 Series and RTX Spark systems.' },
+      { question: 'Does War Thunder DLSS 5 work on RTX 40 Series?', answer: 'Not locally yet. NVIDIA’s confirmed scope names GeForce RTX 50 Series and RTX Spark; RTX 40 Series neural rendering remains a future NVIDIA plan with no confirmed date.' },
+      { question: 'Should I use a third-party DLSS 5 swapper in War Thunder?', answer: 'No. War Thunder is an online multiplayer game; replacing game libraries or injecting unverified third-party wrappers risks crashes or anti-cheat enforcement. Use official game updates and NVIDIA drivers only.' },
+    ],
+  },
+  {
     slug: 'where-winds-meet', path: '/games/where-winds-meet', keyword: 'dlss 5 where winds meet',
     title: 'DLSS 5 in Where Winds Meet: Confirmed Launch & RTX 50 Scope',
     checked: '2026-12-12',
