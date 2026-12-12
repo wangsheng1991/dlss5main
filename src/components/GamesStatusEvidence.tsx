@@ -29,5 +29,17 @@ export default function GamesStatusEvidence({ kind, locale }: Props) {
     <p className="mt-5 text-zinc-300">{zh ? '官方标题原话：' : 'Official headline wording: '}<q>2X Faster Model</q>{zh ? '。这是 NVIDIA 对十月神经渲染模型的说法，涉及管线优化与模型调整，并指定 NBA 2K27 的计划更新与硬件范围；不是所有游戏帧率翻倍，更不是本站性能结论。文中另述的帧生成测试模式也不等于 DLSS 5 神经渲染支持。' : '. This is NVIDIA’s claim about its October neural-rendering model, involving pipeline/model changes and a planned NBA 2K27 rollout with named hardware. It is not a claim that every game doubles its frame rate, or a performance result from this site. The separate Frame Generation beta does not establish DLSS 5 neural-rendering support.'} {sourceLink('october')}</p>
     <p className="mt-4 text-zinc-300">{zh ? '本表追踪厂商游戏功能；本站的游戏人物风格转换是独立图像工作流，不安装或模拟 NVIDIA 游戏运行时。' : 'This tracks vendor game features. Our game-character style conversion is an independent image workflow, not an installation or emulation of NVIDIA’s game runtime.'}</p>
     <p className="mt-4"><a className="text-primary underline" href={`${zh ? '/zh' : ''}${kind === 'games' ? '/status' : '/games'}`}>{kind === 'games' ? (zh ? '查看按日期的 DLSS 5 状态记录' : 'Read the dated DLSS 5 status timeline') : (zh ? '查看 DLSS 5 支持游戏追踪表' : 'Check the DLSS 5 supported games tracker')}</a></p>
+    <nav aria-label={zh ? '单款游戏核对详页' : 'Individual game status checks'} className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+      {[
+        [gameHref('/games/nba-2k27'), 'NBA 2K27'],
+        ['/games/hogwarts-legacy', 'Hogwarts Legacy'],
+        ['/games/war-thunder', 'War Thunder'],
+        ['/games/where-winds-meet', 'Where Winds Meet'],
+        ['/games/phantom-blade-zero', 'Phantom Blade Zero'],
+        ['/games/cyberpunk-2077', 'Cyberpunk 2077'],
+        ['/games/the-witcher-3', 'The Witcher 3'],
+        [zh ? '/zh/what-is-dlss-5' : '/what-is-dlss-5', zh ? '什么是 DLSS 5' : 'What is DLSS 5?'],
+      ].map(([href, label]) => <a key={href} className="text-primary underline" href={href}>{label}</a>)}
+    </nav>
   </section>;
 }

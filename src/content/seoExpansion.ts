@@ -367,7 +367,7 @@ const sharedLinks = (locale: ExpansionLocale): LinkItem[] => locale === 'zh'
   ? [
       { label: '免费图像增强工具', href: '/image-quality-enhancer' },
       { label: '游戏人物风格转换', href: '/game-character-style' },
-      { label: 'GPU 来源证据检测器', href: 'https://www.dlss5.app/en/supported-cards' },
+      { label: 'GPU 来源证据检测器', href: '/dlss-checker' },
       { label: '下载与本地 Studio 说明', href: '/download' },
       { label: 'DLSS 5 安卓下载事实', href: '/zh/dlss-5-apk' },
       { label: 'DLSS 5 游戏支持追踪', href: '/zh/games' },
@@ -375,7 +375,7 @@ const sharedLinks = (locale: ExpansionLocale): LinkItem[] => locale === 'zh'
   : [
       { label: 'Free visual enhancer', href: '/image-quality-enhancer' },
       { label: 'Game character style conversion', href: '/game-character-style' },
-      { label: 'Source-linked GPU evidence checker', href: 'https://www.dlss5.app/en/supported-cards' },
+      { label: 'Source-linked GPU evidence checker', href: '/dlss-checker' },
       { label: 'Download and local Studio guide', href: '/download' },
       { label: 'DLSS 5 APK and Android facts', href: '/dlss-5-apk' },
       { label: 'DLSS 5 game support tracker', href: '/games' },

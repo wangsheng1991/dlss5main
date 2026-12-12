@@ -86,7 +86,7 @@ type HomeLocale = 'en' | 'zh';
 const HOME_HEAD: Record<HomeLocale, { title: string; description: string; keywords: string[]; canonical: string; language: string }> = {
   en: {
     title: 'DLSS 5 Style Converter Online — Free Image Quality & Visual Enhancer',
-    description: 'Free DLSS 5-style image converter for game frames and character references, plus an independent image quality enhancer. Try a no-login cached example, compare before and after, and create a new visual direction online without an RTX GPU or download.',
+    description: 'Free DLSS 5-style converter for game frames & characters, plus an independent image quality enhancer. Try a free no-login example online—no RTX GPU needed.',
     keywords: ['dlss 5 convert', 'dlss 5 image converter', 'dlss 5 image generator', 'dlss 5 effect converter', 'dlss 5 style converter', 'dlss 5 visual generation', 'dlss 5 visual enhancer', 'dlss 5 visual enhancer online', 'dlss 5 image quality enhancer', 'image quality enhancer online', 'dlss 5 online', 'dlss 5 game character style', 'dlss 5 style transfer', 'game character style conversion', '3d guided neural rendering', 'neural rendering game screenshot', 'dlss 5 upscaler', 'dlss5 upscaler', 'dlss 5 upscaling', 'dlss image upscaler', 'dlss upscaler', 'ai image upscaler', 'free image upscaler', '4k image upscaler', 'ai super resolution', 'neural rendering', 'dlss 4.5', 'fsr 4'],
     canonical: '/',
     language: 'en-US',
@@ -526,7 +526,7 @@ export default function Home({ locale }: { locale?: HomeLocale } = {}) {
           <p className="text-zinc-400 leading-relaxed">{isZh ? 'DLSS5NVIDIA 专注于游戏帧和人物风格转换。下面是同一创作生态中可以衔接的工具：硬件检查、室内设计、空间方案和可编辑 3D 模型。' : 'DLSS5NVIDIA focuses on game-frame and character-style conversion. These companion tools cover adjacent jobs: GPU checks, interior design, spatial concepts and editable 3D models.'}</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {RELATED_PROJECTS.map((project) => <a key={project.href} href={project.href} target="_blank" rel="noopener noreferrer" className="group rounded-xl border border-outline-variant/20 bg-surface-low p-6 hover:border-primary/50 transition-colors">
+          {RELATED_PROJECTS.map((project) => <a key={project.href} href={project.href} target="_blank" rel="noopener noreferrer nofollow" className="group rounded-xl border border-outline-variant/20 bg-surface-low p-6 hover:border-primary/50 transition-colors">
             <h3 className="text-lg font-headline font-bold text-white group-hover:text-primary transition-colors">{isZh ? project.name : project.nameEn}</h3>
             <p className="mt-3 text-sm leading-relaxed text-zinc-400">{isZh ? project.description : project.descriptionEn}</p>
             <span className="mt-4 inline-block text-sm text-primary font-semibold">{isZh ? '打开相关工具 ↗' : 'Open related tool ↗'}</span>
