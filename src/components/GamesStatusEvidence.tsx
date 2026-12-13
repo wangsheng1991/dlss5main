@@ -9,7 +9,7 @@ export default function GamesStatusEvidence({ kind, locale }: Props) {
   const zh = locale === 'zh';
   const gameHref = (path: string) => (zh && ZH_GAME_PATHS.has(path) ? `/zh${path}` : path);
   const labels = zh ? { launched: '已上线', announced: '已宣布，未确认上线', unconfirmed: '不确认' } : { launched: 'Launched', announced: 'Announced; release unconfirmed', unconfirmed: 'Unconfirmed' };
-  const sourceLink = (key: keyof typeof GAME_SOURCES) => <a key={key} className="text-primary underline" href={GAME_SOURCES[key]} rel="noreferrer">{zh ? 'NVIDIA 官方来源' : 'NVIDIA source'} ({key})</a>;
+  const sourceLink = (key: keyof typeof GAME_SOURCES) => <a key={key} className="text-primary underline" href={GAME_SOURCES[key]} rel="noreferrer">{key.startsWith('steam') ? (zh ? 'Steam 商店页（发售日期未定）' : 'Steam store page (release TBA)') : `${zh ? 'NVIDIA 官方来源' : 'NVIDIA source'} (${key})`}</a>;
   return <section data-games-status-evidence={kind} className="mt-12" aria-labelledby="games-status-evidence-heading">
     <h2 id="games-status-evidence-heading" className="text-2xl font-bold text-white">{kind === 'games' ? (zh ? 'DLSS 5 支持游戏名单与状态追踪' : 'DLSS 5 games list: supported games tracker') : (zh ? '按日期记录的状态变更' : 'DLSS 5 release date timeline: dated status changes')}</h2>
     <p className="mt-4 text-zinc-300">{zh ? '核对日：' : 'Last checked: '}<time dateTime={kind === 'games' ? GAME_RELEASES_REVIEWED : GAMES_CHECKED}>{kind === 'games' ? GAME_RELEASES_REVIEWED : GAMES_CHECKED}</time>{zh ? '。各行保留自己的核对日期，旧行未在本次一并重核。只按官方正文判断；新闻摘要、预览演示或计划日期已过，都不自动变成上线确认。' : '. Each row retains its own review date; older rows have not been rechecked in this update. Status follows the official article body. A news excerpt, preview demonstration or elapsed planned date does not establish a release.'}</p>

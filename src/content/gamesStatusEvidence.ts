@@ -1,6 +1,8 @@
 export const GAMES_CHECKED = '2026-10-31';
 export const GAME_RELEASES_REVIEWED = '2026-11-21';
 export const GAME_SOURCES = {
+  december11: 'https://www.nvidia.com/en-gb/geforce/news/atomic-heart-the-cube-exodus-demo-geforce-rtx-geforce-now-rtx-spark-dlss/#atomic-heart-the-cube-launching-with-dlss-5',
+  steamAtomicCube: 'https://store.steampowered.com/app/3230430/Atomic_Heart_The_CUBE/',
   november23: 'https://www.nvidia.com/en-in/geforce/news/warhammer-40000-dawn-of-war-4-geforce-rtx-spark-game-ready-driver/',
   november5: 'https://www.nvidia.com/en-us/geforce/news/hogwarts-legacy-war-thunder-dlss-5-3d-guided-neural-rendering/',
   november12: 'https://www.nvidia.com/en-us/geforce/news/war-thunder-dlss-5-3d-guided-neural-rendering-out-now/',
@@ -104,7 +106,18 @@ export const GAME_DETAIL_EVIDENCE: Record<string, EvidenceRow> = {
 };
 
 /** Games-directory refresh only: other pages keep their dated historical release-note snapshot. */
-export const GAME_TRACKER_EVIDENCE: EvidenceRow[] = GAME_EVIDENCE.map((row): EvidenceRow => {
+const ATOMIC_HEART_CUBE_TRACKER_ROW: EvidenceRow = {
+  game: 'Atomic Heart: The CUBE',
+  state: 'announced',
+  evidenceDate: '2026-12-11',
+  checked: '2026-12-13',
+  sources: ['december11', 'steamAtomicCube'],
+  detail: {
+    en: 'NVIDIA’s December 11, 2026 announcement confirms Atomic Heart: The CUBE will launch with DLSS 5 neural rendering across GeForce RTX 50 Series, GeForce NOW and RTX Spark. Steam lists the release date as to be announced, so status remains announced and unreleased. The EXODUS Demo in the same post uses DLSS Super Resolution, not DLSS 5.',
+    zh: 'NVIDIA 2026 年 12 月 11 日公告确认《原子之心：The CUBE》发售时将采用 DLSS 5 神经渲染，覆盖 GeForce RTX 50 系列、GeForce NOW 与 RTX Spark；Steam 商店页显示发售日期未定，当前仍为已宣布、尚未上线。同篇公告中的 EXODUS Demo 使用的是 DLSS 超分，不计入 DLSS 5。',
+  },
+};
+const BASE_TRACKER_EVIDENCE: EvidenceRow[] = GAME_EVIDENCE.map((row): EvidenceRow => {
   if (row.game === 'War Thunder') return { ...row, path: '/games/war-thunder', checked: '2026-12-12' };
   if (row.game === 'Where Winds Meet') return { game: 'Where Winds Meet', state: 'launched', evidenceDate: '2026-11-23', checked: '2026-12-10', path: '/games/where-winds-meet', sources: ['november23', 'november12'], detail: {
     en: 'NVIDIA’s November 23 driver article states that DLSS 5 with 3D-Guided Neural Rendering has been introduced in Where Winds Meet for GeForce RTX 50 Series and RTX Spark systems. This supersedes the earlier scheduled date; it is vendor release evidence, not our hardware test.',
@@ -112,3 +125,8 @@ export const GAME_TRACKER_EVIDENCE: EvidenceRow[] = GAME_EVIDENCE.map((row): Evi
   } };
   return row;
 });
+export const GAME_TRACKER_EVIDENCE: EvidenceRow[] = [
+  ...BASE_TRACKER_EVIDENCE.slice(0, 4),
+  ATOMIC_HEART_CUBE_TRACKER_ROW,
+  ...BASE_TRACKER_EVIDENCE.slice(4),
+];
