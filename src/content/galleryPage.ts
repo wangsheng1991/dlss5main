@@ -34,6 +34,7 @@ export const GALLERY_PAGE = {
     toolsCta: 'Pick a tool from the top menu',
     relatedHeading: 'Related pages',
     related: [
+      { path: '/try', label: 'Try one game-frame style conversion without signing in' },
       { path: '/before-after', label: 'Before-and-after evidence with run records' },
       { path: '/ai-try-on-reference-library', label: 'Try-on references: pose, outfit, person' },
       { path: '/gta6-character-photo', label: 'GTA VI duo portrait (fan-made)' },

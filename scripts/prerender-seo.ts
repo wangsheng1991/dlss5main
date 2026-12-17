@@ -71,6 +71,7 @@ import { TRY_ON_REFERENCES, tryOnReferencesPath, tryOnReferencesSchema } from '.
 import TryOnReferencesBody from '../src/components/TryOnReferencesBody';
 import GalleryBody from '../src/components/GalleryBody';
 import { GALLERY_PAGE, galleryPath, gallerySchema } from '../src/content/galleryPage';
+import { GUEST_TRY_PAGE, GUEST_TRY_PRESETS, guestTrySchema } from '../src/content/guestTry';
 import VideoPapersBody from '../src/components/VideoPapersBody';
 import { VIDEO_PAPERS_PAGE, videoPapersPath, videoPapersSchema } from '../src/content/videoPapersPage';
 import { AI_OVERVIEW_DEFINITION } from '../src/content/seoDefinitions';
@@ -1379,6 +1380,7 @@ if (profileHas('tools')) {
   writeRoute(TRY_ON_REFERENCES.zhPath, renderTryOnReferences('zh'));
   writeRoute(GALLERY_PAGE.path, renderGallery('en'));
   writeRoute(GALLERY_PAGE.zhPath, renderGallery('zh'));
+  writeRoute(GUEST_TRY_PAGE.path, renderGuestTry());
   writeRoute(VIDEO_PAPERS_PAGE.path, renderVideoPapers('en'));
   writeRoute(VIDEO_PAPERS_PAGE.zhPath, renderVideoPapers('zh'));
 }
@@ -1681,6 +1683,33 @@ function renderGallery(locale: 'en' | 'zh'): string {
       { hrefLang: 'zh-CN', href: `${BASE_URL}${GALLERY_PAGE.zhPath}` },
       { hrefLang: 'x-default', href: `${BASE_URL}${GALLERY_PAGE.path}` },
     ],
+  }), root);
+}
+
+/**
+ * The no-login guest style-conversion entry (`/try`).
+ * Share pages (`/s/:code`) are intentionally omitted here and marked noindex.
+ */
+function renderGuestTry(): string {
+  const presets = GUEST_TRY_PRESETS.map(
+    item => `<article class="rounded-xl border border-outline-variant/30 bg-black/20 p-4"><h3 class="text-sm font-bold text-white">${escapeHtml(item.label)}</h3><p class="mt-1.5 text-xs leading-relaxed text-zinc-400">${escapeHtml(item.summary)}</p></article>`,
+  ).join('');
+  const boundaries = GUEST_TRY_PAGE.boundaries.map(item => `<li>${escapeHtml(item)}</li>`).join('');
+  const faqs = GUEST_TRY_PAGE.faqs.map(
+    item => `<article class="rounded-xl border border-outline-variant/20 bg-surface-low p-5"><h3 class="font-semibold text-white">${escapeHtml(item.q)}</h3><p class="mt-2.5 text-sm leading-relaxed text-zinc-300">${escapeHtml(item.a)}</p></article>`,
+  ).join('');
+  const related = GUEST_TRY_PAGE.related.map(
+    item => `<a href="${escapeHtml(item.path)}" class="text-primary">${escapeHtml(item.label)} →</a>`,
+  ).join(' · ');
+  const safety = renderToStaticMarkup(createElement(SynthesisSafetyNotice, { zh: false }));
+  const root = `<main class="mx-auto max-w-4xl px-6 pb-24 pt-32"><nav class="mb-8 text-sm text-zinc-500" aria-label="breadcrumb"><a href="/">DLSS5NVIDIA</a> <span aria-hidden="true">/</span> <span>Guest style conversion</span></nav><header><p class="text-primary text-xs font-semibold uppercase tracking-[0.2em]">${escapeHtml(GUEST_TRY_PAGE.eyebrow)}</p><h1 class="mt-3 text-4xl md:text-5xl font-headline font-bold text-white leading-tight">${escapeHtml(GUEST_TRY_PAGE.heading)}</h1><p class="mt-5 max-w-3xl text-base leading-relaxed text-zinc-300">${escapeHtml(GUEST_TRY_PAGE.lead)}</p></header><section class="mt-10 rounded-2xl border border-outline-variant/30 bg-surface-low p-6 sm:p-8"><h2 class="text-lg font-bold text-white">Three visual directions</h2><p class="mt-2 text-sm text-zinc-400">Upload one JPEG, PNG, or WebP frame (up to 10 MiB) in the interactive page to run one free conversion per day.</p><div class="mt-4 grid gap-3 sm:grid-cols-3">${presets}</div></section>${safety}<section class="mt-12 rounded-2xl border border-outline-variant/20 bg-surface-low p-6"><h2 class="text-xl font-bold text-white">Guest try limits &amp; boundaries</h2><ul class="mt-4 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-zinc-300">${boundaries}</ul></section><section class="mt-14" id="faq"><h2 class="text-2xl font-bold text-white">Frequently asked questions</h2><div class="mt-5 grid gap-4">${faqs}</div></section><section class="mt-14 border-t border-outline-variant/20 pt-8"><h2 class="text-lg font-bold text-white">Related pages</h2><p class="mt-4">${related}</p><p class="mt-5 text-xs text-zinc-500">Last updated: ${escapeHtml(GUEST_TRY_PAGE.dateModified)}</p></section></main>`;
+  return withRoot(withHead(TEMPLATE, {
+    title: GUEST_TRY_PAGE.title,
+    description: GUEST_TRY_PAGE.description,
+    canonicalPath: GUEST_TRY_PAGE.path,
+    language: 'en-US',
+    keywords: [...GUEST_TRY_PAGE.keywords],
+    structuredData: guestTrySchema(BASE_URL),
   }), root);
 }
 

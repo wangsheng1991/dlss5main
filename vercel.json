@@ -31,6 +31,14 @@
       "destination": "/api/image-edit/results/[id]"
     },
     {
+      "source": "/api/s/:code",
+      "destination": "/api/studio/request?guest_route=public&code=:code"
+    },
+    {
+      "source": "/api/try/:route",
+      "destination": "/api/studio/request?guest_route=:route"
+    },
+    {
       "source": "/api/billing/:route",
       "destination": "/api/billing/[route]"
     },
@@ -213,6 +221,14 @@
     {
       "source": "/zh/video-highlights",
       "destination": "/zh/video-highlights/index.html"
+    },
+    {
+      "source": "/try",
+      "destination": "/try/index.html"
+    },
+    {
+      "source": "/s/:code",
+      "destination": "/index.html"
     }
   ],
   "headers": [
@@ -260,10 +276,22 @@
           "value": "public, max-age=3600"
         }
       ]
+    },
+    {
+      "source": "/s/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "functions": {
     "api/image-edit/samples.ts": {
+      "maxDuration": 60
+    },
+    "api/studio/request.ts": {
       "maxDuration": 60
     },
     "api/billing/[route].ts": {

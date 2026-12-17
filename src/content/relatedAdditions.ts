@@ -43,6 +43,7 @@ export const RELATED_ADDITIONS: Record<string, Array<{ path: string; en: string;
     { path: '/gallery', en: 'Every example picture on the site', zh: '站上的全部示例图' },
   ],
   '/visual-enhancer': [
+    { path: '/try', en: 'Try one game-frame style conversion — no login', zh: '免登录试用游戏帧风格转换' },
     { path: '/image-quality-enhancer', en: 'Image quality enhancer', zh: '图像质量增强器' },
     { path: '/image-upscaler', en: 'AI image upscaler', zh: 'AI 图片放大器' },
     { path: '/unblur-image', en: 'Unblur image workflow', zh: '图片去模糊工作流' },
@@ -74,6 +75,7 @@ export const RELATED_ADDITIONS: Record<string, Array<{ path: string; en: string;
     { path: '/zh/guides', en: 'Read more practical guides', zh: '阅读更多实用指南' },
   ],
   '/guides': [
+    { path: '/try', en: 'Try one game-frame style conversion — no login', zh: '免登录试用游戏帧风格转换' },
     { path: '/dlss-5-dll', en: 'DLSS runtime DLL facts and email requests', zh: 'DLSS 运行时 DLL 事实与邮件申请' },
     { path: "/dlss-checker", en: "DLSS GPU compatibility checker", zh: "DLSS 显卡兼容性检测" },
     { path: "/benchmark", en: "DLSS benchmark measurements and limits", zh: "DLSS 基准实测与边界" },
@@ -97,6 +99,7 @@ export const RELATED_ADDITIONS: Record<string, Array<{ path: string; en: string;
     { path: "/benchmark", en: "DLSS benchmark measurements and limits", zh: "DLSS 基准实测与边界" },
   ],
   '/studio-beta': [
+    { path: '/try', en: 'Try one game-frame style conversion — no login', zh: '免登录试用游戏帧风格转换' },
     { path: 'https://github.com/wangsheng1991/dlss-5-studio', en: 'Product-documentation and compatibility-record repository', zh: '产品文档与兼容性记录仓库' },
     { path: "/games", en: "DLSS 5 games launch tracker", zh: "DLSS 5 游戏上线追踪" },
   ],

@@ -71,6 +71,8 @@ const Dlss45 = lazy(() => import('./pages/Dlss45'));
 const GpuUnlock = lazy(() => import('./pages/GpuUnlock'));
 const GameCoverage = lazy(() => import('./pages/GameCoverage'));
 const DlssChecker = lazy(() => import('./pages/DlssChecker'));
+const GuestTry = lazy(() => import('./pages/GuestTry'));
+const GuestShare = lazy(() => import('./pages/GuestShare'));
 
 /**
  * Renders a page, or sends the visitor home when this deployment does not publish that section. A
@@ -177,6 +179,8 @@ export default function App({ prerenderedPage }: { prerenderedPage?: string } = 
                   <Route path="/zh/ai-try-on-reference-library" element={orHome('tools', <TryOnReferences locale="zh" />)} />
                   <Route path="/gallery" element={orHome('tools', <Gallery locale="en" />)} />
                   <Route path="/zh/gallery" element={orHome('tools', <Gallery locale="zh" />)} />
+                  <Route path="/try" element={orHome('tools', <GuestTry />)} />
+                  <Route path="/s/:code" element={orHome('tools', <GuestShare />)} />
                   <Route path="/ai-papers-with-video" element={orHome('tools', <VideoPapers locale="en" />)} />
                   <Route path="/zh/ai-papers-with-video" element={orHome('tools', <VideoPapers locale="zh" />)} />
                   <Route path="/game-character-style" element={orHome('tools', <GameCharacterStyle />)} />

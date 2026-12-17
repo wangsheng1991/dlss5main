@@ -3,6 +3,7 @@ import { fail, requireUser } from '../_lib/auth.js';
 import { database } from '../../server/admin.js';
 import highlights from '../../server/video-highlights.js';
 import { VIDEO_BETA_FEATURES } from '../../lib/video-beta-features.js';
+import guestTry from '../_try/handler.js';
 
 /**
  * A DLSS5 Studio download request, filed from `/download`.
@@ -86,6 +87,12 @@ async function submitVideoBeta(
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  if (typeof req.query?.guest_route === 'string') {
+    return guestTry(
+      { ...req, query: { ...req.query, route: req.query.guest_route } } as unknown as VercelRequest,
+      res,
+    );
+  }
   if ((req.method === 'POST' && req.body?.kind === 'video-highlights-job') ||
       ((req.method === 'GET' || req.method === 'HEAD') && req.query.kind === 'video-highlights-result')) return highlights(req, res);
   try {

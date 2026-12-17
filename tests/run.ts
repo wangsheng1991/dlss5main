@@ -31,5 +31,6 @@ import './payment-policy.test';
 import './frame-pack.test';
 import './clip-segments.test';
 import './conversion-events.test';
+import './guest-try-share.test';
 
 process.exitCode = (await runAll()) === 0 ? 0 : 1;
