@@ -149,3 +149,32 @@ test('guest try preserves non-square aspect ratio and guards share deletion agai
   assert.equal(hasTryRewrite, true);
   assert.equal(hasShareRewrite, true);
 });
+
+test('studio request dispatch preserves IncomingMessage prototype headers and method for guest_route', async () => {
+  const { default: studioRequest } = await import('../api/studio/request');
+  const proto = {
+    get method() { return 'GET'; },
+    get headers() { return { 'x-forwarded-for': '203.0.113.7' }; },
+  };
+  const req = Object.create(proto);
+  req.query = { guest_route: 'share', code: '0123456789ABCDEFGHJKMN' };
+  let statusCode = 0;
+  let jsonBody: unknown = null;
+  const res = {
+    status(code: number) {
+      statusCode = code;
+      return this;
+    },
+    json(body: unknown) {
+      jsonBody = body;
+      return this;
+    },
+    end() {
+      return this;
+    },
+    setHeader() {},
+  };
+  await studioRequest(req, res as any);
+  assert.equal(statusCode, 405);
+  assert.deepEqual(jsonBody, { error: 'Method not allowed' });
+});

@@ -88,10 +88,7 @@ async function submitVideoBeta(
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (typeof req.query?.guest_route === 'string') {
-    return guestTry(
-      { ...req, query: { ...req.query, route: req.query.guest_route } } as unknown as VercelRequest,
-      res,
-    );
+    return guestTry(req, res);
   }
   if ((req.method === 'POST' && req.body?.kind === 'video-highlights-job') ||
       ((req.method === 'GET' || req.method === 'HEAD') && req.query.kind === 'video-highlights-result')) return highlights(req, res);

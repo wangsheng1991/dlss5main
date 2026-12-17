@@ -17,10 +17,10 @@ import {
 const ALLOWED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
 const clientIp = (req: VercelRequest): string =>
-  String(req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || '').split(',')[0].trim();
+  String(req.headers?.['x-forwarded-for'] || req.headers?.['x-real-ip'] || '').split(',')[0].trim();
 
 async function optionalUid(req: VercelRequest): Promise<string | undefined> {
-  const auth = req.headers.authorization || '';
+  const auth = req.headers?.authorization || '';
   if (!auth.startsWith('Bearer ')) return undefined;
   try {
     const account = await requireUser(req);
@@ -54,7 +54,7 @@ async function resolveImageBytes(
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
-    const route = String(req.query.route || '');
+    const route = String(req.query?.guest_route || req.query?.route || '');
     const fp = guestFingerprint(clientIp(req));
 
     if (route === 'upload') {
@@ -73,11 +73,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       );
     }
 
-    const store = new GuestTryStore(database());
+    const getStore = () => new GuestTryStore(database());
 
     if (route === 'jobs') {
-      const uid = await optionalUid(req);
       if (req.method === 'POST') {
+        const uid = await optionalUid(req);
         const { uploadId, preset, sourceWidth, sourceHeight } = req.body || {};
         if (typeof uploadId !== 'string' || !uploadId.trim() || !isGuestPresetId(preset)) {
           return res.status(400).json({ error: 'Select one image and a style preset.' });
@@ -102,6 +102,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           targetHeight = preserved.height;
         }
 
+        const store = getStore();
         await store.reserve(fp);
         const code = await store.create(fp, preset, uploadId.trim(), uid);
         try {
@@ -128,6 +129,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       if (req.method === 'GET') {
         const code = String(req.query.code || '');
         if (!isShareCode(code)) return res.status(400).json({ error: 'Invalid result code' });
+        const uid = await optionalUid(req);
+        const store = getStore();
         const record = await store.readOwned(code, fp, uid);
         if (record.status !== 'QUEUED' && record.status !== 'RUNNING') {
           return res.status(200).json({ code, status: record.status, preset: record.preset });
@@ -173,7 +176,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
       const code = String(req.query.code || '');
       if (!isShareCode(code)) return res.status(404).json({ error: 'Not found' });
-      const record = await store.readPublic(code);
+      const record = await getStore().readPublic(code);
       if (!record) return res.status(404).json({ error: 'Not found' });
       res.setHeader('Cache-Control', 'no-store');
       return res.status(200).json({
@@ -188,7 +191,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       const code = String(req.query.code || '');
       if (!isShareCode(code)) return res.status(400).json({ error: 'Invalid result code' });
       const uid = await optionalUid(req);
-      const record = await store.readOwned(code, fp, uid);
+      const record = await getStore().readOwned(code, fp, uid);
       const media = await resolveImageBytes(record);
       if (!media) return res.status(404).json({ error: 'Result is not ready' });
       res.setHeader('Content-Type', media.contentType);
@@ -204,7 +207,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       const code = String(req.body?.code || req.query?.code || '');
       if (!isShareCode(code)) return res.status(400).json({ error: 'Invalid result code' });
       const uid = await optionalUid(req);
-      await store.remove(code, fp, uid);
+      await getStore().remove(code, fp, uid);
       return res.status(204).end();
     }
 
@@ -212,7 +215,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
       const code = String(req.query.code || '');
       if (!isShareCode(code)) return res.status(404).json({ error: 'Not found' });
-      const record = await store.readPublic(code);
+      const record = await getStore().readPublic(code);
       if (!record) return res.status(404).json({ error: 'Not found' });
       const media = await resolveImageBytes(record);
       if (!media) return res.status(404).json({ error: 'Not found' });
