@@ -5,7 +5,7 @@ import DownloadActionPanel from '../components/DownloadActionPanel';
 import DownloadIntent from '../components/DownloadIntent';
 import DownloadReferenceVideos from '../components/DownloadReferenceVideos';
 import { DownloadEvidence } from '../components/RoiEvidence';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
@@ -62,6 +62,16 @@ export default function Download({ forceLocale }: { forceLocale?: 'en-US' | 'zh-
   const { i18n } = useTranslation();
   const locale: 'en-US' | 'zh-CN' = forceLocale ?? (i18n.language?.startsWith('zh') ? 'zh-CN' : 'en-US');
   const isZh = locale === 'zh-CN';
+  const [zoomShot, setZoomShot] = useState<{ src: string; alt: string } | null>(null);
+
+  useEffect(() => {
+    if (!zoomShot) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setZoomShot(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [zoomShot]);
 
   // English first, the reader's language on top of it: a key that only exists in one of the two
   // request tables still resolves instead of rendering as a raw key name.
@@ -147,15 +157,45 @@ export default function Download({ forceLocale }: { forceLocale?: 'en-US' | 'zh-
         </ul>
 
         <figure className="mt-10">
-          <img
-            src={STUDIO_SHOTS.hero.src}
-            width={STUDIO_SHOTS.hero.width}
-            height={STUDIO_SHOTS.hero.height}
-            alt={t('hero.shot.alt')}
-            className="w-full rounded-2xl border border-outline-variant/20"
-          />
+          <button
+            type="button"
+            onClick={() => setZoomShot({ src: STUDIO_SHOTS.hero.src, alt: t('hero.shot.alt') })}
+            className="group relative block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-nvidia-green rounded-2xl overflow-hidden"
+            aria-label={isZh ? '放大查看 Studio 界面截图' : 'Enlarge Studio screenshot'}
+          >
+            <img
+              src={STUDIO_SHOTS.hero.src}
+              width={STUDIO_SHOTS.hero.width}
+              height={STUDIO_SHOTS.hero.height}
+              alt={t('hero.shot.alt')}
+              className="w-full rounded-2xl border border-outline-variant/20 transition-transform duration-300 group-hover:scale-[1.01]"
+            />
+            <span className="absolute bottom-3 right-3 rounded-lg bg-black/75 px-3 py-1 text-xs text-zinc-200 border border-white/15">
+              {isZh ? '点击查看大图' : 'Click to enlarge'}
+            </span>
+          </button>
           <figcaption className="mt-3 text-sm text-zinc-500">{t('hero.shot.cap')}</figcaption>
         </figure>
+        {zoomShot && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={zoomShot.alt}
+            onClick={() => setZoomShot(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          >
+            <div className="relative max-w-6xl w-full" onClick={(e) => e.stopPropagation()}>
+              <button
+                type="button"
+                onClick={() => setZoomShot(null)}
+                className="absolute -top-10 right-0 rounded-lg border border-white/20 bg-black/70 px-3 py-1 text-xs text-white hover:bg-white/10"
+              >
+                {isZh ? '关闭 (Esc)' : 'Close (Esc)'}
+              </button>
+              <img src={zoomShot.src} alt={zoomShot.alt} className="w-full max-h-[85vh] object-contain rounded-xl border border-white/15" />
+            </div>
+          </div>
+        )}
       </section>
 
       <DownloadClientEntry chinese={isZh} />

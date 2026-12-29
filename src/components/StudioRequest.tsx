@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Check, Clock, Copy, Lock, Mail, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { loadFirebase } from '../lib/firebase';
+import { formatAuthError } from '../lib/auth-errors';
 import { SUPPORT_EMAIL } from '../config/site';
 import GoogleSignInButton from './GoogleSignInButton';
 
@@ -26,7 +27,8 @@ interface StudioRequestProps {
 
 export default function StudioRequest({ t }: StudioRequestProps) {
   const { user, loading, signInWithGoogle } = useAuth();
-  const { t: ui } = useTranslation();
+  const { t: ui, i18n } = useTranslation();
+  const isZh = i18n.language?.startsWith('zh');
   const [copied, setCopied] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -72,12 +74,16 @@ export default function StudioRequest({ t }: StudioRequestProps) {
   const createAccount = async (event: React.FormEvent) => {
     event.preventDefault();
     setSignUpError('');
+    if (password.length < 6) {
+      setSignUpError(isZh ? '密码至少需要 6 位字符。' : 'Password must be at least 6 characters.');
+      return;
+    }
     setBusy(true);
     try {
       const { auth, createUserWithEmailAndPassword } = await loadFirebase();
-      await createUserWithEmailAndPassword(auth, email, password);
-    } catch {
-      setSignUpError(ui('register.errorRegisterFailed'));
+      await createUserWithEmailAndPassword(auth, email.trim(), password);
+    } catch (err: unknown) {
+      setSignUpError(formatAuthError(err, isZh ? 'zh' : 'en', ui('register.errorRegisterFailed')).message);
     } finally {
       setBusy(false);
     }
@@ -88,8 +94,8 @@ export default function StudioRequest({ t }: StudioRequestProps) {
     setBusy(true);
     try {
       await signInWithGoogle();
-    } catch {
-      setSignUpError(ui('register.errorGoogleFailed'));
+    } catch (err: unknown) {
+      setSignUpError(formatAuthError(err, isZh ? 'zh' : 'en', ui('register.errorGoogleFailed')).message);
     } finally {
       setBusy(false);
     }

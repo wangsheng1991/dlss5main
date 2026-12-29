@@ -6,7 +6,7 @@ import type { User } from 'firebase/auth';
 import { ApiError, request } from './client';
 import { clearOperation, readOperation, saveOperation, terminal, type GenerationBody, type GenerationMode, type SavedOperation } from './operation';
 import { enhanceOutput, preserveOutput, type EnhanceFactor } from '../../config/enhance';
-import { failureNote, fetchUrlError, isFetchQuality, isToolId, MAX_UPLOAD_BYTES, MAX_UPLOAD_MIB, modelForTool, oversizeNote, parseFetchUrls, toolNeedsPrompt, toolNeedsImage, toolTakesImage, TOOL_EXTRA_MAX, TOOL_OPTIONS, TOOL_REFERENCES, FETCH_DEFAULT_QUALITY, type VectorizePreset } from '../../config/tools';
+import { failureNote, fetchUrlError, isFetchQuality, isToolId, MAX_UPLOAD_BYTES, MAX_UPLOAD_MIB, maxPixelsForMode, modelForTool, oversizeNote, parseFetchUrls, toolNeedsPrompt, toolNeedsImage, toolTakesImage, TOOL_EXTRA_MAX, TOOL_OPTIONS, TOOL_REFERENCES, FETCH_DEFAULT_QUALITY, type VectorizePreset } from '../../config/tools';
 const queryClient = new QueryClient();
 /** A queued task can wait minutes on the provider's spare machines, so keep polling well past that. */
 const POLL_BUDGET_MS = 600000;
@@ -25,6 +25,47 @@ const measureImage = (file: File) => new Promise<{ width: number; height: number
   image.onerror = () => { URL.revokeObjectURL(url); reject(new Error('That image could not be read. Try another file.')); };
   image.src = url;
 });
+/**
+ * Downscales oversized phone photos (> 16 MP or > 10 MiB) on a local browser canvas before asking
+ * for an upload ticket so visitors avoid preventable upload failures.
+ */
+async function prepareUploadImage(file: File, mode: string, knownSize?: { width: number; height: number }): Promise<{ file: File; width: number; height: number; resized: boolean }> {
+  const maxPixels = maxPixelsForMode(mode);
+  const measured = knownSize || await measureImage(file);
+  const overPixels = maxPixels !== null && measured.width * measured.height > maxPixels;
+  const overBytes = file.size > MAX_UPLOAD_BYTES;
+  if ((!overPixels && !overBytes) || typeof document === 'undefined' || typeof File === 'undefined') {
+    return { file, width: measured.width, height: measured.height, resized: false };
+  }
+  const url = URL.createObjectURL(file);
+  const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+    const el = new Image();
+    el.onload = () => { URL.revokeObjectURL(url); resolve(el); };
+    el.onerror = () => { URL.revokeObjectURL(url); reject(new Error('That image could not be read. Try another file.')); };
+    el.src = url;
+  });
+  let scale = 1;
+  if (overPixels && maxPixels) scale = Math.sqrt((maxPixels * 0.96) / (measured.width * measured.height));
+  if (overBytes && scale > 0.85) scale = Math.min(scale, Math.sqrt((MAX_UPLOAD_BYTES * 0.75) / file.size));
+  const targetW = Math.max(1, Math.floor(measured.width * scale));
+  const targetH = Math.max(1, Math.floor(measured.height * scale));
+  const canvas = document.createElement('canvas');
+  canvas.width = targetW;
+  canvas.height = targetH;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return { file, width: measured.width, height: measured.height, resized: false };
+  ctx.drawImage(img, 0, 0, targetW, targetH);
+  const outMime = file.type === 'image/png' && !overBytes ? 'image/png' : 'image/jpeg';
+  const ext = outMime === 'image/png' ? 'png' : 'jpg';
+  for (const quality of [0.9, 0.82, 0.72]) {
+    const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, outMime, quality));
+    if (blob && blob.size > 0 && blob.size <= MAX_UPLOAD_BYTES) {
+      const base = (file.name || 'upload').replace(/\.[^.]+$/, '') || 'upload';
+      return { file: new File([blob], `${base}.${ext}`, { type: outMime }), width: targetW, height: targetH, resized: true };
+    }
+  }
+  return { file, width: measured.width, height: measured.height, resized: false };
+}
 export function useGeneration(user: User | null) {
   const [operation, setOperation] = useState<SavedOperation | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -90,50 +131,77 @@ export function useGeneration(user: User | null) {
       if (!enhancing && !tool && !prompt.trim()) throw new Error('Describe the edit you want to make.');
       if (tool && toolNeedsPrompt(tool) && !prompt.trim()) throw new Error(tool === 'erase' ? 'Describe what should be removed.' : 'Describe what you want to change.');
       if (tool && toolNeedsImage(tool, 2) && !settings.second) throw new Error(`This tool needs two images: ${TOOL_REFERENCES[tool].slots.slice(0, TOOL_REFERENCES[tool].min).join(', then ')}.`);
-      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > MAX_UPLOAD_BYTES || !file.size) throw new Error(`Use a JPEG, PNG or WebP image up to ${MAX_UPLOAD_MIB} MiB.`);
-      if (settings.second && (!['image/jpeg', 'image/png', 'image/webp'].includes(settings.second.type) || settings.second.size > MAX_UPLOAD_BYTES || !settings.second.size)) throw new Error(`The second image must also be a JPEG, PNG or WebP up to ${MAX_UPLOAD_MIB} MiB.`);
+      if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || !file.size) throw new Error(`Use a JPEG, PNG or WebP image up to ${MAX_UPLOAD_MIB} MiB.`);
+      if (settings.second && (!['image/jpeg', 'image/png', 'image/webp'].includes(settings.second.type) || !settings.second.size)) throw new Error(`The second image must also be a JPEG, PNG or WebP up to ${MAX_UPLOAD_MIB} MiB.`);
       if (settings.third && (!tool || !toolTakesImage(tool, 3))) throw new Error('This tool does not accept a third image.');
-      if (settings.third && (!['image/jpeg', 'image/png', 'image/webp'].includes(settings.third.type) || settings.third.size > MAX_UPLOAD_BYTES || !settings.third.size)) throw new Error(`The third image must also be a JPEG, PNG or WebP up to ${MAX_UPLOAD_MIB} MiB.`);
+      if (settings.third && (!['image/jpeg', 'image/png', 'image/webp'].includes(settings.third.type) || !settings.third.size)) throw new Error(`The third image must also be a JPEG, PNG or WebP up to ${MAX_UPLOAD_MIB} MiB.`);
       const existing = readOperation(user.uid);
       if (existing && !terminal(existing.status)) { setOperation(existing); throw new Error('An operation is already saved. Resume it first.'); }
       localStorage.setItem(`dlss:storage-check:${user.uid}`, '1'); localStorage.removeItem(`dlss:storage-check:${user.uid}`);
-      // Measure every mode so normal edits can keep the source geometry as well as HD enhance.
-      const source = settings.source || await measureImage(file);
-      // The services refuse more than 16 MP (a 48 MP phone photo is only ~15 MiB), and learning that
-      // from a failed task costs a queue wait and hides the reason — so refuse it here instead.
+      // Auto-downscale oversized phone photos (> 10 MiB or > 16 MP) locally and validate all slots before any upload.
+      setPhase('Preparing image…');
+      const preparedPrimary = await prepareUploadImage(file, mode, settings.source);
+      const primaryFile = preparedPrimary.file;
+      const source = { width: preparedPrimary.width, height: preparedPrimary.height };
+      if (primaryFile.size > MAX_UPLOAD_BYTES) throw new Error(`Use a JPEG, PNG or WebP image up to ${MAX_UPLOAD_MIB} MiB.`);
       const tooBig = oversizeNote(source.width, source.height, mode);
       if (tooBig) throw new Error(tooBig);
+      let preparedSecond: { file: File; width: number; height: number; resized: boolean } | null = null;
+      if (tool && toolTakesImage(tool, 2) && settings.second) {
+        preparedSecond = await prepareUploadImage(settings.second, mode);
+        if (preparedSecond.file.size > MAX_UPLOAD_BYTES) throw new Error(`The second image must also be a JPEG, PNG or WebP up to ${MAX_UPLOAD_MIB} MiB.`);
+        const secondTooBig = oversizeNote(preparedSecond.width, preparedSecond.height, mode);
+        if (secondTooBig) throw new Error(secondTooBig);
+      }
+      let preparedThird: { file: File; width: number; height: number; resized: boolean } | null = null;
+      if (tool && toolTakesImage(tool, 3) && settings.third) {
+        preparedThird = await prepareUploadImage(settings.third, mode);
+        if (preparedThird.file.size > MAX_UPLOAD_BYTES) throw new Error(`The third image must also be a JPEG, PNG or WebP up to ${MAX_UPLOAD_MIB} MiB.`);
+        const thirdTooBig = oversizeNote(preparedThird.width, preparedThird.height, mode);
+        if (thirdTooBig) throw new Error(thirdTooBig);
+      }
       // The measured size travels with the upload request so the server can apply the same ceiling
       // the browser just did, instead of letting an oversized file reach the provider and fail there.
       const upload = async (candidate: File, dims: { width: number; height: number }) => {
         trackEvent('upload_start', { tool: mode });
         try {
           const ticket = await request('/api/image-edit/upload', await user!.getIdToken(), { method: 'POST', body: JSON.stringify({ fileName: candidate.name, contentType: candidate.type, size: candidate.size, width: dims.width, height: dims.height, model: tool ? modelForTool(tool) : 'flux-klein' }) });
-          const put = await fetch(ticket.upload_url, { method: 'PUT', headers: ticket.headers, body: candidate, signal: AbortSignal.timeout(120000) });
-          if (!put.ok) throw new Error('Image upload failed. No generation was submitted.');
+          let lastPutErr: unknown = null;
+          let putOk = false;
+          for (let attempt = 0; attempt < 2; attempt++) {
+            try {
+              const put = await fetch(ticket.upload_url, { method: 'PUT', headers: ticket.headers, body: candidate, signal: AbortSignal.timeout(120000) });
+              if (put.ok) { putOk = true; break; }
+              lastPutErr = new Error(`Upload storage returned HTTP ${put.status}. No credit was spent — retry or try a smaller image.`);
+            } catch (putErr) {
+              lastPutErr = putErr;
+            }
+            if (attempt === 0 && typeof setTimeout === 'function') await new Promise((r) => setTimeout(r, 1200));
+          }
+          if (!putOk) {
+            throw lastPutErr instanceof Error
+              ? new Error('Image upload was interrupted by a network issue. No credit was spent — retry or use a smaller image.')
+              : new Error('Image upload failed. No generation was submitted.');
+          }
           trackEvent('upload_success', { tool: mode });
           return ticket.file_id as string;
         } catch (cause) {
-          trackEvent('upload_failure', { tool: mode, error_category: funnelErrorCategory(cause instanceof ApiError ? cause.status : undefined), error_reason: cause instanceof ApiError ? cause.code || 'unknown' : 'unknown' });
+          trackEvent('upload_failure', { tool: mode, error_category: funnelErrorCategory(cause instanceof ApiError ? cause.status : undefined), error_reason: cause instanceof ApiError ? cause.code || 'unknown' : 'network_or_put' });
           throw cause;
         }
       };
-      setPhase('Uploading image…');
-      const imageIds = [await upload(file, source)];
+      setPhase(preparedPrimary.resized ? 'Uploading optimized image…' : 'Uploading image…');
+      const imageIds = [await upload(primaryFile, source)];
       // A two-image tool reads its references in order, so the second upload is appended, never swapped.
-      if (tool && toolTakesImage(tool, 2) && settings.second) {
+      if (preparedSecond) {
         setPhase('Uploading the second image…');
-        const secondSource = await measureImage(settings.second);
         if (uid.current !== user.uid) throw new Error('Account changed. Sign in again before submitting.');
-        imageIds.push(await upload(settings.second, secondSource));
+        imageIds.push(await upload(preparedSecond.file, { width: preparedSecond.width, height: preparedSecond.height }));
       }
-      if (tool && toolTakesImage(tool, 3) && settings.third) {
+      if (preparedThird) {
         setPhase('Uploading the third image…');
-        const thirdSource = await measureImage(settings.third);
-        const tooBig = oversizeNote(thirdSource.width, thirdSource.height, mode);
-        if (tooBig) throw new Error(tooBig);
         if (uid.current !== user.uid) throw new Error('Account changed. Sign in again before submitting.');
-        imageIds.push(await upload(settings.third, thirdSource));
+        imageIds.push(await upload(preparedThird.file, { width: preparedThird.width, height: preparedThird.height }));
       }
       if (uid.current !== user.uid) throw new Error('Account changed. Sign in again before submitting.');
       let body: GenerationBody;
