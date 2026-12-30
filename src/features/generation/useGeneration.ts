@@ -104,8 +104,19 @@ export function useGeneration(user: User | null) {
     if (!user || active.current) return;
     active.current = true; setSubmitting(true); setError(''); setQuotaError(null); setPhase('Confirming saved submission…');
     try {
-      const data = await request('/api/image-edit/jobs', await user.getIdToken(), { method: 'POST', headers: { 'Idempotency-Key': saved.key }, body: JSON.stringify(saved.body) });
-      if (!data.jobId) throw new Error('Submission response incomplete. Resume the same operation.');
+      const token = await user.getIdToken();
+      let data: any;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          data = await request('/api/image-edit/jobs', token, { method: 'POST', headers: { 'Idempotency-Key': saved.key }, body: JSON.stringify(saved.body) });
+          break;
+        } catch (err) {
+          // Only retry pure network/transport errors (never HTTP 4xx/5xx ApiError); the Idempotency-Key guarantees no duplicate job or double charge.
+          if (err instanceof ApiError || attempt === 1) throw err;
+          if (typeof setTimeout === 'function') await new Promise((r) => setTimeout(r, 1200));
+        }
+      }
+      if (!data?.jobId) throw new Error('Submission response incomplete. Resume the same operation.');
       const next = { ...saved, jobId: data.jobId, status: data.status, outputUrl: resultUrlOf(data.result) };
       saveOperation(next);
       if (uid.current === saved.userId) { setOperation(next); setPaused(false); pollingStarted.current = Date.now(); }

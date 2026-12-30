@@ -167,8 +167,10 @@ export default function Download({ forceLocale }: { forceLocale?: 'en-US' | 'zh-
               src={STUDIO_SHOTS.hero.src}
               width={STUDIO_SHOTS.hero.width}
               height={STUDIO_SHOTS.hero.height}
+              fetchPriority="high"
+              decoding="async"
               alt={t('hero.shot.alt')}
-              className="w-full rounded-2xl border border-outline-variant/20 transition-transform duration-300 group-hover:scale-[1.01]"
+              className="w-full h-auto aspect-[1440/778] rounded-2xl border border-outline-variant/20 transition-transform duration-300 group-hover:scale-[1.01]"
             />
             <span className="absolute bottom-3 right-3 rounded-lg bg-black/75 px-3 py-1 text-xs text-zinc-200 border border-white/15">
               {isZh ? '点击查看大图' : 'Click to enlarge'}
@@ -323,9 +325,10 @@ export default function Download({ forceLocale }: { forceLocale?: 'en-US' | 'zh-
               src={STUDIO_SHOTS.live.src}
               width={STUDIO_SHOTS.live.width}
               height={STUDIO_SHOTS.live.height}
+              loading="lazy"
               decoding="async"
               alt={t('live.shot.alt')}
-              className="w-full rounded-2xl border border-outline-variant/20"
+              className="w-full h-auto aspect-[1424/789] rounded-2xl border border-outline-variant/20"
             />
             <figcaption className="mt-3 text-sm text-zinc-500">{t('live.shot.cap')}</figcaption>
           </figure>
@@ -351,9 +354,10 @@ export default function Download({ forceLocale }: { forceLocale?: 'en-US' | 'zh-
                 src={shot.src}
                 width={shot.width}
                 height={shot.height}
+                loading="lazy"
                 decoding="async"
                 alt={t(`shots.${id}.alt`)}
-                className="w-full rounded-xl border border-outline-variant/20"
+                className="w-full h-auto aspect-[1440/778] rounded-xl border border-outline-variant/20"
               />
               <figcaption className="mt-2.5 text-sm text-zinc-500">{t(`shots.${id}.cap`)}</figcaption>
             </figure>
@@ -376,10 +380,10 @@ export default function Download({ forceLocale }: { forceLocale?: 'en-US' | 'zh-
                 src={shot.src}
                 width={shot.width}
                 height={shot.height}
-                loading={id === 'night' ? 'eager' : 'lazy'}
+                loading="lazy"
                 decoding="async"
                 alt={t(`showcase.${id}.alt`)}
-                className="w-full"
+                className="w-full h-auto aspect-[1440/778]"
               />
               {id === 'video' && (
                 <img
@@ -389,7 +393,7 @@ export default function Download({ forceLocale }: { forceLocale?: 'en-US' | 'zh-
                   loading="lazy"
                   decoding="async"
                   alt={t('showcase.video.queueAlt')}
-                  className="w-full border-t border-outline-variant/20"
+                  className="w-full h-auto aspect-[1440/778] border-t border-outline-variant/20"
                 />
               )}
               <div className="p-5 md:p-6">
