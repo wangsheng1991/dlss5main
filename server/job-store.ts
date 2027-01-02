@@ -29,15 +29,15 @@ const count = (n: unknown) => Number.isSafeInteger(n) && Number(n) >= 0 ? Number
 
 export class JobStore {
   constructor(readonly db: Firestore) {}
-  async bootstrap(uid: string, email = '', name = '') {
+  async bootstrap(uid: string, email = '', name = ''): Promise<Record<string, any>> {
     const ref = this.db.doc(`users/${uid}`);
     return this.db.runTransaction(async tx => {
       const user = await tx.get(ref);
-      if (user.exists) return user.data()!;
+      if (user.exists) return { ...user.data()!, isNewAccount: false };
       const data = { email, name, tier: 'free', credits: 10, bonusCredits: 0, quotaMonth: month(), quotaDay: day(), dayUsed: 0, activeJobs: 0, createdAt: new Date().toISOString() };
       tx.create(ref, data);
       tx.create(this.db.doc(`credit_ledger/${hash(uid + ':signup')}`), { uid, units: 10, kind: 'signup', createdAt: Date.now() });
-      return data;
+      return { ...data, isNewAccount: true };
     });
   }
   async bindUpload(uid: string, fileId: string, metadata: { size: number; contentType: string }) {

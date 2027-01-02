@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from './harness';
-import { parseFunnelEvent, funnelFields, funnelErrorCategory, quotaPlanReason } from '../lib/conversion-events';
+import { parseFunnelEvent, funnelFields, funnelErrorCategory, quotaPlanReason, normalizeAcquisition } from '../lib/conversion-events';
 
 test('conversion endpoint strips personal content and rejects invented events or invalid idempotency keys', () => {
   const id = '7ab91912-0996-41d5-b1c3-a9d6d77aac01';
@@ -49,4 +49,44 @@ test('a plan link only follows an explicit credit or daily application limit, ne
   assert.equal(quotaPlanReason({status:429,code:'daily_limit'}),'daily_limit');
   for (const e of [null,{status:429,code:'concurrency_limit'},{status:429,code:'upload_limit'},{status:429},{status:503},{status:402,code:'provider_error'},{status:401,code:'insufficient_credits'}]) assert.equal(quotaPlanReason(e),null);
   assert.deepEqual(funnelFields({error_reason:'daily_limit',prompt:'private'}),{error_reason:'daily_limit'});
+});
+
+test('signup_complete and acquisition attribution accept bounded enums only and strip arbitrary strings', () => {
+  const id = '7ab91912-0996-41d5-b1c3-a9d6d77aac99';
+  assert.deepEqual(
+    parseFunnelEvent({
+      event: 'signup_complete',
+      id,
+      dimensions: {
+        auth_method: 'google',
+        acq_source: 'dlss5_app',
+        acq_page: 'open_source',
+        acq_placement: 'next_step_card',
+        email: 'never-stored@example.com',
+        arbitrary: 'drop-me',
+      },
+    }),
+    {
+      event: 'signup_complete',
+      id,
+      dimensions: {
+        auth_method: 'google',
+        acq_source: 'dlss5_app',
+        acq_page: 'open_source',
+        acq_placement: 'next_step_card',
+      },
+    },
+  );
+  assert.deepEqual(
+    normalizeAcquisition({ utm_source: 'dlss5_app', utm_campaign: 'gpu_detail', utm_content: 'next_step_card' }),
+    { acq_source: 'dlss5_app', acq_page: 'gpu_detail', acq_placement: 'next_step_card' },
+  );
+  assert.deepEqual(
+    normalizeAcquisition({ referrer_domain: 'www.dlss5.app', utm_campaign: 'injected-url', utm_content: '<script>' }),
+    { acq_source: 'dlss5_app', acq_page: 'other', acq_placement: 'other' },
+  );
+  assert.deepEqual(
+    normalizeAcquisition({ referrer_domain: 'direct' }),
+    { acq_source: 'direct', acq_page: 'other', acq_placement: 'other' },
+  );
 });

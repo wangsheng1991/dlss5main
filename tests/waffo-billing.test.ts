@@ -67,7 +67,7 @@ async function fixture() {
     id: 'order-1', storeId: 'store-fixture', testMode: false, status: 'active',
     merchantProvidedBuyerIdentity: 'alice', orderMerchantExternalId: intent.id,
     subscriptionProduct: { id: 'product-pro' }, billingPeriod: 'monthly', currentPeriodNumber: 1,
-    currentPeriodEnd: '2027-01-01T00:00:00.000Z',
+    currentPeriodEnd: new Date(Date.now() + 30 * 86400e3).toISOString(),
   };
   const event = (changes: RecordData = {}, data: RecordData = {}): WebhookEvent => ({
     id: 'delivery-1', eventId: 'payment-1', eventType: 'subscription.payment_succeeded',

@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import type { User } from 'firebase/auth';
 import { loadFirebase } from '../lib/firebase';
-import { setAnalyticsAuthState } from '../lib/analytics';
+import { setAnalyticsAuthState, trackEvent } from '../lib/analytics';
 
 interface UserProfile {
   email: string;
@@ -90,8 +90,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               const idToken = await currentUser.getIdToken();
               const bootstrap = await fetch('/api/me/bootstrap', { method: 'POST', headers: { Authorization: `Bearer ${idToken}` } });
               if (!bootstrap.ok) throw new Error('Unable to initialize your account. Please try again.');
-              const data = (await bootstrap.json()) as Partial<UserProfile>;
+              const data = (await bootstrap.json()) as Partial<UserProfile> & { isNewAccount?: boolean };
               if (cancelled || event !== authEvent) return;
+              if (data.isNewAccount) {
+                const authMethod = currentUser.providerData?.some((p) => p?.providerId === 'google.com')
+                  ? 'google'
+                  : 'email';
+                trackEvent('signup_complete', { auth_method: authMethod });
+              }
               if (!userSnap.exists()) {
                 // The server response is authoritative; snapshot listener will hydrate the full profile.
                 setProfile({ email: currentUser.email || '', tier: data.tier || 'free', createdAt: new Date().toISOString(), name: currentUser.displayName || undefined, image: currentUser.photoURL || undefined, credits: data.credits ?? 0 });

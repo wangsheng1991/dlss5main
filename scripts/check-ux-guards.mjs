@@ -82,11 +82,28 @@ const genSrc = readFileSync(join(root, 'src/features/generation/useGeneration.ts
 if (!genSrc.includes('prepareUploadImage')) failures.push('src/features/generation/useGeneration.ts: missing client-side prepareUploadImage auto-resize');
 if (!genSrc.includes('Idempotency-Key')) failures.push('src/features/generation/useGeneration.ts: missing Idempotency-Key on job submission');
 
-// Telemetry invariants
+// Telemetry & Closed-Loop Attribution invariants
 const mainSrc = readFileSync(join(root, 'src/main.tsx'), 'utf8');
 const idxHtml = readFileSync(join(root, 'index.html'), 'utf8');
 if (!mainSrc.includes('initClarity')) failures.push('src/main.tsx: missing initClarity()');
 if (!idxHtml.includes('G-2H65VD73K0')) failures.push('index.html: missing GA4 G-2H65VD73K0');
+
+const convEventsSrc = readFileSync(join(root, 'lib/conversion-events.ts'), 'utf8');
+for (const tok of ['signup_complete', 'acq_source', 'acq_page', 'acq_placement', 'normalizeAcquisition']) {
+  if (!convEventsSrc.includes(tok)) failures.push(`lib/conversion-events.ts: missing attribution token "${tok}"`);
+}
+const analyticsSrc = readFileSync(join(root, 'src/lib/analytics.ts'), 'utf8');
+for (const tok of ['FIRST_TOUCH_KEY', 'normalizeAcquisition', 'acq_page']) {
+  if (!analyticsSrc.includes(tok)) failures.push(`src/lib/analytics.ts: missing attribution persistence token "${tok}"`);
+}
+const authCtxSrc = readFileSync(join(root, 'src/contexts/AuthContext.tsx'), 'utf8');
+if (!authCtxSrc.includes('signup_complete') || !authCtxSrc.includes('isNewAccount')) {
+  failures.push('src/contexts/AuthContext.tsx: must emit signup_complete when bootstrap reports isNewAccount');
+}
+const bootstrapApiSrc = readFileSync(join(root, 'api/me/_handlers/bootstrap.ts'), 'utf8');
+if (!bootstrapApiSrc.includes('isNewAccount')) {
+  failures.push('api/me/_handlers/bootstrap.ts: must return isNewAccount boolean for signup attribution');
+}
 
 if (failures.length) {
   for (const f of failures) console.log(`✗ ${f}`);

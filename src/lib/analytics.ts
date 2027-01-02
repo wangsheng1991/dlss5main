@@ -1,4 +1,4 @@
-import { FUNNEL_EVENTS, funnelFields, type FunnelEvent } from '../../lib/conversion-events';
+import { FUNNEL_EVENTS, funnelFields, normalizeAcquisition, type FunnelEvent } from '../../lib/conversion-events';
 import { apiUrl } from './api';
 /**
  * Privacy-conscious event bridge for the existing Google Analytics loader.
@@ -18,6 +18,8 @@ type VisitorState = 'anonymous' | 'authenticated';
 type Attribution = Record<string, string>;
 
 const ATTRIBUTION_KEY = 'dlss:analytics:attribution:v1';
+const FIRST_TOUCH_KEY = 'dlss:analytics:first_touch:v1';
+const FIRST_TOUCH_TTL_MS = 30 * 86400 * 1000;
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const;
 const recentOnce = new Map<string, number>();
 const ROUTE_EVENT_NAMES = new Set(['page_view', 'studio_open', 'use_case_view', 'micro_tool_view']);
@@ -43,15 +45,31 @@ function attribution(): Attribution {
     const value = current.searchParams.get(key);
     if (value) fromUrl[key] = safeAttribution(value);
   }
-  // Persist only campaign labels, never the full URL. This lets a CTA on a later route retain the
-  // original external source while avoiding any query value that could contain user content.
+  // Persist only campaign labels, never the full URL. This lets a CTA on a later route (or a
+  // return visit after OAuth / tab close within 30 days) retain the originating dlss5.app page.
   if (Object.keys(fromUrl).length) {
     try { window.sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(fromUrl)); } catch { /* private mode */ }
+    try {
+      window.localStorage.setItem(FIRST_TOUCH_KEY, JSON.stringify({ ...fromUrl, savedAt: Date.now() }));
+    } catch { /* private mode */ }
   }
   let stored: Attribution = {};
   try {
     const raw = window.sessionStorage.getItem(ATTRIBUTION_KEY);
     if (raw) stored = JSON.parse(raw) as Attribution;
+  } catch { /* private mode or malformed old value */ }
+  let persisted: Attribution = {};
+  try {
+    const raw = window.localStorage.getItem(FIRST_TOUCH_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Record<string, unknown>;
+      const savedAt = Number(parsed.savedAt || 0);
+      if (savedAt > 0 && Date.now() - savedAt <= FIRST_TOUCH_TTL_MS) {
+        for (const key of UTM_KEYS) {
+          if (typeof parsed[key] === 'string' && parsed[key]) persisted[key] = parsed[key] as string;
+        }
+      }
+    }
   } catch { /* private mode or malformed old value */ }
   const referrer = document.referrer;
   let referrerDomain = 'direct';
@@ -61,7 +79,8 @@ function attribution(): Attribution {
       if (host && host !== current.hostname) referrerDomain = safeAttribution(host);
     }
   } catch { /* ignore malformed referrers */ }
-  return { ...stored, ...fromUrl, referrer_domain: referrerDomain };
+  const merged = { ...persisted, ...stored, ...fromUrl, referrer_domain: referrerDomain };
+  return { ...merged, ...normalizeAcquisition(merged) };
 }
 
 export const fileSizeBucket = (bytes: number) => {
@@ -145,10 +164,15 @@ export function trackEvent(name: string, params: Record<string, AnalyticsValue |
   // Authenticated first-party events survive blocked Google scripts. No anonymous fingerprinting.
   if (funnelUser && FUNNEL_EVENTS.includes(name as FunnelEvent)) {
     const id = crypto.randomUUID(), actor = funnelUser;
+    const acq = {
+      acq_source: context.acq_source,
+      acq_page: context.acq_page,
+      acq_placement: context.acq_placement,
+    };
     void actor.getIdToken().then(token => fetch(apiUrl('/api/me/funnel'), {
       method: 'POST', keepalive: true, signal: AbortSignal.timeout(8000),
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
-      body: JSON.stringify({ id, event: name, dimensions: funnelFields({ ...clean, tool: clean.tool ?? clean.mode, result: clean.result === 'free_sample' ? 'sample' : clean.result }) }),
+      body: JSON.stringify({ id, event: name, dimensions: funnelFields({ ...acq, ...clean, tool: clean.tool ?? clean.mode, result: clean.result === 'free_sample' ? 'sample' : clean.result }) }),
     })).catch(() => { /* Measurement never blocks the product. */ });
   }
 }

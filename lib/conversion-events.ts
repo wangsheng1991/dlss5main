@@ -1,5 +1,5 @@
 /** Only bounded product dimensions; never file names, prompts, URLs or customer identifiers. */
-export const FUNNEL_EVENTS = ['quota_notice_view', 'quota_plan_click', 'pricing_view', 'plan_select', 'checkout_login_required', 'checkout_return',
+export const FUNNEL_EVENTS = ['signup_complete', 'quota_notice_view', 'quota_plan_click', 'pricing_view', 'plan_select', 'checkout_login_required', 'checkout_return',
   'checkout_cancel', 'checkout_redirect', 'checkout_failure', 'image_selected', 'upload_start', 'upload_success', 'upload_failure',
   'generation_request_error', 'generation_start', 'generation_success', 'generation_failure', 'download_click'] as const;
 export type FunnelEvent = typeof FUNNEL_EVENTS[number];
@@ -10,7 +10,38 @@ const choices: Record<string, readonly string[]> = {
   source: ['free_sample', 'uploaded_image'],
   tool: ['edit', 'enhance', 'together', 'interior', 'retouch', 'makeup', 'tryon', 'cutout', 'erase', 'vectorize', 'game-character-style', 'headshot', 'fetch'],
   error_category: ['network', 'credits', 'rate_limit', 'validation', 'authentication', 'provider', 'unknown'],
+  auth_method: ['email', 'google', 'unknown'],
+  acq_source: ['dlss5_app', 'github', 'google', 'bing', 'x', 'reddit', 'direct', 'other'],
+  acq_page: ['home', 'gpu_detail', 'supported_cards', 'games', 'compare', 'visual_enhancer', 'video_enhancer', 'open_source', 'blog_list', 'blog_post', 'studio', 'updates', 'site_info', 'other'],
+  acq_placement: ['hero_cta', 'quota_pill', 'quota_gate', 'result_upsell', 'next_step_card', 'download_cta', 'pricing_cta', 'sticky_bar', 'inline_link', 'footer_link', 'other'],
 };
+
+/** Map raw UTM/referrer strings into strictly bounded acquisition enums (zero PII). */
+export function normalizeAcquisition(raw: {
+  utm_source?: string;
+  utm_campaign?: string;
+  utm_content?: string;
+  referrer_domain?: string;
+}): { acq_source: string; acq_page: string; acq_placement: string } {
+  const src = (raw.utm_source || '').toLowerCase();
+  const ref = (raw.referrer_domain || '').toLowerCase();
+  let acq_source = 'direct';
+  if (src === 'dlss5_app' || src === 'dlss5app' || ref.endsWith('dlss5.app')) acq_source = 'dlss5_app';
+  else if (src.includes('github') || ref.endsWith('github.com')) acq_source = 'github';
+  else if (src.includes('google') || ref.includes('google.')) acq_source = 'google';
+  else if (src.includes('bing') || ref.includes('bing.com')) acq_source = 'bing';
+  else if (src === 'x' || src === 'twitter' || ref === 't.co' || ref.endsWith('x.com') || ref.endsWith('twitter.com')) acq_source = 'x';
+  else if (src.includes('reddit') || ref.endsWith('reddit.com')) acq_source = 'reddit';
+  else if (src || (ref && ref !== 'direct')) acq_source = 'other';
+
+  const camp = (raw.utm_campaign || '').toLowerCase();
+  const acq_page = choices.acq_page.includes(camp) ? camp : 'other';
+
+  const content = (raw.utm_content || '').toLowerCase();
+  const acq_placement = choices.acq_placement.includes(content) ? content : 'other';
+
+  return { acq_source, acq_page, acq_placement };
+}
 export function funnelFields(value: unknown): Record<string, string> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
   return Object.fromEntries(Object.entries(value).filter(([k,v]) => typeof v === 'string' && choices[k]?.includes(v)));

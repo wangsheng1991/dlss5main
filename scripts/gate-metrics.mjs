@@ -33,6 +33,7 @@ req('dotenv').config({ path: envPath, quiet: true });
 const hoursArgIdx = process.argv.indexOf('--hours');
 const windowHours = hoursArgIdx !== -1 ? Math.max(1, Number(process.argv[hoursArgIdx + 1]) || 72) : 72;
 const MIN_UPLOAD_SAMPLE = 40;
+const MIN_SIGNUP_SAMPLE = 20;
 
 const { initializeApp, cert } = req('firebase-admin/app');
 const { getFirestore } = req('firebase-admin/firestore');
@@ -56,17 +57,42 @@ const isReal = (u) => u && u !== ownerUid && !/^(conversion-qa|test|qa|smoke|waf
 const cutoff = Date.now() - windowHours * 3600e3;
 const counts = {};
 const errorBreakdown = {};
+const byAcq = {};
+const activeGenUsersByAcq = {};
 
 for (const doc of ss.docs) {
   const x = doc.data();
   if (!isReal(x.uid) || ms(x.createdAt) < cutoff) continue;
   counts[x.event] = (counts[x.event] || 0) + 1;
+  const dim = x.dimensions || {};
+  if (dim.acq_source || dim.acq_page) {
+    const acqKey = `${dim.acq_source || 'unknown'}|${dim.acq_page || 'other'}`;
+    if (!byAcq[acqKey]) {
+      byAcq[acqKey] = { signups: 0, genSuccess: 0, pricingViews: 0, checkoutRedirects: 0 };
+      activeGenUsersByAcq[acqKey] = new Set();
+    }
+    if (x.event === 'signup_complete') byAcq[acqKey].signups += 1;
+    if (x.event === 'generation_success') {
+      byAcq[acqKey].genSuccess += 1;
+      activeGenUsersByAcq[acqKey].add(x.uid);
+    }
+    if (x.event === 'pricing_view') byAcq[acqKey].pricingViews += 1;
+    if (x.event === 'checkout_redirect') byAcq[acqKey].checkoutRedirects += 1;
+  }
   if (x.event === 'upload_failure' || x.event === 'generation_request_error' || x.event === 'generation_failure') {
-    const dim = x.dimensions || {};
     const k = `${x.event}|cat=${dim.error_category || '?'}|reason=${dim.error_reason || '?'}`;
     errorBreakdown[k] = (errorBreakdown[k] || 0) + 1;
   }
 }
+
+const acquisitionFunnel = Object.fromEntries(
+  Object.entries(byAcq).map(([k, v]) => [
+    k,
+    { ...v, uniqueActivatedUsers: activeGenUsersByAcq[k]?.size || 0 },
+  ]),
+);
+const totalAttributedSignups = counts.signup_complete || 0;
+const signupSampleVerdict = totalAttributedSignups >= MIN_SIGNUP_SAMPLE ? 'SUFFICIENT_SAMPLE' : 'INSUFFICIENT_SAMPLE';
 
 const uploadStart = counts.upload_start || 0;
 const uploadFail = counts.upload_failure || 0;
@@ -88,7 +114,7 @@ const dailyLimitHits = Object.entries(errorBreakdown)
 const report = {
   checkedAt: new Date().toISOString(),
   windowHours,
-  sampleFloor: { minUploadStart: MIN_UPLOAD_SAMPLE },
+  sampleFloor: { minUploadStart: MIN_UPLOAD_SAMPLE, minSignupSample: MIN_SIGNUP_SAMPLE },
   uploadGate: {
     verdict: uploadVerdict,
     uploadStart,
@@ -105,12 +131,15 @@ const report = {
     networkSubmitErrors: genNetErr,
   },
   monetizationSummary: {
+    signupsAttributed: totalAttributedSignups,
+    signupSampleVerdict,
     quotaNoticeView: counts.quota_notice_view || 0,
     quotaPlanClick: counts.quota_plan_click || 0,
     pricingView: counts.pricing_view || 0,
     planSelect: counts.plan_select || 0,
     checkoutRedirect: counts.checkout_redirect || 0,
   },
+  acquisitionFunnel,
   errorBreakdown,
 };
 
