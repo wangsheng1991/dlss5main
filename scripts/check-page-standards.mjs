@@ -142,6 +142,7 @@ checkTokens('src/pages/Download.tsx', ['download_view', 'fetchPriority="high"'])
 checkTokens('src/pages/AdminMetrics.tsx', ['noindex', '/api/admin/overview', 'acquisitionFunnel', 'uploadGate']);
 
 checkTokens('api/admin/overview.ts', ['requireUser', 'collectOwnerMetrics', 'no-store', 'Admin access required']);
+checkTokens('vercel.json', ['"/admin"', '"X-Robots-Tag"']);
 
 if (failures.length) {
   for (const f of failures) console.log(`✗ ${f}`);
