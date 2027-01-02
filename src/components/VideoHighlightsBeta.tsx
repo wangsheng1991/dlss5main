@@ -202,7 +202,7 @@ export default function VideoHighlightsBeta({ locale }: { locale: VideoPreviewLo
           {HIGHLIGHTS_EVENTS.map((kind, i) => <option key={kind} value={kind}>{labels[locale][i]}</option>)}
         </select>
       </label>
-      <button disabled={busy || !file} className="w-fit rounded-lg bg-primary px-4 py-3 font-bold text-black disabled:opacity-60">
+      <button type="submit" disabled={busy || !file} className="w-fit rounded-lg bg-primary px-4 py-3 font-bold text-black disabled:opacity-60">
         {busy ? (zh ? '正在上传…' : 'Uploading…') : (zh ? '查找候选片段' : 'Find candidate clips')}
       </button>
     </form>}

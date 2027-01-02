@@ -1,10 +1,13 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { CheckCircle2 } from 'lucide-react';
+import SEO from '../components/SEO';
 import { useAuth } from '../contexts/AuthContext';
 import { loadFirebase } from '../lib/firebase';
 import { afterSignInPath } from '../lib/after-sign-in';
 import { formatAuthError } from '../lib/auth-errors';
+import { trackEvent, trackEventOnce } from '../lib/analytics';
 import GoogleSignInButton from '../components/GoogleSignInButton';
 
 export default function Register() {
@@ -24,6 +27,10 @@ export default function Register() {
   const [networkBlocked, setNetworkBlocked] = useState(false);
   const [loading, setLoading] = useState(false);
 
+  useEffect(() => {
+    trackEventOnce('register_view', 'register_view');
+  }, []);
+
   const handleEmailRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -33,6 +40,7 @@ export default function Register() {
       return;
     }
     setLoading(true);
+    trackEvent('register_submit', { method: 'email' });
     try {
       const { auth, createUserWithEmailAndPassword, updateProfile } = await loadFirebase();
       const userCredential = await createUserWithEmailAndPassword(auth, email.trim(), password);
@@ -42,6 +50,7 @@ export default function Register() {
       navigate(afterSignIn);
     } catch (err: unknown) {
       const formatted = formatAuthError(err, isZh ? 'zh' : 'en', t('register.errorRegisterFailed'));
+      trackEvent('register_error', { method: 'email', reason: formatted.isNetworkBlocked ? 'network' : 'auth' });
       setError(formatted.message);
       setNetworkBlocked(formatted.isNetworkBlocked);
     } finally {
@@ -53,11 +62,13 @@ export default function Register() {
     setError('');
     setNetworkBlocked(false);
     setLoading(true);
+    trackEvent('register_submit', { method: 'google' });
     try {
       await signInWithGoogle();
       navigate(afterSignIn);
     } catch (err: unknown) {
       const formatted = formatAuthError(err, isZh ? 'zh' : 'en', t('register.errorGoogleFailed'));
+      trackEvent('register_error', { method: 'google', reason: formatted.isNetworkBlocked ? 'network' : 'auth' });
       setError(formatted.message);
       setNetworkBlocked(formatted.isNetworkBlocked);
     } finally {
@@ -67,11 +78,28 @@ export default function Register() {
 
   return (
     <main className="pt-32 pb-24 px-6 max-w-md mx-auto min-h-[80vh] flex flex-col justify-center">
+      <SEO
+        title={isZh ? '免费注册领 10 点额度 | DLSS5NVIDIA' : 'Create Free Account (10 Credits) | DLSS5NVIDIA'}
+        description={isZh ? '免费注册 DLSS5NVIDIA 账号即领 10 点云端额度，免绑卡体验图像增强与轻量桌面批量工具。' : 'Create a free DLSS5NVIDIA account for 10 instant cloud credits across Web Studio and our lightweight Windows desktop client.'}
+        canonical="/register"
+        robots="noindex,nofollow"
+      />
       <div className="bg-surface-low p-8 rounded-xl border border-outline-variant/20 relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-primary-container"></div>
         
         <h1 className="text-3xl font-headline font-bold text-white mb-2">{t('register.title')}</h1>
-        <p className="text-zinc-400 text-sm mb-8">{t('register.subtitle')}</p>
+        <p className="text-zinc-400 text-sm mb-5">{t('register.subtitle')}</p>
+
+        <ul className="mb-6 space-y-2 rounded-lg border border-primary/25 bg-primary/5 p-3.5 text-xs text-zinc-200">
+          <li className="flex items-center gap-2">
+            <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
+            <span>{isZh ? '注册即领 10 点云端免费额度（免绑卡）' : '10 free cloud credits immediately (no card required)'}</span>
+          </li>
+          <li className="flex items-center gap-2">
+            <CheckCircle2 className="w-3.5 h-3.5 text-primary shrink-0" />
+            <span>{isZh ? '同账号支持网页 Studio 与 Windows 轻量批量桌面端' : 'Works in Web Studio & our lightweight Windows batch app'}</span>
+          </li>
+        </ul>
         
         {error && (
           <div role="alert" className="bg-red-500/10 border border-red-500/20 text-red-400 p-3 rounded-lg text-sm mb-6 space-y-2">

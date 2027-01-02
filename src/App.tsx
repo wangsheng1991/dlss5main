@@ -73,6 +73,7 @@ const GameCoverage = lazy(() => import('./pages/GameCoverage'));
 const DlssChecker = lazy(() => import('./pages/DlssChecker'));
 const GuestTry = lazy(() => import('./pages/GuestTry'));
 const GuestShare = lazy(() => import('./pages/GuestShare'));
+const AdminMetrics = lazy(() => import('./pages/AdminMetrics'));
 
 /**
  * Renders a page, or sends the visitor home when this deployment does not publish that section. A
@@ -108,6 +109,7 @@ export default function App({ prerenderedPage }: { prerenderedPage?: string } = 
                   <Route path="/zh" element={<Home locale="zh" />} />
                   <Route path="/login" element={<Login />} />
                   <Route path="/register" element={<Register />} />
+                  <Route path="/admin" element={<AdminMetrics />} />
                   <Route path="/dashboard" element={<Dashboard />} />
                   <Route path="/models" element={orHome('models', <Models />)} />
                   <Route path="/docs" element={orHome('docs', <Docs />)} />

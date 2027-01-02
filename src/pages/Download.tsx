@@ -24,6 +24,7 @@ import StudioRequest from '../components/StudioRequest';
 import { STUDIO_COPY } from '../content/studioPage';
 import { STUDIO_REQUEST_COPY } from '../content/studioRequest';
 import { SITE_URL } from '../config/site';
+import { trackEventOnce } from '../lib/analytics';
 
 /**
  * `/download` doubles as the DLSS5 Studio product page.
@@ -63,6 +64,10 @@ export default function Download({ forceLocale }: { forceLocale?: 'en-US' | 'zh-
   const locale: 'en-US' | 'zh-CN' = forceLocale ?? (i18n.language?.startsWith('zh') ? 'zh-CN' : 'en-US');
   const isZh = locale === 'zh-CN';
   const [zoomShot, setZoomShot] = useState<{ src: string; alt: string } | null>(null);
+
+  useEffect(() => {
+    trackEventOnce(`download_view:${locale}`, 'download_view', { locale });
+  }, [locale]);
 
   useEffect(() => {
     if (!zoomShot) return;

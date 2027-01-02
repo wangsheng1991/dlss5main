@@ -21,7 +21,7 @@ function RequestForm({locale}: {locale: DllLocale}) {
  }
  if(!user) return <p>{c.login} <a className="text-primary underline" href="/login">{c.loginLink}</a></p>;
  if(sent) return <p role="status">{c.success}</p>;
- return <form onSubmit={submit} className="space-y-4">{['purpose','scenario','machine'].map((name,i)=><label className="block" key={name}>{c.fields[i]}<textarea className="block w-full bg-zinc-900 border p-3" name={name} required maxLength={name==='machine'?200:2000}/></label>)}<button className="bg-primary text-black p-3" disabled={busy}>{busy?c.busy:c.submit}</button>{error && <p role="alert">{error}</p>}</form>;
+ return <form onSubmit={submit} className="space-y-4">{['purpose','scenario','machine'].map((name,i)=><label className="block" key={name}>{c.fields[i]}<textarea className="block w-full bg-zinc-900 border p-3" name={name} required maxLength={name==='machine'?200:2000}/></label>)}<button type="submit" className="bg-primary text-black p-3" disabled={busy}>{busy?c.busy:c.submit}</button>{error && <p role="alert">{error}</p>}</form>;
 }
 export default function Dlss5Dll({locale='en'}: {locale?: DllLocale}) {
  const c=DLL_COPY[locale];

@@ -540,9 +540,9 @@ export default function Dashboard() {
         <h2 id="settings-heading" className="text-xs font-label uppercase tracking-widest text-zinc-400">{t(characterStyleWorkflow ? 'dashboard.styleSettings' : 'dashboard.generationSettings')}</h2>
         <div><div className="grid grid-cols-2 gap-2">
           {characterStyleWorkflow
-            ? <button type="button" disabled={locked} className="w-full bg-primary/15 border border-primary/40 rounded-lg p-4 text-primary font-semibold text-left">
+            ? <div role="status" className="w-full bg-primary/15 border border-primary/40 rounded-lg p-4 text-primary font-semibold text-left">
                 <span className="block text-sm">{t('dashboard.modeCharacterStyle')}</span>
-              </button>
+              </div>
             : MODES.map(value => <button key={value} type="button" onClick={() => { setMode(value); trackEvent('studio_mode_select', { mode: value }); }} disabled={locked} className={mode === value ? 'bg-primary/15 border border-primary/40 rounded-lg p-3 text-primary font-semibold' : 'bg-surface-highest border border-outline-variant/20 rounded-lg p-3 text-zinc-300 disabled:opacity-60'}>{t(`dashboard.${MODE_LABEL_KEY[value]}`)}<ToolBadge tool={value} className="ml-1.5"/></button>)}
         </div>
           {characterStyleWorkflow ? <details className="mt-3 rounded-lg border border-outline-variant/20 bg-surface-highest/40 group">

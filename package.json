@@ -16,7 +16,8 @@
     "billing:reconcile": "tsx scripts/reconcile-waffo.ts",
     "gate:preflight": "node scripts/gate-preflight.mjs",
     "gate:ux": "node scripts/check-ux-guards.mjs --self-test",
-    "gate:pre": "npm run gate:preflight && npm run gate:ux && npm run lint && npm run test && npm run build",
+    "gate:pages": "node scripts/check-page-standards.mjs --self-test",
+    "gate:pre": "npm run gate:preflight && npm run gate:ux && npm run gate:pages && npm run lint && npm run test && npm run build",
     "gate:metrics": "node scripts/gate-metrics.mjs"
   },
   "dependencies": {

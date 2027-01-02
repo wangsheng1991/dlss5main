@@ -14,6 +14,7 @@ import {
 } from '../content/guestTry';
 import { apiUrl } from '../lib/api';
 import { fileSizeBucket, pixelBucket, trackEvent } from '../lib/analytics';
+import { prepareUploadImage } from '../features/generation/useGeneration';
 
 const OWNED_STORAGE_KEY = 'dlss5:guest-try:owned:v1';
 const MAX_POLL_ATTEMPTS = 60;
@@ -87,11 +88,6 @@ export default function GuestTry() {
       setPhase('error');
       return;
     }
-    if (candidate.size > MAX_UPLOAD_BYTES) {
-      setMessage('Please choose an image under 10 MiB.');
-      setPhase('error');
-      return;
-    }
     if (previewUrl) URL.revokeObjectURL(previewUrl);
     const objectUrl = URL.createObjectURL(candidate);
     setFile(candidate);
@@ -122,16 +118,23 @@ export default function GuestTry() {
     setMessage('Preparing your style conversion…');
     trackEvent('guest_try_start', { preset, pixels: pixelBucket(size.width, size.height) });
     try {
+      const prepared = await prepareUploadImage(file, 'enhance', size);
+      if (prepared.file.size > MAX_UPLOAD_BYTES) {
+        throw new Error('Please choose an image under 10 MiB.');
+      }
+      if (prepared.resized) {
+        setMessage('Optimized oversized photo locally — uploading…');
+      }
       const authHeaders = await optionalAuthHeaders();
       const upload = await fetch(apiUrl('/api/studio/request?guest_route=upload'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...authHeaders },
         body: JSON.stringify({
-          fileName: file.name,
-          contentType: file.type,
-          size: file.size,
-          width: size.width,
-          height: size.height,
+          fileName: prepared.file.name,
+          contentType: prepared.file.type,
+          size: prepared.file.size,
+          width: prepared.width,
+          height: prepared.height,
         }),
       });
       const ticket = await upload.json().catch(() => ({}));
@@ -140,7 +143,7 @@ export default function GuestTry() {
       const put = await fetch(ticket.upload_url, {
         method: 'PUT',
         headers: ticket.headers,
-        body: file,
+        body: prepared.file,
       });
       if (!put.ok) throw new Error('Image upload could not be completed.');
 
@@ -150,8 +153,8 @@ export default function GuestTry() {
         body: JSON.stringify({
           uploadId: ticket.file_id,
           preset,
-          sourceWidth: size.width,
-          sourceHeight: size.height,
+          sourceWidth: prepared.width,
+          sourceHeight: prepared.height,
         }),
       });
       const data = await job.json().catch(() => ({}));
@@ -402,6 +405,34 @@ export default function GuestTry() {
             <p className="text-xs text-zinc-400">
               Share pages under <code>/s/</code> are marked <code>noindex, nofollow</code> and can be deleted at any time by their creator.
             </p>
+            {!user && (
+              <div className="rounded-xl border border-primary/40 bg-primary/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <p className="text-sm font-bold text-white">
+                    Like this result? Claim 10 free credits &amp; unlock batch tools
+                  </p>
+                  <p className="text-xs text-zinc-300">
+                    Free account takes 15 seconds (no credit card). Works in Web Studio and our lightweight Windows desktop batch app.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2.5 shrink-0">
+                  <Link
+                    to="/register?next=%2Fdashboard"
+                    onClick={() => trackEvent('guest_try_register_click', { preset })}
+                    className="rounded-lg bg-primary px-4 py-2.5 text-xs font-bold text-black hover:opacity-90"
+                  >
+                    Create Free Account (10 Credits) →
+                  </Link>
+                  <Link
+                    to="/pricing"
+                    onClick={() => trackEvent('guest_try_pricing_click', { preset })}
+                    className="rounded-lg border border-primary/50 px-3.5 py-2.5 text-xs font-semibold text-primary hover:bg-primary/10"
+                  >
+                    View Pro Plans
+                  </Link>
+                </div>
+              </div>
+            )}
           </div>
         )}
       </section>

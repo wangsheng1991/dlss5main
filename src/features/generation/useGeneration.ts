@@ -29,7 +29,7 @@ const measureImage = (file: File) => new Promise<{ width: number; height: number
  * Downscales oversized phone photos (> 16 MP or > 10 MiB) on a local browser canvas before asking
  * for an upload ticket so visitors avoid preventable upload failures.
  */
-async function prepareUploadImage(file: File, mode: string, knownSize?: { width: number; height: number }): Promise<{ file: File; width: number; height: number; resized: boolean }> {
+export async function prepareUploadImage(file: File, mode: string, knownSize?: { width: number; height: number }): Promise<{ file: File; width: number; height: number; resized: boolean }> {
   const maxPixels = maxPixelsForMode(mode);
   const measured = knownSize || await measureImage(file);
   const overPixels = maxPixels !== null && measured.width * measured.height > maxPixels;
