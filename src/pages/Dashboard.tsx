@@ -29,6 +29,7 @@ import { claimShareReward } from '../features/rewards/shareClaim';
 import { SHARE_REWARD } from '../config/promos';
 import SEO from '../components/SEO';
 import { fileSizeBucket, pixelBucket, trackEvent, trackEventOnce } from '../lib/analytics';
+import { classifyGenerationError } from '../../lib/conversion-events';
 import { GAME_STYLE_CASES } from '../content/gameStyleCases';
 import { CHARACTER_STYLE_PRESETS, type CharacterStylePreset } from '../config/characterStyle';
 
@@ -224,13 +225,25 @@ export default function Dashboard() {
     if (!current?.jobId || !['SUCCEEDED', 'FAILED'].includes(current.status || '')) return;
     const key = `${current.jobId}:${current.status}`;
     if (trackedOperation.current === key) return;
+    // Persist terminal event dedup across reloads so a FAILED job stored in localStorage never
+    // inflates generation_failure counts when the visitor refreshes or returns to /dashboard.
+    const storageKey = `dlss:op-tracked:${key}`;
+    try {
+      if (window.localStorage.getItem(storageKey)) {
+        trackedOperation.current = key;
+        return;
+      }
+      window.localStorage.setItem(storageKey, '1');
+    } catch { /* private mode */ }
     trackedOperation.current = key;
+    const errDims = current.status === 'FAILED' ? classifyGenerationError(current.error || generation.error) : {};
     trackEvent(current.status === 'SUCCEEDED' ? 'generation_success' : 'generation_failure', {
       mode: current.body.mode || 'edit',
       tool: current.body.mode || 'edit',
       status: current.status,
+      ...errDims,
     });
-  }, [generation.operation?.jobId, generation.operation?.status]);
+  }, [generation.operation?.jobId, generation.operation?.status, generation.operation?.error, generation.error]);
   // Stripe and PayPal both return buyers here; the server confirms the purchase and grants credits.
   useEffect(() => {
     const url = new URL(window.location.href);

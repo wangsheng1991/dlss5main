@@ -4,7 +4,12 @@ export const FUNNEL_EVENTS = ['signup_complete', 'quota_notice_view', 'quota_pla
   'generation_request_error', 'generation_start', 'generation_success', 'generation_failure', 'download_click'] as const;
 export type FunnelEvent = typeof FUNNEL_EVENTS[number];
 const choices: Record<string, readonly string[]> = {
-  error_reason: ['insufficient_credits', 'daily_limit', 'upload_limit', 'concurrency_limit', 'PROMPT_NOT_APPROVED', 'account_missing', 'unknown'],
+  error_reason: [
+    'insufficient_credits', 'daily_limit', 'upload_limit', 'concurrency_limit',
+    'PROMPT_NOT_APPROVED', 'account_missing', 'network_or_put', 'invalid_file_name',
+    'oversize', 'provider_422', 'provider_404', 'provider_5xx', 'timeout',
+    'provider_error', 'rate_limited', 'unknown',
+  ],
   plan: ['free', 'pro', 'team'], provider: ['waffo'],
   intent: ['upload', 'sample', 'download'], result: ['generation', 'sample'],
   source: ['free_sample', 'uploaded_image'],
@@ -58,6 +63,28 @@ export function parseFunnelEvent(body: unknown) {
 export function funnelErrorCategory(status?: number) {
   return status === 402 ? 'credits' : status === 429 ? 'rate_limit' : status === 401 ? 'authentication'
     : status === 400 || status === 413 || status === 422 ? 'validation' : status && status >= 500 ? 'provider' : 'network';
+}
+
+/** Map a raw provider/job error code string into strictly bounded enum dimensions (zero raw text). */
+export function classifyGenerationError(rawError?: unknown): { error_category: string; error_reason: string } {
+  const msg = typeof rawError === 'string' ? rawError.trim() : '';
+  if (!msg) return { error_category: 'unknown', error_reason: 'unknown' };
+  if (/422|width must be between|height must be between|invalid|validation/i.test(msg)) {
+    return { error_category: 'validation', error_reason: 'provider_422' };
+  }
+  if (/provider_404|\b404\b/i.test(msg)) {
+    return { error_category: 'provider', error_reason: 'provider_404' };
+  }
+  if (/timeout|timed out|abort/i.test(msg)) {
+    return { error_category: 'network', error_reason: 'timeout' };
+  }
+  if (/429|rate.?limit|daily_limit/i.test(msg)) {
+    return { error_category: 'rate_limit', error_reason: 'rate_limited' };
+  }
+  if (/provider_5|\b50[0234]\b/i.test(msg)) {
+    return { error_category: 'provider', error_reason: 'provider_5xx' };
+  }
+  return { error_category: 'provider', error_reason: 'provider_error' };
 }
 
 /** Only explicit application quota codes justify a plans link. Never infer it from HTTP429 alone. */

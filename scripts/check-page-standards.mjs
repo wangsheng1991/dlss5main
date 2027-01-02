@@ -123,10 +123,18 @@ checkTokens('src/pages/Pricing.tsx', [
 
 checkTokens('src/pages/GuestTry.tsx', [
   'prepareUploadImage',
+  'sanitizeUploadFileName',
+  'MAX_TRANSIENT_POLL_ERRORS',
+  'Check result status',
   'guest_try_register_click',
   'guest_try_pricing_click',
   '/register?next=%2Fdashboard',
 ]);
+
+checkTokens('src/config/enhance.ts', ['ENHANCE_MIN_EDGE', 'clampProviderEdge']);
+checkTokens('src/pages/Dashboard.tsx', ['classifyGenerationError', 'dlss:op-tracked:']);
+checkTokens('api/image-edit/upload.ts', ['sanitizeUploadFileName']);
+checkTokens('api/_try/handler.ts', ['sanitizeUploadFileName', 'retryable: true']);
 
 checkTokens('src/pages/Register.tsx', [
   '<SEO',

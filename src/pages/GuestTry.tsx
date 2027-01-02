@@ -4,7 +4,7 @@ import SEO from '../components/SEO';
 import SynthesisSafetyNotice from '../components/SynthesisSafetyNotice';
 import { useAuth } from '../contexts/AuthContext';
 import { SITE_URL } from '../config/site';
-import { MAX_UPLOAD_BYTES } from '../config/tools';
+import { MAX_UPLOAD_BYTES, sanitizeUploadFileName } from '../config/tools';
 import {
   GUEST_TRY_PAGE,
   GUEST_TRY_PRESETS,
@@ -17,7 +17,42 @@ import { fileSizeBucket, pixelBucket, trackEvent } from '../lib/analytics';
 import { prepareUploadImage } from '../features/generation/useGeneration';
 
 const OWNED_STORAGE_KEY = 'dlss5:guest-try:owned:v1';
-const MAX_POLL_ATTEMPTS = 60;
+const PENDING_STORAGE_KEY = 'dlss5:guest-try:pending:v1';
+const MAX_POLL_ATTEMPTS = 80;
+const MAX_TRANSIENT_POLL_ERRORS = 4;
+
+function readPendingJob(): { code: string; preset: GuestPresetId } | null {
+  try {
+    const raw = window.sessionStorage.getItem(PENDING_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { code?: unknown; preset?: unknown };
+    if (typeof parsed.code === 'string' && parsed.code.length === 22) {
+      return {
+        code: parsed.code,
+        preset: isGuestPresetId(String(parsed.preset || '')) ? (parsed.preset as GuestPresetId) : 'cinematic',
+      };
+    }
+  } catch {
+    /* private mode */
+  }
+  return null;
+}
+
+function writePendingJob(code: string, preset: GuestPresetId) {
+  try {
+    window.sessionStorage.setItem(PENDING_STORAGE_KEY, JSON.stringify({ code, preset }));
+  } catch {
+    /* private mode */
+  }
+}
+
+function clearPendingJob() {
+  try {
+    window.sessionStorage.removeItem(PENDING_STORAGE_KEY);
+  } catch {
+    /* private mode */
+  }
+}
 
 function rememberOwnedCode(code: string) {
   try {
@@ -59,6 +94,13 @@ export default function GuestTry() {
 
   useEffect(() => {
     trackEvent('guest_try_view');
+    const pending = readPendingJob();
+    if (pending) {
+      setPreset(pending.preset);
+      setCode(pending.code);
+      setPhase('polling');
+      setMessage('Resuming your in-progress visual reference…');
+    }
   }, []);
 
   useEffect(() => {
@@ -130,7 +172,7 @@ export default function GuestTry() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...authHeaders },
         body: JSON.stringify({
-          fileName: prepared.file.name,
+          fileName: sanitizeUploadFileName(prepared.file.name, prepared.file.type),
           contentType: prepared.file.type,
           size: prepared.file.size,
           width: prepared.width,
@@ -140,12 +182,25 @@ export default function GuestTry() {
       const ticket = await upload.json().catch(() => ({}));
       if (!upload.ok) throw new Error(ticket.error || 'Upload request failed.');
 
-      const put = await fetch(ticket.upload_url, {
-        method: 'PUT',
-        headers: ticket.headers,
-        body: prepared.file,
-      });
-      if (!put.ok) throw new Error('Image upload could not be completed.');
+      let putOk = false;
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        try {
+          const put = await fetch(ticket.upload_url, {
+            method: 'PUT',
+            headers: ticket.headers,
+            body: prepared.file,
+            signal: AbortSignal.timeout(120_000),
+          });
+          if (put.ok) {
+            putOk = true;
+            break;
+          }
+        } catch {
+          // Retry once on transient mobile/network blip
+        }
+        if (attempt === 0) await new Promise(resolve => window.setTimeout(resolve, 1200));
+      }
+      if (!putOk) throw new Error('Image upload was interrupted by a network issue. Click retry or try a smaller image.');
 
       const job = await fetch(apiUrl('/api/studio/request?guest_route=jobs'), {
         method: 'POST',
@@ -161,10 +216,12 @@ export default function GuestTry() {
       if (!job.ok) throw new Error(data.error || 'Conversion request was refused.');
 
       rememberOwnedCode(data.code);
+      writePendingJob(data.code, preset);
       setCode(data.code);
       setPhase('polling');
       setMessage('Conversion is queued. Checking for your visual reference…');
     } catch (error) {
+      trackEvent('guest_try_error', { preset, stage: 'submit' });
       setPhase('error');
       setMessage(error instanceof Error ? error.message : 'Try again later.');
     }
@@ -175,6 +232,11 @@ export default function GuestTry() {
     let cancelled = false;
     let timer = 0;
     let attempts = 0;
+    let transientErrors = 0;
+
+    const scheduleNext = (delayMs: number) => {
+      timer = window.setTimeout(poll, delayMs);
+    };
 
     const poll = async () => {
       attempts += 1;
@@ -182,35 +244,57 @@ export default function GuestTry() {
         const authHeaders = await optionalAuthHeaders();
         const response = await fetch(apiUrl(`/api/studio/request?guest_route=jobs&code=${encodeURIComponent(code)}`), {
           headers: authHeaders,
+          cache: 'no-store',
         });
         const data = await response.json().catch(() => ({}));
         if (cancelled) return;
         if (!response.ok) {
+          const retryable = response.status >= 500 || response.status === 429 || data.retryable === true;
+          if (retryable && transientErrors < MAX_TRANSIENT_POLL_ERRORS && attempts < MAX_POLL_ATTEMPTS) {
+            transientErrors += 1;
+            setMessage('Still finalizing your visual reference… retrying automatically.');
+            scheduleNext(2200 * transientErrors);
+            return;
+          }
+          if (response.status === 403 || response.status === 404) clearPendingJob();
+          trackEvent('guest_try_error', { preset, stage: 'poll_http' });
           setPhase('error');
-          setMessage(data.error || 'Could not check conversion status.');
+          setMessage(data.error || 'Could not check conversion status. Click "Check result status" to retry.');
           return;
         }
+        transientErrors = 0;
         if (data.status === 'SUCCEEDED') {
+          clearPendingJob();
           trackEvent('guest_try_success', { preset });
           setPhase('ready');
           setMessage('Your visual reference is ready.');
           return;
         }
         if (data.status === 'FAILED') {
+          clearPendingJob();
+          trackEvent('guest_try_error', { preset, stage: 'provider_failed' });
           setPhase('error');
           setMessage('The conversion did not finish. Try another frame or sign in to Studio.');
           return;
         }
         if (attempts >= MAX_POLL_ATTEMPTS) {
+          trackEvent('guest_try_error', { preset, stage: 'poll_timeout' });
           setPhase('error');
-          setMessage('This conversion is taking longer than expected. Refresh or try again later.');
+          setMessage('This conversion is still processing. Click "Check result status" below in a moment.');
           return;
         }
-        timer = window.setTimeout(poll, 1800);
+        scheduleNext(1800);
       } catch {
         if (cancelled) return;
+        if (transientErrors < MAX_TRANSIENT_POLL_ERRORS && attempts < MAX_POLL_ATTEMPTS) {
+          transientErrors += 1;
+          setMessage('Connection dipped while checking your result — retrying automatically…');
+          scheduleNext(2200 * transientErrors);
+          return;
+        }
+        trackEvent('guest_try_error', { preset, stage: 'poll_network' });
         setPhase('error');
-        setMessage('Network interrupted while checking your result.');
+        setMessage('Network interrupted while checking your result. Click "Check result status" to resume.');
       }
     };
 
@@ -247,6 +331,7 @@ export default function GuestTry() {
         throw new Error(data.error || 'Could not remove the shared result.');
       }
       forgetOwnedCode(code);
+      clearPendingJob();
       setCode('');
       setCopied(false);
       setPhase('deleted');
@@ -354,14 +439,28 @@ export default function GuestTry() {
         </div>
 
         {message && (
-          <p
-            role="status"
-            className={`mt-4 text-sm ${
-              phase === 'error' ? 'text-amber-300' : phase === 'ready' ? 'text-emerald-300' : 'text-zinc-300'
-            }`}
-          >
-            {message}
-          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <p
+              role="status"
+              className={`text-sm ${
+                phase === 'error' ? 'text-amber-300' : phase === 'ready' ? 'text-emerald-300' : 'text-zinc-300'
+              }`}
+            >
+              {message}
+            </p>
+            {phase === 'error' && code && (
+              <button
+                type="button"
+                onClick={() => {
+                  setPhase('polling');
+                  setMessage('Checking your generated result…');
+                }}
+                className="rounded-lg border border-primary/60 bg-primary/10 px-3.5 py-1.5 text-xs font-bold text-primary hover:bg-primary hover:text-black transition-colors"
+              >
+                Check result status
+              </button>
+            )}
+          </div>
         )}
 
         {code && phase === 'ready' && (

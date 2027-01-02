@@ -26,7 +26,7 @@ export function useSampleRun() {
         response = await fetch('/api/image-edit/samples', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sample }) });
       } catch {
         setState({ status: 'error', sample, message: 'The example could not be reached. Check your connection.' });
-        trackEvent('generation_failure', { tool: SAMPLES[sample].tool || 'edit', sample, source: 'free_sample', reason: 'network' });
+        trackEvent('generation_failure', { tool: SAMPLES[sample].tool || 'edit', sample, source: 'free_sample', error_category: 'network', error_reason: 'network_or_put' });
         return;
       }
       const data = await response.json().catch(() => ({}));
@@ -37,18 +37,18 @@ export function useSampleRun() {
       }
       if (response.status === 429) {
         setState({ status: 'error', sample, message: typeof data.error === 'string' ? data.error : 'You have reached today\'s free example limit. Sign in to keep generating.' });
-        trackEvent('generation_failure', { tool: SAMPLES[sample].tool || 'edit', sample, source: 'free_sample', reason: 'rate_limited' });
+        trackEvent('generation_failure', { tool: SAMPLES[sample].tool || 'edit', sample, source: 'free_sample', error_category: 'rate_limit', error_reason: 'rate_limited' });
         return;
       }
       if (!response.ok && response.status !== 202) {
         setState({ status: 'error', sample, message: typeof data.error === 'string' ? data.error : 'This example could not be generated right now.' });
-        trackEvent('generation_failure', { tool: SAMPLES[sample].tool || 'edit', sample, source: 'free_sample', reason: `http_${response.status}` });
+        trackEvent('generation_failure', { tool: SAMPLES[sample].tool || 'edit', sample, source: 'free_sample', error_category: response.status >= 500 ? 'provider' : 'validation', error_reason: response.status >= 500 ? 'provider_5xx' : 'provider_error' });
         return;
       }
       await sleep(2500);
     }
     setState({ status: 'error', sample, message: 'This example is still being prepared. Try again in a moment.' });
-    trackEvent('generation_failure', { tool: SAMPLES[sample].tool || 'edit', sample, source: 'free_sample', reason: 'timeout' });
+    trackEvent('generation_failure', { tool: SAMPLES[sample].tool || 'edit', sample, source: 'free_sample', error_category: 'network', error_reason: 'timeout' });
   };
 
   return { state, run, reset: () => setState({ status: 'idle' }) };

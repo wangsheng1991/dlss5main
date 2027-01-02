@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { alphaNet, alphaNetTools } from '../../_lib/alphanet.js';
+import { alphaNet, alphaNetSuperRes, alphaNetTools } from '../../_lib/alphanet.js';
 import { fail, requireUser } from '../../_lib/auth.js';
 import { FETCH_MODEL } from '../../../src/config/tools.js';
 import { JobStore } from '../../../server/job-store.js';
@@ -19,7 +19,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // not one of those: it answers under the project key.
     let stored: Record<string, unknown> = {};
     try { stored = JSON.parse(operation.inputJson); } catch { /* an unreadable input still has a task id */ }
-    const client = stored.tool && stored.model !== FETCH_MODEL ? alphaNetTools : alphaNet;
+    const isSuperResEnhance =
+      !stored.tool &&
+      Boolean(process.env.ALPHANET_SUPERRES_API_KEY) &&
+      typeof stored.prompt === 'string' &&
+      stored.prompt.startsWith('Enhance this photo to ');
+    const client = stored.tool && stored.model !== FETCH_MODEL
+      ? alphaNetTools
+      : isSuperResEnhance
+        ? alphaNetSuperRes
+        : alphaNet;
     const task = await client.poll(operation.providerTaskId);
     const status = task.status === 'SUCCESS' ? 'SUCCEEDED' : task.status === 'FAILURE' ? 'FAILED' : 'RUNNING';
     // The provider's reason for a failure lives in fail_reason (the gateway keeps it there); reading

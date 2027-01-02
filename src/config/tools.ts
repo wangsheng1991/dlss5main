@@ -56,6 +56,27 @@ export const GENERATIVE_SECONDS_NOTE = 'about a minute';
 export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
 /** The same ceiling in whole MiB, for the copy the customer reads. */
 export const MAX_UPLOAD_MIB = MAX_UPLOAD_BYTES / (1024 * 1024);
+
+export const SAFE_UPLOAD_FILENAME_RE = /^[\w .-]{1,180}$/;
+
+/**
+ * Normalize any browser-provided filename (including CJK names like `微信图片.jpg` or OS duplicate
+ * names like `Screenshot (1).png`) into the strict ASCII filename format accepted by the upload
+ * gateway, while returning already-safe ASCII names verbatim.
+ */
+export function sanitizeUploadFileName(rawName: unknown, contentType = 'image/jpeg'): string {
+  if (typeof rawName === 'string' && SAFE_UPLOAD_FILENAME_RE.test(rawName)) return rawName;
+  const ext = contentType === 'image/png' ? 'png' : contentType === 'image/webp' ? 'webp' : 'jpg';
+  const base = typeof rawName === 'string' ? rawName.split(/[\\/]/).pop() || '' : '';
+  const withoutExt = base.replace(/\.[a-zA-Z0-9]{1,8}$/, '');
+  const asciiStem = withoutExt
+    .replace(/[^\w .-]+/g, '_')
+    .replace(/[\s_]+/g, '_')
+    .replace(/^[_.-]+|[_.-]+$/g, '')
+    .slice(0, 100);
+  const stem = asciiStem || 'dlss5-upload';
+  return `${stem}.${ext}`;
+}
 /**
  * One ceiling for the whole studio — 4096 × 4096, which is what a customer would call 16 MP. It is
  * 2^24 rather than 16,000,000 on purpose: a 3:2 camera's 16 MP frame is 4928 × 3264 = 16.08 MP, and

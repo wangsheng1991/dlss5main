@@ -6,7 +6,7 @@ import type { User } from 'firebase/auth';
 import { ApiError, request } from './client';
 import { clearOperation, readOperation, saveOperation, terminal, type GenerationBody, type GenerationMode, type SavedOperation } from './operation';
 import { enhanceOutput, preserveOutput, type EnhanceFactor } from '../../config/enhance';
-import { failureNote, fetchUrlError, isFetchQuality, isToolId, MAX_UPLOAD_BYTES, MAX_UPLOAD_MIB, maxPixelsForMode, modelForTool, oversizeNote, parseFetchUrls, toolNeedsPrompt, toolNeedsImage, toolTakesImage, TOOL_EXTRA_MAX, TOOL_OPTIONS, TOOL_REFERENCES, FETCH_DEFAULT_QUALITY, type VectorizePreset } from '../../config/tools';
+import { failureNote, fetchUrlError, isFetchQuality, isToolId, MAX_UPLOAD_BYTES, MAX_UPLOAD_MIB, maxPixelsForMode, modelForTool, oversizeNote, parseFetchUrls, sanitizeUploadFileName, toolNeedsPrompt, toolNeedsImage, toolTakesImage, TOOL_EXTRA_MAX, TOOL_OPTIONS, TOOL_REFERENCES, FETCH_DEFAULT_QUALITY, type VectorizePreset } from '../../config/tools';
 const queryClient = new QueryClient();
 /** A queued task can wait minutes on the provider's spare machines, so keep polling well past that. */
 const POLL_BUDGET_MS = 600000;
@@ -84,7 +84,7 @@ export function useGeneration(user: User | null) {
       const data = await request(`/api/image-edit/jobs/${encodeURIComponent(saved.jobId!)}`, await user!.getIdToken());
       const outputUrl = resultUrlOf(data.result);
       if (data.status === 'SUCCEEDED' && !outputUrl) throw new Error('Result link is not ready. Resume to refresh it.');
-      const next = { ...saved, status: data.status, outputUrl };
+      const next = { ...saved, status: data.status, outputUrl, error: typeof data.error === 'string' && data.error ? data.error : undefined };
       saveOperation(next);
       if (uid.current === saved.userId) setOperation(next);
       return data;
@@ -176,7 +176,7 @@ export function useGeneration(user: User | null) {
       const upload = async (candidate: File, dims: { width: number; height: number }) => {
         trackEvent('upload_start', { tool: mode });
         try {
-          const ticket = await request('/api/image-edit/upload', await user!.getIdToken(), { method: 'POST', body: JSON.stringify({ fileName: candidate.name, contentType: candidate.type, size: candidate.size, width: dims.width, height: dims.height, model: tool ? modelForTool(tool) : 'flux-klein' }) });
+          const ticket = await request('/api/image-edit/upload', await user!.getIdToken(), { method: 'POST', body: JSON.stringify({ fileName: sanitizeUploadFileName(candidate.name, candidate.type), contentType: candidate.type, size: candidate.size, width: dims.width, height: dims.height, model: tool ? modelForTool(tool) : 'flux-klein' }) });
           let lastPutErr: unknown = null;
           let putOk = false;
           for (let attempt = 0; attempt < 2; attempt++) {

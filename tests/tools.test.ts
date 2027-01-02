@@ -11,13 +11,14 @@ import { readFileSync } from 'node:fs';
 import {
   MAX_UPLOAD_BYTES, MAX_UPLOAD_MIB, SERVICE_FAILURE_NOTE, STUDIO_MAX_PIXELS, buildToolTask, clampSteps, clampVectorizeEdge,
   failureNote, fetchUrlError, inputLimitNote, maxPixelsForMode, modeForModel, oversizeNote, parseFetchUrls, pixelCheckNote,
+  SAFE_UPLOAD_FILENAME_RE, sanitizeUploadFileName,
   VECTORIZE_MAX_EDGE, TOOL_IDS, TOOL_OPTIONS, TOOL_REFERENCES, TOOL_EXTRA_MAX, isToolId, modelForTool,
   TOOL_BADGES, toolBadge,
   toolNeedsSecondImage, toolOptionError, toolTakesSecondImage, FETCH_MAX_URLS,
   TOGETHER_POSES, TOGETHER_CAMERAS, togetherPrompt, toolTakesImage, toolNeedsImage,
 } from '../src/config/tools';
 import { SHOWCASE, SHOWCASE_TOOLS, casesForTool } from '../src/config/showcase';
-import { ENHANCE_FACTORS, ENHANCE_MAX_EDGE, enhanceOutput, enhancePrompt, isEnhanceFactor, preserveOutput, roundTo16 } from '../src/config/enhance';
+import { ENHANCE_FACTORS, ENHANCE_MAX_EDGE, ENHANCE_MIN_EDGE, enhanceOutput, enhancePrompt, isEnhanceFactor, preserveOutput, roundTo16 } from '../src/config/enhance';
 import { GUEST_SAMPLE_IDS, SAMPLES, SAMPLE_IDS, sampleCacheKey, sampleOutputSize, sampleResultUrl } from '../src/config/samples';
 import { TOOL_LANDINGS } from '../src/content/toolLandings';
 import { VISUAL_ENHANCER_COPY } from '../src/content/visualEnhancer';
@@ -282,15 +283,29 @@ test('the enhancer asks for the factor it can actually get, and never over the c
   const landscape = enhanceOutput(4000, 3000, 2);
   assert.deepEqual(landscape, { width: 1536, height: 1152, factor: 0.38, clamped: true });
 
-  for (const [width, height] of [[4000, 3000], [3000, 4000], [1024, 1024], [160, 90], [4928, 3264], [16, 16]]) {
+  for (const [width, height] of [[4000, 3000], [3000, 4000], [1024, 1024], [160, 90], [64, 64], [4928, 3264], [16, 16]]) {
     for (const factor of ENHANCE_FACTORS) {
       const out = enhanceOutput(width, height, factor);
+      assert.ok(out.width >= ENHANCE_MIN_EDGE && out.height >= ENHANCE_MIN_EDGE, `${width}×${height} at ${factor}× fell below ${ENHANCE_MIN_EDGE}`);
       assert.ok(out.width <= ENHANCE_MAX_EDGE && out.height <= ENHANCE_MAX_EDGE, `${width}×${height} at ${factor}× exceeds ${ENHANCE_MAX_EDGE}`);
       assert.ok(multiplesOf16(out.width) && multiplesOf16(out.height), `${width}×${height} at ${factor}× → ${out.width}×${out.height} is not a multiple of 16`);
       assert.ok(out.clamped === (out.factor < factor), 'clamped must say whether the factor was reduced');
     }
   }
   assert.ok(isEnhanceFactor(2) && isEnhanceFactor(4) && !isEnhanceFactor(3));
+});
+
+test('small images (<256px) scale cleanly into the 256..1536 provider contract and CJK/parentheses filenames normalize safely', () => {
+  assert.deepEqual(preserveOutput(64, 64), { width: 256, height: 256 });
+  assert.deepEqual(preserveOutput(128, 128), { width: 256, height: 256 });
+  assert.deepEqual(preserveOutput(160, 90), { width: 448, height: 256 });
+  assert.deepEqual(preserveOutput(5000, 200), { width: 1536, height: 256 });
+  assert.equal(sanitizeUploadFileName('you', 'image/png'), 'you');
+  assert.equal(sanitizeUploadFileName('photo.jpg', 'image/jpeg'), 'photo.jpg');
+  for (const raw of ['微信图片_20270102.jpg', 'Screenshot (1).png', '屏幕快照 2027-01-02 (2).webp', '🔥🎨.png']) {
+    const clean = sanitizeUploadFileName(raw, raw.endsWith('.png') ? 'image/png' : raw.endsWith('.webp') ? 'image/webp' : 'image/jpeg');
+    assert.ok(SAFE_UPLOAD_FILENAME_RE.test(clean), `sanitized filename "${clean}" must match gateway regex`);
+  }
 });
 
 test('a normal edit keeps the source shape and only shrinks what is over the ceiling', () => {

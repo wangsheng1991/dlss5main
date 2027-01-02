@@ -10,6 +10,7 @@
  * This is model-regenerated detail at a larger size, not a pixel-exact reconstruction — never
  * describe it as true super resolution.
  */
+export const ENHANCE_MIN_EDGE = 256;
 export const ENHANCE_MAX_EDGE = 1536;
 export const ENHANCE_FACTORS = [2, 4] as const;
 export type EnhanceFactor = (typeof ENHANCE_FACTORS)[number];
@@ -17,18 +18,32 @@ export const isEnhanceFactor = (value: unknown): value is EnhanceFactor => ENHAN
 
 export const roundTo16 = (value: number) => Math.max(16, Math.round(value / 16) * 16);
 
-/** Keep a normal edit at the source aspect ratio while respecting the provider's size contract. */
-export function preserveOutput(sourceWidth: number, sourceHeight: number) {
-  const scale = Math.min(1, ENHANCE_MAX_EDGE / sourceWidth, ENHANCE_MAX_EDGE / sourceHeight);
-  return { width: roundTo16(sourceWidth * scale), height: roundTo16(sourceHeight * scale) };
+const clampProviderEdge = (value: number) =>
+  Math.min(ENHANCE_MAX_EDGE, Math.max(ENHANCE_MIN_EDGE, roundTo16(value)));
+
+function fitProviderScale(sourceWidth: number, sourceHeight: number, desiredFactor: number) {
+  let scale = Math.min(desiredFactor, ENHANCE_MAX_EDGE / sourceWidth, ENHANCE_MAX_EDGE / sourceHeight);
+  if (sourceWidth * scale < ENHANCE_MIN_EDGE || sourceHeight * scale < ENHANCE_MIN_EDGE) {
+    scale = Math.min(
+      ENHANCE_MAX_EDGE / Math.max(sourceWidth, sourceHeight),
+      Math.max(scale, ENHANCE_MIN_EDGE / Math.min(sourceWidth, sourceHeight)),
+    );
+  }
+  return scale;
 }
 
-/** The output size we ask for, and the factor actually achieved after the 1536 px ceiling. */
+/** Keep a normal edit at the source aspect ratio while respecting the provider's 256..1536 size contract. */
+export function preserveOutput(sourceWidth: number, sourceHeight: number) {
+  const scale = fitProviderScale(sourceWidth, sourceHeight, 1);
+  return { width: clampProviderEdge(sourceWidth * scale), height: clampProviderEdge(sourceHeight * scale) };
+}
+
+/** The output size we ask for, and the factor actually achieved after the 256..1536 px contract. */
 export function enhanceOutput(sourceWidth: number, sourceHeight: number, factor: EnhanceFactor) {
-  const scale = Math.min(factor, ENHANCE_MAX_EDGE / sourceWidth, ENHANCE_MAX_EDGE / sourceHeight);
+  const scale = fitProviderScale(sourceWidth, sourceHeight, factor);
   return {
-    width: roundTo16(sourceWidth * scale),
-    height: roundTo16(sourceHeight * scale),
+    width: clampProviderEdge(sourceWidth * scale),
+    height: clampProviderEdge(sourceHeight * scale),
     factor: Math.round(scale * 100) / 100,
     clamped: scale < factor,
   };

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from './harness';
-import { parseFunnelEvent, funnelFields, funnelErrorCategory, quotaPlanReason, normalizeAcquisition } from '../lib/conversion-events';
+import { parseFunnelEvent, funnelFields, funnelErrorCategory, quotaPlanReason, normalizeAcquisition, classifyGenerationError } from '../lib/conversion-events';
 
 test('conversion endpoint strips personal content and rejects invented events or invalid idempotency keys', () => {
   const id = '7ab91912-0996-41d5-b1c3-a9d6d77aac01';
@@ -88,5 +88,19 @@ test('signup_complete and acquisition attribution accept bounded enums only and 
   assert.deepEqual(
     normalizeAcquisition({ referrer_domain: 'direct' }),
     { acq_source: 'direct', acq_page: 'other', acq_placement: 'other' },
+  );
+});
+
+test('classifyGenerationError maps raw provider errors to bounded enum dimensions without leaking text', () => {
+  assert.deepEqual(
+    classifyGenerationError("POST /v1/images/edit -> HTTP 422: {'detail': 'width must be between 256 and 1536'}"),
+    { error_category: 'validation', error_reason: 'provider_422' },
+  );
+  assert.deepEqual(classifyGenerationError('provider_404'), { error_category: 'provider', error_reason: 'provider_404' });
+  assert.deepEqual(classifyGenerationError('Request timed out'), { error_category: 'network', error_reason: 'timeout' });
+  assert.deepEqual(classifyGenerationError(''), { error_category: 'unknown', error_reason: 'unknown' });
+  assert.deepEqual(
+    funnelFields({ error_category: 'network', error_reason: 'network_or_put' }),
+    { error_category: 'network', error_reason: 'network_or_put' },
   );
 });

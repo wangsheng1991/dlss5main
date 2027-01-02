@@ -22,7 +22,7 @@ export interface GenerationBody {
   /** Media downloader only: the links to fetch, and the quality to fetch them at. No image is sent. */
   urls?: string[]; quality?: string;
 }
-export interface SavedOperation { version: 1; userId: string; key: string; body: GenerationBody; jobId?: string; createdAt: string; status?: JobStatus; outputUrl?: string }
+export interface SavedOperation { version: 1; userId: string; key: string; body: GenerationBody; jobId?: string; createdAt: string; status?: JobStatus; outputUrl?: string; error?: string }
 const storageKey = (uid: string) => `dlss:operation:${uid}`;
 export function readOperation(uid: string): SavedOperation | null {
   const raw = localStorage.getItem(storageKey(uid));
